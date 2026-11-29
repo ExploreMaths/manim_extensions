@@ -1550,16 +1550,16 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoSector.arc_length">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">arc_length</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#manim_extensions.geometry.GeoSector.arc_length" title="Link to this definition">¶</a></dt>
-<dd><p>The outer arc length <span class="math notranslate nohighlight">\(R\theta\)</span>.</p>
+<dd><p>The length of the outer arc.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The outer arc length <span class="math notranslate nohighlight">\(R\theta\)</span>.</p>
+<dd class="field-odd"><p>The arc length, in scene units.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div id="geosectorarclengthscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoSectorArcLengthScene <a class="headerlink" href="#geosectorarclengthscene">¶</a></p><img alt="../../_images/GeoSectorArcLengthScene-8343a46b.png" class="align-center" src="../../_images/GeoSectorArcLengthScene-8343a46b.png" />
+<p class="admonition-title">Example: GeoSectorArcLengthScene <a class="headerlink" href="#geosectorarclengthscene">¶</a></p><img alt="../../_images/GeoSectorArcLengthScene-f7eaf386.png" class="align-center" src="../../_images/GeoSectorArcLengthScene-f7eaf386.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoSector</span>
 
@@ -1567,7 +1567,8 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">sector</span> <span class="o">=</span> <span class="n">GeoSector</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
         <span class="n">sector</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.9</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">sector</span><span class="p">)</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"arc length = </span><span class="si">{</span><span class="n">sector</span><span class="o">.</span><span class="n">arc_length</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">sector</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
 </pre></div>
 </div>
 </div></dd></dl>
@@ -1575,16 +1576,16 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoSector.area">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">area</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#manim_extensions.geometry.GeoSector.area" title="Link to this definition">¶</a></dt>
-<dd><p>The sector area <span class="math notranslate nohighlight">\(\tfrac{1}{2} R^2 \theta\)</span>.</p>
+<dd><p>The area of the sector.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The sector area <span class="math notranslate nohighlight">\(\tfrac{1}{2} R^2 \theta\)</span>.</p>
+<dd class="field-odd"><p>The sector area, in square scene units.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div id="geosectorareascene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoSectorAreaScene <a class="headerlink" href="#geosectorareascene">¶</a></p><img alt="../../_images/GeoSectorAreaScene-dfab5e9f.png" class="align-center" src="../../_images/GeoSectorAreaScene-dfab5e9f.png" />
+<p class="admonition-title">Example: GeoSectorAreaScene <a class="headerlink" href="#geosectorareascene">¶</a></p><img alt="../../_images/GeoSectorAreaScene-76293d0e.png" class="align-center" src="../../_images/GeoSectorAreaScene-76293d0e.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoSector</span>
 
@@ -1592,7 +1593,8 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">sector</span> <span class="o">=</span> <span class="n">GeoSector</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
         <span class="n">sector</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.9</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">sector</span><span class="p">)</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"area = </span><span class="si">{</span><span class="n">sector</span><span class="o">.</span><span class="n">area</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">sector</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
 </pre></div>
 </div>
 </div></dd></dl>
@@ -1685,7 +1687,6 @@
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=61a6639c"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script defer="defer" src="../../_static/mathjax/tex-mml-svg.js?v=f093f569"></script>
     <script src="../../_static/responsiveSvg.js?v=f16afd2d"></script>
     <script src="../../_static/attributes-single.js?v=cee42560"></script>
     <script src="../../_static/icon_gallery.js?v=86f39e20"></script>

@@ -1549,23 +1549,24 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoPolygon.vertices">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">vertices</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#manim_extensions.geometry.GeoPolygon.vertices" title="Link to this definition">¶</a></dt>
-<dd><p>The polygon vertices as an <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">3)</span></code> array.</p>
+<dd><p>The vertices of the polygon.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The polygon vertices as an <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">3)</span></code> array.</p>
+<dd class="field-odd"><p>An array of shape <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">3)</span></code>.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div id="geopolygonverticesscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoPolygonVerticesScene <a class="headerlink" href="#geopolygonverticesscene">¶</a></p><img alt="../../_images/GeoPolygonVerticesScene-22cd9dd2.png" class="align-center" src="../../_images/GeoPolygonVerticesScene-22cd9dd2.png" />
+<p class="admonition-title">Example: GeoPolygonVerticesScene <a class="headerlink" href="#geopolygonverticesscene">¶</a></p><img alt="../../_images/GeoPolygonVerticesScene-2d8a291d.png" class="align-center" src="../../_images/GeoPolygonVerticesScene-2d8a291d.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoPolygon</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoPolygonVerticesScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoPolygon</span><span class="p">([</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">VGroup</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">Dot</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">]))</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"vertices = </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">VGroup</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">Dot</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">]),</span> <span class="n">label</span><span class="p">)</span>
 </pre></div>
 </div>
 </div></dd></dl>
@@ -1573,23 +1574,24 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoPolygon.side_lengths">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">side_lengths</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#manim_extensions.geometry.GeoPolygon.side_lengths" title="Link to this definition">¶</a></dt>
-<dd><p>Length of every side, listed around the polygon.</p>
+<dd><p>The length of every side.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Length of every side, listed around the polygon.</p>
+<dd class="field-odd"><p>One length per side, ordered around the polygon.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div id="geopolygonsidelengthsscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoPolygonSideLengthsScene <a class="headerlink" href="#geopolygonsidelengthsscene">¶</a></p><img alt="../../_images/GeoPolygonSideLengthsScene-8f49f1f2.png" class="align-center" src="../../_images/GeoPolygonSideLengthsScene-8f49f1f2.png" />
+<p class="admonition-title">Example: GeoPolygonSideLengthsScene <a class="headerlink" href="#geopolygonsidelengthsscene">¶</a></p><img alt="../../_images/GeoPolygonSideLengthsScene-bf3f0e54.png" class="align-center" src="../../_images/GeoPolygonSideLengthsScene-bf3f0e54.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoPolygon</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoPolygonSideLengthsScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoPolygon</span><span class="p">([</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">)</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"side lengths = </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">'</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">polygon</span><span class="o">.</span><span class="n">side_lengths</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
 </pre></div>
 </div>
 </div></dd></dl>
@@ -1597,23 +1599,24 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoPolygon.perimeter">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">perimeter</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#manim_extensions.geometry.GeoPolygon.perimeter" title="Link to this definition">¶</a></dt>
-<dd><p>The total perimeter.</p>
+<dd><p>The distance around the polygon.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The total perimeter.</p>
+<dd class="field-odd"><p>The total perimeter, in scene units.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div id="geopolygonperimeterscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoPolygonPerimeterScene <a class="headerlink" href="#geopolygonperimeterscene">¶</a></p><img alt="../../_images/GeoPolygonPerimeterScene-be7e7ea5.png" class="align-center" src="../../_images/GeoPolygonPerimeterScene-be7e7ea5.png" />
+<p class="admonition-title">Example: GeoPolygonPerimeterScene <a class="headerlink" href="#geopolygonperimeterscene">¶</a></p><img alt="../../_images/GeoPolygonPerimeterScene-627b122d.png" class="align-center" src="../../_images/GeoPolygonPerimeterScene-627b122d.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoPolygon</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoPolygonPerimeterScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoPolygon</span><span class="p">([</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">)</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"perimeter = </span><span class="si">{</span><span class="n">polygon</span><span class="o">.</span><span class="n">perimeter</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
 </pre></div>
 </div>
 </div></dd></dl>
@@ -1621,23 +1624,24 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoPolygon.interior_angles">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">interior_angles</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#manim_extensions.geometry.GeoPolygon.interior_angles" title="Link to this definition">¶</a></dt>
-<dd><p>The interior angles in radians, listed per vertex.</p>
+<dd><p>The interior angle at every vertex.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The interior angles in radians, listed per vertex.</p>
+<dd class="field-odd"><p>One angle per vertex, in radians.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div id="geopolygoninterioranglesscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoPolygonInteriorAnglesScene <a class="headerlink" href="#geopolygoninterioranglesscene">¶</a></p><img alt="../../_images/GeoPolygonInteriorAnglesScene-6160f54d.png" class="align-center" src="../../_images/GeoPolygonInteriorAnglesScene-6160f54d.png" />
+<p class="admonition-title">Example: GeoPolygonInteriorAnglesScene <a class="headerlink" href="#geopolygoninterioranglesscene">¶</a></p><img alt="../../_images/GeoPolygonInteriorAnglesScene-4328926c.png" class="align-center" src="../../_images/GeoPolygonInteriorAnglesScene-4328926c.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoPolygon</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoPolygonInteriorAnglesScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoPolygon</span><span class="p">([</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">)</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"interior angles = </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">a</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">'</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">polygon</span><span class="o">.</span><span class="n">interior_angles</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
 </pre></div>
 </div>
 </div></dd></dl>
@@ -1645,23 +1649,24 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoPolygon.area">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">area</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#manim_extensions.geometry.GeoPolygon.area" title="Link to this definition">¶</a></dt>
-<dd><p>The shoelace polygon area.</p>
+<dd><p>The area enclosed by the polygon.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The shoelace polygon area.</p>
+<dd class="field-odd"><p>Enclosed area, in square scene units.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div id="geopolygonareascene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoPolygonAreaScene <a class="headerlink" href="#geopolygonareascene">¶</a></p><img alt="../../_images/GeoPolygonAreaScene-66e92f0e.png" class="align-center" src="../../_images/GeoPolygonAreaScene-66e92f0e.png" />
+<p class="admonition-title">Example: GeoPolygonAreaScene <a class="headerlink" href="#geopolygonareascene">¶</a></p><img alt="../../_images/GeoPolygonAreaScene-c398c1b5.png" class="align-center" src="../../_images/GeoPolygonAreaScene-c398c1b5.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoPolygon</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoPolygonAreaScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoPolygon</span><span class="p">([</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">)</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"area = </span><span class="si">{</span><span class="n">polygon</span><span class="o">.</span><span class="n">area</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
 </pre></div>
 </div>
 </div></dd></dl>
@@ -1669,23 +1674,28 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoPolygon.is_convex">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_convex</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="headerlink" href="#manim_extensions.geometry.GeoPolygon.is_convex" title="Link to this definition">¶</a></dt>
-<dd><p>Whether every turn has the same orientation (convex polygon).</p>
+<dd><p>Whether the polygon is convex.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Whether every turn has the same orientation (convex polygon).</p>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>Convexity flag; <code class="docutils literal notranslate"><span class="pre">True</span></code> when every turn shares the same</p></li>
+<li><p><em>orientation.</em></p></li>
+</ul>
+</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div id="geopolygonisconvexscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoPolygonIsConvexScene <a class="headerlink" href="#geopolygonisconvexscene">¶</a></p><img alt="../../_images/GeoPolygonIsConvexScene-cfad03ed.png" class="align-center" src="../../_images/GeoPolygonIsConvexScene-cfad03ed.png" />
+<p class="admonition-title">Example: GeoPolygonIsConvexScene <a class="headerlink" href="#geopolygonisconvexscene">¶</a></p><img alt="../../_images/GeoPolygonIsConvexScene-fd6a554e.png" class="align-center" src="../../_images/GeoPolygonIsConvexScene-fd6a554e.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoPolygon</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoPolygonIsConvexScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoPolygon</span><span class="p">([</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">)</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"convex = </span><span class="si">{</span><span class="n">polygon</span><span class="o">.</span><span class="n">is_convex</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
 </pre></div>
 </div>
 </div></dd></dl>

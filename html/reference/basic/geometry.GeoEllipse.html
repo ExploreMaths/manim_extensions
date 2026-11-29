@@ -1549,23 +1549,24 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoEllipse.semi_major">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">semi_major</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#manim_extensions.geometry.GeoEllipse.semi_major" title="Link to this definition">¶</a></dt>
-<dd><p>The semi-major axis length <code class="docutils literal notranslate"><span class="pre">a</span></code>.</p>
+<dd><p>The semi-major axis.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The semi-major axis length <code class="docutils literal notranslate"><span class="pre">a</span></code>.</p>
+<dd class="field-odd"><p>Half the width of the ellipse, in scene units.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div id="geoellipsesemimajorscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoEllipseSemiMajorScene <a class="headerlink" href="#geoellipsesemimajorscene">¶</a></p><img alt="../../_images/GeoEllipseSemiMajorScene-3ce1f0ec.png" class="align-center" src="../../_images/GeoEllipseSemiMajorScene-3ce1f0ec.png" />
+<p class="admonition-title">Example: GeoEllipseSemiMajorScene <a class="headerlink" href="#geoellipsesemimajorscene">¶</a></p><img alt="../../_images/GeoEllipseSemiMajorScene-70033f12.png" class="align-center" src="../../_images/GeoEllipseSemiMajorScene-70033f12.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoEllipse</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoEllipseSemiMajorScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">ellipse</span> <span class="o">=</span> <span class="n">GeoEllipse</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">,</span> <span class="n">Line</span><span class="p">(</span><span class="n">ellipse</span><span class="o">.</span><span class="n">get_left</span><span class="p">(),</span> <span class="n">ellipse</span><span class="o">.</span><span class="n">get_right</span><span class="p">(),</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">))</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"a = </span><span class="si">{</span><span class="n">ellipse</span><span class="o">.</span><span class="n">semi_major</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">,</span> <span class="n">Line</span><span class="p">(</span><span class="n">ellipse</span><span class="o">.</span><span class="n">get_left</span><span class="p">(),</span> <span class="n">ellipse</span><span class="o">.</span><span class="n">get_right</span><span class="p">(),</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">),</span> <span class="n">label</span><span class="p">)</span>
 </pre></div>
 </div>
 </div></dd></dl>
@@ -1573,23 +1574,24 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoEllipse.semi_minor">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">semi_minor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#manim_extensions.geometry.GeoEllipse.semi_minor" title="Link to this definition">¶</a></dt>
-<dd><p>The semi-minor axis length <code class="docutils literal notranslate"><span class="pre">b</span></code>.</p>
+<dd><p>The semi-minor axis.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The semi-minor axis length <code class="docutils literal notranslate"><span class="pre">b</span></code>.</p>
+<dd class="field-odd"><p>Half the height of the ellipse, in scene units.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div id="geoellipsesemiminorscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoEllipseSemiMinorScene <a class="headerlink" href="#geoellipsesemiminorscene">¶</a></p><img alt="../../_images/GeoEllipseSemiMinorScene-ead9e5a7.png" class="align-center" src="../../_images/GeoEllipseSemiMinorScene-ead9e5a7.png" />
+<p class="admonition-title">Example: GeoEllipseSemiMinorScene <a class="headerlink" href="#geoellipsesemiminorscene">¶</a></p><img alt="../../_images/GeoEllipseSemiMinorScene-9741cca8.png" class="align-center" src="../../_images/GeoEllipseSemiMinorScene-9741cca8.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoEllipse</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoEllipseSemiMinorScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">ellipse</span> <span class="o">=</span> <span class="n">GeoEllipse</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">,</span> <span class="n">Line</span><span class="p">(</span><span class="n">ellipse</span><span class="o">.</span><span class="n">get_top</span><span class="p">(),</span> <span class="n">ellipse</span><span class="o">.</span><span class="n">get_bottom</span><span class="p">(),</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">))</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"b = </span><span class="si">{</span><span class="n">ellipse</span><span class="o">.</span><span class="n">semi_minor</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">,</span> <span class="n">Line</span><span class="p">(</span><span class="n">ellipse</span><span class="o">.</span><span class="n">get_top</span><span class="p">(),</span> <span class="n">ellipse</span><span class="o">.</span><span class="n">get_bottom</span><span class="p">(),</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">),</span> <span class="n">label</span><span class="p">)</span>
 </pre></div>
 </div>
 </div></dd></dl>
@@ -1597,23 +1599,24 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoEllipse.focal_distance">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">focal_distance</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#manim_extensions.geometry.GeoEllipse.focal_distance" title="Link to this definition">¶</a></dt>
-<dd><p>The centre-to-focus distance <span class="math notranslate nohighlight">\(c = \sqrt{a^2-b^2}\)</span>.</p>
+<dd><p>The offset of the foci from the centre.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The centre-to-focus distance <span class="math notranslate nohighlight">\(c = \sqrt{a^2-b^2}\)</span>.</p>
+<dd class="field-odd"><p>That offset, in scene units.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div id="geoellipsefocaldistancescene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoEllipseFocalDistanceScene <a class="headerlink" href="#geoellipsefocaldistancescene">¶</a></p><img alt="../../_images/GeoEllipseFocalDistanceScene-6c5404b6.png" class="align-center" src="../../_images/GeoEllipseFocalDistanceScene-6c5404b6.png" />
+<p class="admonition-title">Example: GeoEllipseFocalDistanceScene <a class="headerlink" href="#geoellipsefocaldistancescene">¶</a></p><img alt="../../_images/GeoEllipseFocalDistanceScene-4936acc5.png" class="align-center" src="../../_images/GeoEllipseFocalDistanceScene-4936acc5.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoEllipse</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoEllipseFocalDistanceScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">ellipse</span> <span class="o">=</span> <span class="n">GeoEllipse</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">,</span> <span class="n">VGroup</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">Dot</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">ellipse</span><span class="o">.</span><span class="n">foci</span><span class="p">]))</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"c = </span><span class="si">{</span><span class="n">ellipse</span><span class="o">.</span><span class="n">focal_distance</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">,</span> <span class="n">VGroup</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">Dot</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">ellipse</span><span class="o">.</span><span class="n">foci</span><span class="p">]),</span> <span class="n">label</span><span class="p">)</span>
 </pre></div>
 </div>
 </div></dd></dl>
@@ -1621,23 +1624,24 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoEllipse.eccentricity">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">eccentricity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#manim_extensions.geometry.GeoEllipse.eccentricity" title="Link to this definition">¶</a></dt>
-<dd><p>The eccentricity <span class="math notranslate nohighlight">\(e = c/a\)</span>.</p>
+<dd><p>The eccentricity of the ellipse.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The eccentricity <span class="math notranslate nohighlight">\(e = c/a\)</span>.</p>
+<dd class="field-odd"><p>The ratio between the focal distance and the semi-major axis.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div id="geoellipseeccentricityscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoEllipseEccentricityScene <a class="headerlink" href="#geoellipseeccentricityscene">¶</a></p><img alt="../../_images/GeoEllipseEccentricityScene-6314c06c.png" class="align-center" src="../../_images/GeoEllipseEccentricityScene-6314c06c.png" />
+<p class="admonition-title">Example: GeoEllipseEccentricityScene <a class="headerlink" href="#geoellipseeccentricityscene">¶</a></p><img alt="../../_images/GeoEllipseEccentricityScene-e980453f.png" class="align-center" src="../../_images/GeoEllipseEccentricityScene-e980453f.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoEllipse</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoEllipseEccentricityScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">ellipse</span> <span class="o">=</span> <span class="n">GeoEllipse</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">)</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"e = </span><span class="si">{</span><span class="n">ellipse</span><span class="o">.</span><span class="n">eccentricity</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
 </pre></div>
 </div>
 </div></dd></dl>
@@ -1645,23 +1649,24 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoEllipse.foci">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">foci</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.manim.community/en/stable/reference/manim.typing.html#manim.typing.Point3D" title="(in Manim)"><span class="pre">Point3D</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#manim_extensions.geometry.GeoEllipse.foci" title="Link to this definition">¶</a></dt>
-<dd><p>The two focus points as 3-D arrays.</p>
+<dd><p>The two focus points.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The two focus points as 3-D arrays.</p>
+<dd class="field-odd"><p>Both foci as 3-D arrays, ordered left to right.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div id="geoellipsefociscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoEllipseFociScene <a class="headerlink" href="#geoellipsefociscene">¶</a></p><img alt="../../_images/GeoEllipseFociScene-892a2e08.png" class="align-center" src="../../_images/GeoEllipseFociScene-892a2e08.png" />
+<p class="admonition-title">Example: GeoEllipseFociScene <a class="headerlink" href="#geoellipsefociscene">¶</a></p><img alt="../../_images/GeoEllipseFociScene-9f5d3331.png" class="align-center" src="../../_images/GeoEllipseFociScene-9f5d3331.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoEllipse</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoEllipseFociScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">ellipse</span> <span class="o">=</span> <span class="n">GeoEllipse</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">,</span> <span class="n">VGroup</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">Dot</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">ellipse</span><span class="o">.</span><span class="n">foci</span><span class="p">]))</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"foci = (</span><span class="si">{</span><span class="n">ellipse</span><span class="o">.</span><span class="n">foci</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">ellipse</span><span class="o">.</span><span class="n">foci</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">) and (</span><span class="si">{</span><span class="n">ellipse</span><span class="o">.</span><span class="n">foci</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">ellipse</span><span class="o">.</span><span class="n">foci</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">22</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">,</span> <span class="n">VGroup</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">Dot</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">ellipse</span><span class="o">.</span><span class="n">foci</span><span class="p">]),</span> <span class="n">label</span><span class="p">)</span>
 </pre></div>
 </div>
 </div></dd></dl>
@@ -1669,23 +1674,24 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoEllipse.area">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">area</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#manim_extensions.geometry.GeoEllipse.area" title="Link to this definition">¶</a></dt>
-<dd><p>The ellipse area <span class="math notranslate nohighlight">\(\pi a b\)</span>.</p>
+<dd><p>The area enclosed by the ellipse.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The ellipse area <span class="math notranslate nohighlight">\(\pi a b\)</span>.</p>
+<dd class="field-odd"><p>Enclosed area, in square scene units.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div id="geoellipseareascene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoEllipseAreaScene <a class="headerlink" href="#geoellipseareascene">¶</a></p><img alt="../../_images/GeoEllipseAreaScene-73e35966.png" class="align-center" src="../../_images/GeoEllipseAreaScene-73e35966.png" />
+<p class="admonition-title">Example: GeoEllipseAreaScene <a class="headerlink" href="#geoellipseareascene">¶</a></p><img alt="../../_images/GeoEllipseAreaScene-b2853c0f.png" class="align-center" src="../../_images/GeoEllipseAreaScene-b2853c0f.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoEllipse</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoEllipseAreaScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">ellipse</span> <span class="o">=</span> <span class="n">GeoEllipse</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">)</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"area = </span><span class="si">{</span><span class="n">ellipse</span><span class="o">.</span><span class="n">area</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
 </pre></div>
 </div>
 </div></dd></dl>
@@ -1693,23 +1699,24 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoEllipse.circumference_approx">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">circumference_approx</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#manim_extensions.geometry.GeoEllipse.circumference_approx" title="Link to this definition">¶</a></dt>
-<dd><p>The ellipse perimeter using Ramanujan’s approximation.</p>
+<dd><p>The perimeter estimated by Ramanujan’s approximation.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The ellipse perimeter using Ramanujan’s approximation.</p>
+<dd class="field-odd"><p>The estimated perimeter, in scene units.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div id="geoellipsecircumferenceapproxscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoEllipseCircumferenceApproxScene <a class="headerlink" href="#geoellipsecircumferenceapproxscene">¶</a></p><img alt="../../_images/GeoEllipseCircumferenceApproxScene-03551362.png" class="align-center" src="../../_images/GeoEllipseCircumferenceApproxScene-03551362.png" />
+<p class="admonition-title">Example: GeoEllipseCircumferenceApproxScene <a class="headerlink" href="#geoellipsecircumferenceapproxscene">¶</a></p><img alt="../../_images/GeoEllipseCircumferenceApproxScene-3ab35bae.png" class="align-center" src="../../_images/GeoEllipseCircumferenceApproxScene-3ab35bae.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoEllipse</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoEllipseCircumferenceApproxScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">ellipse</span> <span class="o">=</span> <span class="n">GeoEllipse</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">)</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"perimeter = </span><span class="si">{</span><span class="n">ellipse</span><span class="o">.</span><span class="n">circumference_approx</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
 </pre></div>
 </div>
 </div></dd></dl>
@@ -1807,7 +1814,6 @@
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=61a6639c"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script defer="defer" src="../../_static/mathjax/tex-mml-svg.js?v=f093f569"></script>
     <script src="../../_static/responsiveSvg.js?v=f16afd2d"></script>
     <script src="../../_static/attributes-single.js?v=cee42560"></script>
     <script src="../../_static/icon_gallery.js?v=86f39e20"></script>

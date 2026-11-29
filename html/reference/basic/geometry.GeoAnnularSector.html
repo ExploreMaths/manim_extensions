@@ -1550,16 +1550,16 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoAnnularSector.central_angle">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">central_angle</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#manim_extensions.geometry.GeoAnnularSector.central_angle" title="Link to this definition">¶</a></dt>
-<dd><p>The swept central angle in radians.</p>
+<dd><p>The swept central angle.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The swept central angle in radians.</p>
+<dd class="field-odd"><p>The angle in radians.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div id="geoannularsectorcentralanglescene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoAnnularSectorCentralAngleScene <a class="headerlink" href="#geoannularsectorcentralanglescene">¶</a></p><img alt="../../_images/GeoAnnularSectorCentralAngleScene-26e7d45a.png" class="align-center" src="../../_images/GeoAnnularSectorCentralAngleScene-26e7d45a.png" />
+<p class="admonition-title">Example: GeoAnnularSectorCentralAngleScene <a class="headerlink" href="#geoannularsectorcentralanglescene">¶</a></p><img alt="../../_images/GeoAnnularSectorCentralAngleScene-bf3c12b8.png" class="align-center" src="../../_images/GeoAnnularSectorCentralAngleScene-bf3c12b8.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoAnnularSector</span>
 
@@ -1567,7 +1567,8 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">sector</span> <span class="o">=</span> <span class="n">GeoAnnularSector</span><span class="p">(</span><span class="n">inner_radius</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">outer_radius</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
         <span class="n">sector</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">2.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">sector</span><span class="p">)</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"central angle = </span><span class="si">{</span><span class="n">sector</span><span class="o">.</span><span class="n">central_angle</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> rad"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">sector</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
 </pre></div>
 </div>
 </div></dd></dl>
@@ -1575,16 +1576,16 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoAnnularSector.inner_arc_length">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">inner_arc_length</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#manim_extensions.geometry.GeoAnnularSector.inner_arc_length" title="Link to this definition">¶</a></dt>
-<dd><p>The inner arc length <span class="math notranslate nohighlight">\(r\theta\)</span>.</p>
+<dd><p>The length of the inner arc.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The inner arc length <span class="math notranslate nohighlight">\(r\theta\)</span>.</p>
+<dd class="field-odd"><p>That arc length, in scene units.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div id="geoannularsectorinnerarclengthscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoAnnularSectorInnerArcLengthScene <a class="headerlink" href="#geoannularsectorinnerarclengthscene">¶</a></p><img alt="../../_images/GeoAnnularSectorInnerArcLengthScene-28ff6562.png" class="align-center" src="../../_images/GeoAnnularSectorInnerArcLengthScene-28ff6562.png" />
+<p class="admonition-title">Example: GeoAnnularSectorInnerArcLengthScene <a class="headerlink" href="#geoannularsectorinnerarclengthscene">¶</a></p><img alt="../../_images/GeoAnnularSectorInnerArcLengthScene-fd300b88.png" class="align-center" src="../../_images/GeoAnnularSectorInnerArcLengthScene-fd300b88.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoAnnularSector</span>
 
@@ -1592,7 +1593,8 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">sector</span> <span class="o">=</span> <span class="n">GeoAnnularSector</span><span class="p">(</span><span class="n">inner_radius</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">outer_radius</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
         <span class="n">sector</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">2.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">sector</span><span class="p">)</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"inner arc = </span><span class="si">{</span><span class="n">sector</span><span class="o">.</span><span class="n">inner_arc_length</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">sector</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
 </pre></div>
 </div>
 </div></dd></dl>
@@ -1600,16 +1602,16 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoAnnularSector.outer_arc_length">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">outer_arc_length</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#manim_extensions.geometry.GeoAnnularSector.outer_arc_length" title="Link to this definition">¶</a></dt>
-<dd><p>The outer arc length <span class="math notranslate nohighlight">\(R\theta\)</span>.</p>
+<dd><p>The length of the outer arc.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The outer arc length <span class="math notranslate nohighlight">\(R\theta\)</span>.</p>
+<dd class="field-odd"><p>That arc length, in scene units.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div id="geoannularsectorouterarclengthscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoAnnularSectorOuterArcLengthScene <a class="headerlink" href="#geoannularsectorouterarclengthscene">¶</a></p><img alt="../../_images/GeoAnnularSectorOuterArcLengthScene-e1ed0c35.png" class="align-center" src="../../_images/GeoAnnularSectorOuterArcLengthScene-e1ed0c35.png" />
+<p class="admonition-title">Example: GeoAnnularSectorOuterArcLengthScene <a class="headerlink" href="#geoannularsectorouterarclengthscene">¶</a></p><img alt="../../_images/GeoAnnularSectorOuterArcLengthScene-f58a31d5.png" class="align-center" src="../../_images/GeoAnnularSectorOuterArcLengthScene-f58a31d5.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoAnnularSector</span>
 
@@ -1617,7 +1619,8 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">sector</span> <span class="o">=</span> <span class="n">GeoAnnularSector</span><span class="p">(</span><span class="n">inner_radius</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">outer_radius</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
         <span class="n">sector</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">2.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">sector</span><span class="p">)</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"outer arc = </span><span class="si">{</span><span class="n">sector</span><span class="o">.</span><span class="n">outer_arc_length</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">sector</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
 </pre></div>
 </div>
 </div></dd></dl>
@@ -1625,16 +1628,16 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoAnnularSector.area">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">area</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#manim_extensions.geometry.GeoAnnularSector.area" title="Link to this definition">¶</a></dt>
-<dd><p>The annular sector area <span class="math notranslate nohighlight">\(\tfrac{1}{2}(R^2-r^2)\theta\)</span>.</p>
+<dd><p>The area of the annular sector.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The annular sector area <span class="math notranslate nohighlight">\(\tfrac{1}{2}(R^2-r^2)\theta\)</span>.</p>
+<dd class="field-odd"><p>That area, in square scene units.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div id="geoannularsectorareascene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoAnnularSectorAreaScene <a class="headerlink" href="#geoannularsectorareascene">¶</a></p><img alt="../../_images/GeoAnnularSectorAreaScene-334ab09e.png" class="align-center" src="../../_images/GeoAnnularSectorAreaScene-334ab09e.png" />
+<p class="admonition-title">Example: GeoAnnularSectorAreaScene <a class="headerlink" href="#geoannularsectorareascene">¶</a></p><img alt="../../_images/GeoAnnularSectorAreaScene-53c1966f.png" class="align-center" src="../../_images/GeoAnnularSectorAreaScene-53c1966f.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoAnnularSector</span>
 
@@ -1642,7 +1645,8 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">sector</span> <span class="o">=</span> <span class="n">GeoAnnularSector</span><span class="p">(</span><span class="n">inner_radius</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">outer_radius</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
         <span class="n">sector</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">2.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">sector</span><span class="p">)</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"area = </span><span class="si">{</span><span class="n">sector</span><span class="o">.</span><span class="n">area</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">sector</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
 </pre></div>
 </div>
 </div></dd></dl>
@@ -1737,7 +1741,6 @@
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=61a6639c"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script defer="defer" src="../../_static/mathjax/tex-mml-svg.js?v=f093f569"></script>
     <script src="../../_static/responsiveSvg.js?v=f16afd2d"></script>
     <script src="../../_static/attributes-single.js?v=cee42560"></script>
     <script src="../../_static/icon_gallery.js?v=86f39e20"></script>

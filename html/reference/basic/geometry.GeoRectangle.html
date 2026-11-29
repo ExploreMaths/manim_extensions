@@ -1550,16 +1550,16 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoRectangle.diagonal_length">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">diagonal_length</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#manim_extensions.geometry.GeoRectangle.diagonal_length" title="Link to this definition">¶</a></dt>
-<dd><p>Length of a diagonal.</p>
+<dd><p>The length of a diagonal.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Length of a diagonal.</p>
+<dd class="field-odd"><p>The diagonal length, in scene units.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div id="georectanglediagonallengthscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoRectangleDiagonalLengthScene <a class="headerlink" href="#georectanglediagonallengthscene">¶</a></p><img alt="../../_images/GeoRectangleDiagonalLengthScene-74410132.png" class="align-center" src="../../_images/GeoRectangleDiagonalLengthScene-74410132.png" />
+<p class="admonition-title">Example: GeoRectangleDiagonalLengthScene <a class="headerlink" href="#georectanglediagonallengthscene">¶</a></p><img alt="../../_images/GeoRectangleDiagonalLengthScene-cff68533.png" class="align-center" src="../../_images/GeoRectangleDiagonalLengthScene-cff68533.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRectangle</span>
 
@@ -1567,7 +1567,8 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">rectangle</span> <span class="o">=</span> <span class="n">GeoRectangle</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mf">3.4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">1.8</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
         <span class="n">rectangle</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.25</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">rectangle</span><span class="p">,</span> <span class="n">Line</span><span class="p">(</span><span class="n">rectangle</span><span class="o">.</span><span class="n">get_corner</span><span class="p">(</span><span class="n">UL</span><span class="p">),</span> <span class="n">rectangle</span><span class="o">.</span><span class="n">get_corner</span><span class="p">(</span><span class="n">DR</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">))</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"diagonal = </span><span class="si">{</span><span class="n">rectangle</span><span class="o">.</span><span class="n">diagonal_length</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">rectangle</span><span class="p">,</span> <span class="n">Line</span><span class="p">(</span><span class="n">rectangle</span><span class="o">.</span><span class="n">get_corner</span><span class="p">(</span><span class="n">UL</span><span class="p">),</span> <span class="n">rectangle</span><span class="o">.</span><span class="n">get_corner</span><span class="p">(</span><span class="n">DR</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">),</span> <span class="n">label</span><span class="p">)</span>
 </pre></div>
 </div>
 </div></dd></dl>
@@ -1575,16 +1576,16 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoRectangle.diagonal_angle">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">diagonal_angle</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#manim_extensions.geometry.GeoRectangle.diagonal_angle" title="Link to this definition">¶</a></dt>
-<dd><p>The acute angle between the two diagonals, in radians.</p>
+<dd><p>The acute angle between the diagonals.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The acute angle between the two diagonals, in radians.</p>
+<dd class="field-odd"><p>The angle in radians.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div id="georectanglediagonalanglescene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoRectangleDiagonalAngleScene <a class="headerlink" href="#georectanglediagonalanglescene">¶</a></p><img alt="../../_images/GeoRectangleDiagonalAngleScene-25291af6.png" class="align-center" src="../../_images/GeoRectangleDiagonalAngleScene-25291af6.png" />
+<p class="admonition-title">Example: GeoRectangleDiagonalAngleScene <a class="headerlink" href="#georectanglediagonalanglescene">¶</a></p><img alt="../../_images/GeoRectangleDiagonalAngleScene-2840c415.png" class="align-center" src="../../_images/GeoRectangleDiagonalAngleScene-2840c415.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRectangle</span>
 
@@ -1592,7 +1593,8 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">rectangle</span> <span class="o">=</span> <span class="n">GeoRectangle</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mf">3.4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">1.8</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
         <span class="n">rectangle</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.25</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">rectangle</span><span class="p">,</span> <span class="n">VGroup</span><span class="p">(</span><span class="n">Line</span><span class="p">(</span><span class="n">rectangle</span><span class="o">.</span><span class="n">get_corner</span><span class="p">(</span><span class="n">UL</span><span class="p">),</span> <span class="n">rectangle</span><span class="o">.</span><span class="n">get_corner</span><span class="p">(</span><span class="n">DR</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">),</span> <span class="n">Line</span><span class="p">(</span><span class="n">rectangle</span><span class="o">.</span><span class="n">get_corner</span><span class="p">(</span><span class="n">UR</span><span class="p">),</span> <span class="n">rectangle</span><span class="o">.</span><span class="n">get_corner</span><span class="p">(</span><span class="n">DL</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)))</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"diagonal angle = </span><span class="si">{</span><span class="n">rectangle</span><span class="o">.</span><span class="n">diagonal_angle</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> rad"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">rectangle</span><span class="p">,</span> <span class="n">VGroup</span><span class="p">(</span><span class="n">Line</span><span class="p">(</span><span class="n">rectangle</span><span class="o">.</span><span class="n">get_corner</span><span class="p">(</span><span class="n">UL</span><span class="p">),</span> <span class="n">rectangle</span><span class="o">.</span><span class="n">get_corner</span><span class="p">(</span><span class="n">DR</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">),</span> <span class="n">Line</span><span class="p">(</span><span class="n">rectangle</span><span class="o">.</span><span class="n">get_corner</span><span class="p">(</span><span class="n">UR</span><span class="p">),</span> <span class="n">rectangle</span><span class="o">.</span><span class="n">get_corner</span><span class="p">(</span><span class="n">DL</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)),</span> <span class="n">label</span><span class="p">)</span>
 </pre></div>
 </div>
 </div></dd></dl>
@@ -1600,16 +1602,16 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoRectangle.area">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">area</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#manim_extensions.geometry.GeoRectangle.area" title="Link to this definition">¶</a></dt>
-<dd><p>The rectangle area.</p>
+<dd><p>The area of the rectangle.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The rectangle area.</p>
+<dd class="field-odd"><p>Enclosed area, in square scene units.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div id="georectangleareascene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoRectangleAreaScene <a class="headerlink" href="#georectangleareascene">¶</a></p><img alt="../../_images/GeoRectangleAreaScene-0d3374ae.png" class="align-center" src="../../_images/GeoRectangleAreaScene-0d3374ae.png" />
+<p class="admonition-title">Example: GeoRectangleAreaScene <a class="headerlink" href="#georectangleareascene">¶</a></p><img alt="../../_images/GeoRectangleAreaScene-d0acaa2f.png" class="align-center" src="../../_images/GeoRectangleAreaScene-d0acaa2f.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRectangle</span>
 
@@ -1617,7 +1619,8 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">rectangle</span> <span class="o">=</span> <span class="n">GeoRectangle</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mf">3.4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">1.8</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
         <span class="n">rectangle</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.25</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">rectangle</span><span class="p">)</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"area = </span><span class="si">{</span><span class="n">rectangle</span><span class="o">.</span><span class="n">area</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">rectangle</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
 </pre></div>
 </div>
 </div></dd></dl>
