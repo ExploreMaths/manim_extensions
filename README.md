@@ -19,6 +19,7 @@
   <a href="https://manim-extensions.readthedocs.io/en/latest/"><img src="https://img.shields.io/readthedocs/manim-extensions/latest?style=flat&logo=readthedocs&logoColor=white&label=Documentation" alt="Documentation" /></a>
   <a href="https://github.com/ExploreMaths/manim_extensions/actions/workflows/python-package.yml"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/ExploreMaths/manim_extensions/main/.github/badges/coverage.json&label=PyTest%20Coverage" alt="PyTest Coverage" /></a>
   <a href="https://manim-extensions.readthedocs.io/en/latest/reference/index.html"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/ExploreMaths/manim_extensions/main/.github/badges/docs-coverage.json&label=Docs%20Coverage" alt="Docs Coverage" /></a>
+  <a href="https://www.codefactor.io/repository/github/exploremaths/manim_extensions/overview/main"><img src="https://www.codefactor.io/repository/github/exploremaths/manim_extensions/badge/main" alt="CodeFactor" /></a>
   <a href="https://github.com/ExploreMaths/manim_extensions/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg?style=flat&label=License" alt="License" /></a>
 </p>
 
