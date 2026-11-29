@@ -24,6 +24,11 @@ undirected and directed graphs.
 The code is bundled inside ``manim_extensions`` as the
 :mod:`~manim_extensions.weighted_line` subpackage.
 
+
+.. inheritance-diagram:: manim_extensions.weighted_line.WeightedLine
+   :parts: 1
+   :private-bases:
+
 Features
 --------
 

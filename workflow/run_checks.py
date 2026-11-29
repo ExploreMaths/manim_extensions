@@ -137,6 +137,15 @@ CHECKS: dict[str, Check] = {
         "validate-extras", "static", py("workflow/validate_extras.py")
     ),
     "validate-rst": Check("validate-rst", "static", py("workflow/validate_rst.py")),
+    "validate-inheritance-diagrams": Check(
+        "validate-inheritance-diagrams",
+        "static",
+        (
+            sys.executable,
+            str(SCRIPT_DIR / "workflow/update_inheritance_diagrams.py"),
+            "--check",
+        ),
+    ),
     "validate-intersphinx": Check(
         "validate-intersphinx", "static", py("workflow/validate_intersphinx.py")
     ),
@@ -230,6 +239,7 @@ GROUPS: dict[str, tuple[str, ...]] = {
     "static": (
         "validate-extras",
         "validate-rst",
+        "validate-inheritance-diagrams",
         "validate-intersphinx",
         "validate-example-files",
         "validate-example-spacing",

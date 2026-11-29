@@ -22,6 +22,11 @@ scene-ready format.
 The code is bundled inside ``manim_extensions`` as the
 :mod:`~manim_extensions.automata` subpackage.
 
+
+.. inheritance-diagram:: manim_extensions.automata.mobjects.automata_dependencies.automata.FiniteStateAutomaton manim_extensions.automata.mobjects.automata_dependencies.automata.PushDownAutomaton manim_extensions.automata.mobjects.automata_dependencies.state.State manim_extensions.automata.mobjects.automata_dependencies.transition.ReadSymbol manim_extensions.automata.mobjects.automata_dependencies.transition.Transition manim_extensions.automata.mobjects.manim_animations.ManimAnimations manim_extensions.automata.mobjects.manim_automaton.ManimAutomaton manim_extensions.automata.mobjects.manim_automaton_input.ManimAutomataInput manim_extensions.automata.mobjects.manim_automaton_input.Token manim_extensions.automata.mobjects.manim_cli.ManimAutomataCLI manim_extensions.automata.mobjects.manim_deterministic_finite_state_automaton.ManimDeterministicFiniteAutomaton manim_extensions.automata.mobjects.manim_non_deterministic_finite_state_automaton.ManimNondeterministicFiniteAutomaton manim_extensions.automata.mobjects.manim_pushdown_automaton.ManimPushDownAutomaton manim_extensions.automata.mobjects.manim_pushdown_automaton.PushDownAutomatonRule manim_extensions.automata.mobjects.manim_state.ManimState manim_extensions.automata.mobjects.manim_transition.ManimPushDownAutomatonTransition manim_extensions.automata.mobjects.manim_transition.ManimTransition manim_extensions.automata.mobjects.manim_turing_machine.ManimTuringMachine
+   :parts: 1
+   :private-bases:
+
 Features
 --------
 

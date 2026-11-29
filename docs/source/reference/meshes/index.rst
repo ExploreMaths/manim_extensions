@@ -22,6 +22,11 @@ visualisations of geometry, triangulation, and topology.
 The code is bundled inside ``manim_extensions`` as the
 :mod:`~manim_extensions.meshes` subpackage.
 
+
+.. inheritance-diagram:: manim_extensions.meshes.delaunay.delaunay_criterion.CircumCircle manim_extensions.meshes.delaunay.divide_and_conquer.DivideAndConquer manim_extensions.meshes.delaunay.voronoi.VoronoiDelaunay manim_extensions.meshes.exceptions.BadParameterException manim_extensions.meshes.exceptions.FaultyVarArrayException manim_extensions.meshes.exceptions.InvalidMeshDimensionsException manim_extensions.meshes.exceptions.InvalidMeshException manim_extensions.meshes.exceptions.InvalidRequestException manim_extensions.meshes.exceptions.InvalidShapeException manim_extensions.meshes.exceptions.InvalidTypeException manim_extensions.meshes.exceptions.MeshIndexException manim_extensions.meshes.models.data_models.mesh.Mesh manim_extensions.meshes.models.manim_models.basic_mesh.Manim2DMesh manim_extensions.meshes.models.manim_models.basic_mesh.ManimMesh manim_extensions.meshes.models.manim_models.opengl_mesh.FastManimMesh manim_extensions.meshes.models.manim_models.triangle_mesh.TriangleManim2DMesh
+   :parts: 1
+   :private-bases:
+
 Features
 --------
 

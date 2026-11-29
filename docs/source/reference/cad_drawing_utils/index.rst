@@ -21,6 +21,11 @@ mapping, rounded corners, and Bezier helpers to Manim.
 The code is bundled inside ``manim_extensions`` as the
 :mod:`~manim_extensions.cad_drawing_utils` subpackage.
 
+
+.. inheritance-diagram:: manim_extensions.cad_drawing_utils.dimensions.AngleDimension3Point manim_extensions.cad_drawing_utils.dimensions.AngleDimensionMob manim_extensions.cad_drawing_utils.dimensions.CADArrowHead manim_extensions.cad_drawing_utils.dimensions.LinearDimension manim_extensions.cad_drawing_utils.dimensions.PointerLabelFree manim_extensions.cad_drawing_utils.dimensions.PointerToMob manim_extensions.cad_drawing_utils.hatch.HatchLines manim_extensions.cad_drawing_utils.path_mapper.CurveWarp manim_extensions.cad_drawing_utils.path_mapper.DashDotMobject manim_extensions.cad_drawing_utils.path_mapper.DashedLineMobject manim_extensions.cad_drawing_utils.path_mapper.PathMapper manim_extensions.cad_drawing_utils.path_mapper.PathOffsetMobject manim_extensions.cad_drawing_utils.utils.BezierHandlebars
+   :parts: 1
+   :private-bases:
+
 Features
 --------
 

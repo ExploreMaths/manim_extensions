@@ -22,6 +22,11 @@ message-order visualisations.
 The code is bundled inside ``manim_extensions`` as the
 :mod:`~manim_extensions.sequence_diagram` subpackage.
 
+
+.. inheritance-diagram:: manim_extensions.sequence_diagram.seq_action.SeqAction manim_extensions.sequence_diagram.seq_actor.SeqActor manim_extensions.sequence_diagram.seq_object.SeqObject
+   :parts: 1
+   :private-bases:
+
 Features
 --------
 

@@ -22,6 +22,11 @@ correctly in Manim scenes.
 The code is bundled inside ``manim_extensions`` as the
 :mod:`~manim_extensions.arabic` subpackage.
 
+
+.. inheritance-diagram:: manim_extensions.arabic.text.ArabicTemplate manim_extensions.arabic.text.ArabicText
+   :parts: 1
+   :private-bases:
+
 Features
 --------
 

@@ -21,6 +21,11 @@ cell value updates, resizing, and styling.
 The code is bundled inside ``manim_extensions`` as the
 :mod:`~manim_extensions.table` subpackage.
 
+
+.. inheritance-diagram:: manim_extensions.table.cell.Cell manim_extensions.table.row.Row manim_extensions.table.table.Table
+   :parts: 1
+   :private-bases:
+
 Features
 --------
 

@@ -23,6 +23,11 @@ The involute geometry computations use SciPy.
 The code is bundled inside ``manim_extensions`` as the :mod:`~manim_extensions.gearbox`
 subpackage.
 
+
+.. inheritance-diagram:: manim_extensions.gearbox.gear_mobjects.gear_mobject.Gear manim_extensions.gearbox.gear_mobjects.gear_mobject.Rack
+   :parts: 1
+   :private-bases:
+
 Features
 --------
 

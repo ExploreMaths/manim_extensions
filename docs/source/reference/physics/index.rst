@@ -22,6 +22,11 @@ and demonstration scenes.
 The code is bundled inside ``manim_extensions`` as the
 :mod:`~manim_extensions.physics` subpackage.
 
+
+.. inheritance-diagram:: manim_extensions.physics.electromagnetism.electrostatics.Charge manim_extensions.physics.electromagnetism.electrostatics.ElectricField manim_extensions.physics.electromagnetism.magnetostatics.MagneticField manim_extensions.physics.electromagnetism.magnetostatics.Wire manim_extensions.physics.optics.lenses.Lens manim_extensions.physics.optics.rays.Ray manim_extensions.physics.rigid_mechanics.pendulum.MultiPendulum manim_extensions.physics.rigid_mechanics.pendulum.Pendulum manim_extensions.physics.rigid_mechanics.rigid_mechanics.PhysicsAttributes manim_extensions.physics.rigid_mechanics.rigid_mechanics.PhysicsMobject manim_extensions.physics.rigid_mechanics.rigid_mechanics.Space manim_extensions.physics.rigid_mechanics.rigid_mechanics.SpaceScene manim_extensions.physics.wave.LinearWave manim_extensions.physics.wave.RadialWave manim_extensions.physics.wave.StandingWave
+   :parts: 1
+   :private-bases:
+
 Features
 --------
 

@@ -20,6 +20,11 @@ automatically, so you do not need a Nerd Font installed on your system.
 Because the code is bundled in ``manim_extensions``, no separate
 ``pip install manim-nerdfont-icons`` step is required.
 
+
+.. inheritance-diagram:: manim_extensions.nerdfont.icons.NerdFontIcon
+   :parts: 1
+   :private-bases:
+
 Usage
 -----
 

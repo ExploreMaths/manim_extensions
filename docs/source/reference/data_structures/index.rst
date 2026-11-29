@@ -21,6 +21,11 @@ structures such as arrays, variables, and indices in algorithm explanations.
 The code is bundled inside ``manim_extensions`` as the
 :mod:`~manim_extensions.data_structures` subpackage.
 
+
+.. inheritance-diagram:: manim_extensions.data_structures.m_array.MArray manim_extensions.data_structures.m_array.MArrayElement manim_extensions.data_structures.m_array.MArrayPointer manim_extensions.data_structures.m_array.MArraySlidingWindow manim_extensions.data_structures.m_array.UpdateIndices manim_extensions.data_structures.m_enum.MArrayDirection manim_extensions.data_structures.m_enum.MArrayElementComp manim_extensions.data_structures.m_variable.MVariable
+   :parts: 1
+   :private-bases:
+
 Features
 --------
 

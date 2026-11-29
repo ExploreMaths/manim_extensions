@@ -7,6 +7,11 @@ MindMap
 
 .. automodule:: manim_extensions.mindmap
 
+
+.. inheritance-diagram:: manim_extensions.mindmap.algorithms.alg_catalog.CatalogLayout manim_extensions.mindmap.algorithms.alg_catalog.CatalogNode manim_extensions.mindmap.algorithms.alg_standard.StandardLayout manim_extensions.mindmap.algorithms.alg_standard.TreeNode manim_extensions.mindmap.algorithms.alg_tidy_tree.IYLNode manim_extensions.mindmap.algorithms.alg_tidy_tree.NodeLike manim_extensions.mindmap.algorithms.alg_tidy_tree.TidyTreeLayout manim_extensions.mindmap.algorithms.alg_tidy_tree.WrappedTree manim_extensions.mindmap.algorithms.alg_time_line.TimeLineLayout manim_extensions.mindmap.algorithms.alg_time_line.TimelineNode manim_extensions.mindmap.algorithms.layout.Layout manim_extensions.mindmap.algorithms.layout_config.LayoutConfig manim_extensions.mindmap.algorithms.layout_config.LayoutDirection manim_extensions.mindmap.algorithms.layout_config.LayoutType manim_extensions.mindmap.algorithms.layout_factory.LayoutFactory manim_extensions.mindmap.animations.animations.AbstractLayoutAnimation manim_extensions.mindmap.animations.animations.AlterNode manim_extensions.mindmap.animations.animations.InsertNode manim_extensions.mindmap.animations.animations.LayoutAnimation manim_extensions.mindmap.animations.animations.RemoveNode manim_extensions.mindmap.animations.animations.ScaleNode manim_extensions.mindmap.mindmap.base.AbstractMap manim_extensions.mindmap.mindmap.base.MindMapSpec manim_extensions.mindmap.mindmap.base.NodeMobject manim_extensions.mindmap.mindmap.mindmap.CatalogMap manim_extensions.mindmap.mindmap.mindmap.MindMap manim_extensions.mindmap.mindmap.mindmap.StandardMap manim_extensions.mindmap.mindmap.mindmap.TimeLine manim_extensions.mindmap.nodes.node.Node manim_extensions.mindmap.nodes.node.NodeState manim_extensions.mindmap.nodes.node.NodeStyle manim_extensions.mindmap.nodes.node.StyleSpec
+   :parts: 1
+   :private-bases:
+
 .. unlinked-class-ok-file Layout
 
 .. vendored-status:: jj-math/manim-mindmap

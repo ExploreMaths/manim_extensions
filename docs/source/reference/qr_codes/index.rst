@@ -23,6 +23,11 @@ The code is bundled inside ``manim_extensions`` as the
 :class:`~manim_extensions.qr_codes.qr.QRCode` with the payload and optional
 styling arguments.
 
+
+.. inheritance-diagram:: manim_extensions.qr_codes.qr.QRCode
+   :parts: 1
+   :private-bases:
+
 .. important::
 
    The optional ``icon`` argument uses the bundled
