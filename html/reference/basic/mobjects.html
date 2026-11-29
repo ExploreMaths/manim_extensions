@@ -356,9 +356,6 @@
 <li class="toctree-l4"><a class="reference internal" href="mobjects.ExtendedLine.html">ExtendedLine</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mobjects.FileTree.html">FileTree</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mobjects.LabelDot.html">LabelDot</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mobjects.MathTexBrace.html">MathTexBrace</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mobjects.MathTexDoublearrow.html">MathTexDoublearrow</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mobjects.MathTexLine.html">MathTexLine</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mobjects.ObjectBorder.html">ObjectBorder</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mobjects.PerpendicularLine.html">PerpendicularLine</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mobjects.PerpendicularSign.html">PerpendicularSign</a></li>
@@ -1518,10 +1515,10 @@ visualisation scenes, including labels, braces, dots, and LaTeX-wrapped
 objects.</p>
 <p>This module provides custom <a class="reference external" href="https://docs.manim.community/en/stable/reference/manim.mobject.mobject.Mobject.html#manim.mobject.mobject.Mobject" title="(in Manim)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mobject</span></code></a> subclasses
 that extend Manim’s built-in primitives with additional convenience features
-such as Chinese formula support, labelled dots, lines paired with formulas,
-and geometric construction helpers.</p>
-<div class="graphviz"><object data="../../_images/inheritance-42c14fc901a17b438a2eff072f2686a66466e173.svg" type="image/svg+xml" class="inheritance graphviz">
-<p class="warning">Inheritance diagram of manim_extensions.mobjects.ChineseMathTex, manim_extensions.mobjects.ColorText, manim_extensions.mobjects.CropImageMobject, manim_extensions.mobjects.ExtendedLine, manim_extensions.mobjects.FileTree, manim_extensions.mobjects.LabelDot, manim_extensions.mobjects.MathTexBrace, manim_extensions.mobjects.MathTexDoublearrow, manim_extensions.mobjects.MathTexLine, manim_extensions.mobjects.ObjectBorder, manim_extensions.mobjects.PerpendicularLine, manim_extensions.mobjects.PerpendicularSign, manim_extensions.mobjects.ShadowAround, manim_extensions.mobjects.ShortenedLine, manim_extensions.mobjects.ThreeDVector, manim_extensions.mobjects.Trail, manim_extensions.mobjects.TreeDiagram, manim_extensions.mobjects.VideoMobject</p></object></div>
+such as Chinese formula support, labelled dots and geometric construction
+helpers.</p>
+<div class="graphviz"><object data="../../_images/inheritance-02bd2dc38268adef0a0705003138ef37ed2438be.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of manim_extensions.mobjects.ChineseMathTex, manim_extensions.mobjects.ColorText, manim_extensions.mobjects.CropImageMobject, manim_extensions.mobjects.ExtendedLine, manim_extensions.mobjects.FileTree, manim_extensions.mobjects.LabelDot, manim_extensions.mobjects.ObjectBorder, manim_extensions.mobjects.PerpendicularLine, manim_extensions.mobjects.PerpendicularSign, manim_extensions.mobjects.ShadowAround, manim_extensions.mobjects.ShortenedLine, manim_extensions.mobjects.ThreeDVector, manim_extensions.mobjects.Trail, manim_extensions.mobjects.TreeDiagram, manim_extensions.mobjects.VideoMobject</p></object></div>
 <section id="classes">
 <h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">¶</a></h2>
 <div class="table-wrapper autosummary longtable docutils container">
@@ -1545,40 +1542,31 @@ and geometric construction helpers.</p>
 <tr class="row-even"><td><p><a class="reference internal" href="mobjects.LabelDot.html#manim_extensions.mobjects.LabelDot" title="manim_extensions.mobjects.LabelDot"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LabelDot</span></code></a></p></td>
 <td><p>A dot with a <a class="reference external" href="https://docs.manim.community/en/stable/reference/manim.mobject.text.tex_mobject.MathTex.html#manim.mobject.text.tex_mobject.MathTex" title="(in Manim)"><code class="xref py py-class docutils literal notranslate"><span class="pre">MathTex</span></code></a> label.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="mobjects.MathTexBrace.html#manim_extensions.mobjects.MathTexBrace" title="manim_extensions.mobjects.MathTexBrace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MathTexBrace</span></code></a></p></td>
-<td><p>A brace with a <a class="reference external" href="https://docs.manim.community/en/stable/reference/manim.mobject.text.tex_mobject.MathTex.html#manim.mobject.text.tex_mobject.MathTex" title="(in Manim)"><code class="xref py py-class docutils literal notranslate"><span class="pre">MathTex</span></code></a> formula.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="mobjects.MathTexDoublearrow.html#manim_extensions.mobjects.MathTexDoublearrow" title="manim_extensions.mobjects.MathTexDoublearrow"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MathTexDoublearrow</span></code></a></p></td>
-<td><p>A double arrow with a <a class="reference external" href="https://docs.manim.community/en/stable/reference/manim.mobject.text.tex_mobject.MathTex.html#manim.mobject.text.tex_mobject.MathTex" title="(in Manim)"><code class="xref py py-class docutils literal notranslate"><span class="pre">MathTex</span></code></a> formula.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="mobjects.MathTexLine.html#manim_extensions.mobjects.MathTexLine" title="manim_extensions.mobjects.MathTexLine"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MathTexLine</span></code></a></p></td>
-<td><p>A line segment paired with a <a class="reference external" href="https://docs.manim.community/en/stable/reference/manim.mobject.text.tex_mobject.MathTex.html#manim.mobject.text.tex_mobject.MathTex" title="(in Manim)"><code class="xref py py-class docutils literal notranslate"><span class="pre">MathTex</span></code></a> formula.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="mobjects.ObjectBorder.html#manim_extensions.mobjects.ObjectBorder" title="manim_extensions.mobjects.ObjectBorder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ObjectBorder</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="mobjects.ObjectBorder.html#manim_extensions.mobjects.ObjectBorder" title="manim_extensions.mobjects.ObjectBorder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ObjectBorder</span></code></a></p></td>
 <td><p>A border (and optional corner markers) that surrounds a mobject.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="mobjects.PerpendicularLine.html#manim_extensions.mobjects.PerpendicularLine" title="manim_extensions.mobjects.PerpendicularLine"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PerpendicularLine</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="mobjects.PerpendicularLine.html#manim_extensions.mobjects.PerpendicularLine" title="manim_extensions.mobjects.PerpendicularLine"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PerpendicularLine</span></code></a></p></td>
 <td><p>A perpendicular line segment from a point to a given line.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="mobjects.PerpendicularSign.html#manim_extensions.mobjects.PerpendicularSign" title="manim_extensions.mobjects.PerpendicularSign"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PerpendicularSign</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="mobjects.PerpendicularSign.html#manim_extensions.mobjects.PerpendicularSign" title="manim_extensions.mobjects.PerpendicularSign"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PerpendicularSign</span></code></a></p></td>
 <td><p>A right‑angle (perpendicular) sign.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="mobjects.ShadowAround.html#manim_extensions.mobjects.ShadowAround" title="manim_extensions.mobjects.ShadowAround"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ShadowAround</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="mobjects.ShadowAround.html#manim_extensions.mobjects.ShadowAround" title="manim_extensions.mobjects.ShadowAround"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ShadowAround</span></code></a></p></td>
 <td><p>A soft, blurred shadow surrounding the outline of a mobject.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="mobjects.ShortenedLine.html#manim_extensions.mobjects.ShortenedLine" title="manim_extensions.mobjects.ShortenedLine"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ShortenedLine</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="mobjects.ShortenedLine.html#manim_extensions.mobjects.ShortenedLine" title="manim_extensions.mobjects.ShortenedLine"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ShortenedLine</span></code></a></p></td>
 <td><p>A line segment shortened at both ends.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="mobjects.ThreeDVector.html#manim_extensions.mobjects.ThreeDVector" title="manim_extensions.mobjects.ThreeDVector"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ThreeDVector</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="mobjects.ThreeDVector.html#manim_extensions.mobjects.ThreeDVector" title="manim_extensions.mobjects.ThreeDVector"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ThreeDVector</span></code></a></p></td>
 <td><p>A 3D vector drawn as a cylindrical body with a conical tip.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="mobjects.Trail.html#manim_extensions.mobjects.Trail" title="manim_extensions.mobjects.Trail"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Trail</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="mobjects.Trail.html#manim_extensions.mobjects.Trail" title="manim_extensions.mobjects.Trail"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Trail</span></code></a></p></td>
 <td><p>A <a class="reference external" href="https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VGroup.html#manim.mobject.types.vectorized_mobject.VGroup" title="(in Manim)"><code class="xref py py-class docutils literal notranslate"><span class="pre">VGroup</span></code></a> tracing a fading trail behind a mobject.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="mobjects.TreeDiagram.html#manim_extensions.mobjects.TreeDiagram" title="manim_extensions.mobjects.TreeDiagram"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TreeDiagram</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="mobjects.TreeDiagram.html#manim_extensions.mobjects.TreeDiagram" title="manim_extensions.mobjects.TreeDiagram"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TreeDiagram</span></code></a></p></td>
 <td><p>A recursive tree diagram built from a nested dictionary.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="mobjects.VideoMobject.html#manim_extensions.mobjects.VideoMobject" title="manim_extensions.mobjects.VideoMobject"><code class="xref py py-obj docutils literal notranslate"><span class="pre">VideoMobject</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="mobjects.VideoMobject.html#manim_extensions.mobjects.VideoMobject" title="manim_extensions.mobjects.VideoMobject"><code class="xref py py-obj docutils literal notranslate"><span class="pre">VideoMobject</span></code></a></p></td>
 <td><p>An <a class="reference external" href="https://docs.manim.community/en/stable/reference/manim.mobject.types.image_mobject.ImageMobject.html#manim.mobject.types.image_mobject.ImageMobject" title="(in Manim)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImageMobject</span></code></a> that plays a video file via OpenCV.</p></td>
 </tr>
 </tbody>

@@ -356,9 +356,6 @@
 <li class="toctree-l4"><a class="reference internal" href="reference/basic/mobjects.ExtendedLine.html">ExtendedLine</a></li>
 <li class="toctree-l4"><a class="reference internal" href="reference/basic/mobjects.FileTree.html">FileTree</a></li>
 <li class="toctree-l4"><a class="reference internal" href="reference/basic/mobjects.LabelDot.html">LabelDot</a></li>
-<li class="toctree-l4"><a class="reference internal" href="reference/basic/mobjects.MathTexBrace.html">MathTexBrace</a></li>
-<li class="toctree-l4"><a class="reference internal" href="reference/basic/mobjects.MathTexDoublearrow.html">MathTexDoublearrow</a></li>
-<li class="toctree-l4"><a class="reference internal" href="reference/basic/mobjects.MathTexLine.html">MathTexLine</a></li>
 <li class="toctree-l4"><a class="reference internal" href="reference/basic/mobjects.ObjectBorder.html">ObjectBorder</a></li>
 <li class="toctree-l4"><a class="reference internal" href="reference/basic/mobjects.PerpendicularLine.html">PerpendicularLine</a></li>
 <li class="toctree-l4"><a class="reference internal" href="reference/basic/mobjects.PerpendicularSign.html">PerpendicularSign</a></li>
@@ -1823,6 +1820,16 @@ updated to describe the package-wide check rather than the first-party
 allowlist.</p></li>
 </ul>
 </section>
+<section id="removed-3">
+<h3>Removed (3)<a class="headerlink" href="#removed-3" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Dropped <code class="docutils literal notranslate"><span class="pre">MathTexLine</span></code>, <code class="docutils literal notranslate"><span class="pre">MathTexBrace</span></code> and <code class="docutils literal notranslate"><span class="pre">MathTexDoublearrow</span></code>. Each
+only wrapped a primitive (<code class="docutils literal notranslate"><span class="pre">Line</span></code>, <code class="docutils literal notranslate"><span class="pre">Brace</span></code>, <code class="docutils literal notranslate"><span class="pre">DoubleArrow</span></code>) in a
+<code class="docutils literal notranslate"><span class="pre">VGroup</span></code> next to <code class="docutils literal notranslate"><span class="pre">formula.next_to(primitive,</span> <span class="pre">direction)</span></code>; write that
+with <code class="docutils literal notranslate"><span class="pre">VGroup</span></code> and <code class="docutils literal notranslate"><span class="pre">next_to</span></code> directly instead. The inconsistently
+spelled <code class="docutils literal notranslate"><span class="pre">MathTexDoublearrow</span></code> name disappears with them.</p></li>
+</ul>
+</section>
 <section id="fixed-21">
 <h3>Fixed (21)<a class="headerlink" href="#fixed-21" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -2582,6 +2589,7 @@ Manim extensions.</p></li>
 <li><a class="reference internal" href="#v1-0-7-in-development">v1.0.7 <span class="sd-sphinx-override sd-badge sd-outline-primary sd-text-primary">In Development</span></a><ul>
 <li><a class="reference internal" href="#added-21">Added (21)</a></li>
 <li><a class="reference internal" href="#changed-35">Changed (35)</a></li>
+<li><a class="reference internal" href="#removed-3">Removed (3)</a></li>
 <li><a class="reference internal" href="#fixed-21">Fixed (21)</a></li>
 </ul>
 </li>
