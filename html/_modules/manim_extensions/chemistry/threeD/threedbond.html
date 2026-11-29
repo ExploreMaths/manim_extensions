@@ -2008,12 +2008,15 @@
 <span class="sd">               self.set_camera_orientation(phi=70 * DEGREES, theta=30 * DEGREES)</span>
 <span class="sd">               carbon = ThreeDAtom(get_element("C"), coords=np.array([0.0, 0.0, 0.0]))</span>
 <span class="sd">               oxygen = ThreeDAtom(get_element("O"), coords=np.array([1.2, 0.0, 0.0]))</span>
-<span class="sd">               single = ThreeDBond(from_atom=carbon, to_atom=oxygen, bond_type=1)</span>
-<span class="sd">               double = ThreeDBond(from_atom=carbon, to_atom=oxygen, bond_type=2)</span>
-<span class="sd">               triple = ThreeDBond(from_atom=carbon, to_atom=oxygen, bond_type=3)</span>
-<span class="sd">               for bond, height in zip((single, double, triple), (1.6, 0.0, -1.6)):</span>
+<span class="sd">               bonds = []</span>
+<span class="sd">               for bond_type, height in zip((1, 2, 3), (1.6, 0.0, -1.6)):</span>
+<span class="sd">                   bond = ThreeDBond(from_atom=carbon, to_atom=oxygen, bond_type=bond_type)</span>
 <span class="sd">                   bond.shift(np.array([0.0, height, 0.0]))</span>
-<span class="sd">               self.add(single, double, triple)</span>
+<span class="sd">                   bond.scale(2.0)</span>
+<span class="sd">                   bonds.append(bond)</span>
+<span class="sd">               carbon.scale(2.0)</span>
+<span class="sd">               oxygen.scale(2.0)</span>
+<span class="sd">               self.add(carbon, oxygen, *bonds)</span>
 <span class="sd">    """</span>
 
 <div class="viewcode-block" id="ThreeDBond.__str__">
@@ -2087,22 +2090,16 @@
 <span class="sd">        """</span>
         <span class="n">bond</span> <span class="o">=</span> <span class="n">OpenGLGroup</span><span class="p">()</span>
         <span class="n">midpoint</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">to_atom</span><span class="o">.</span><span class="n">coords</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">from_atom</span><span class="o">.</span><span class="n">coords</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
-        <span class="n">from_color</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">from_atom</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="s2">"color"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">getattr</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">from_atom</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="s2">"cpk_color"</span><span class="p">,</span> <span class="s2">"#ff00ff"</span>
-        <span class="p">)</span>
-        <span class="n">to_color</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">to_atom</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="s2">"color"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">getattr</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">to_atom</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="s2">"cpk_color"</span><span class="p">,</span> <span class="s2">"#ff00ff"</span>
-        <span class="p">)</span>
 
         <span class="n">half_bond_1</span> <span class="o">=</span> <span class="n">ThreeDLine</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">from_atom</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span>
             <span class="n">midpoint</span><span class="p">,</span>
-            <span class="n">color</span><span class="o">=</span><span class="n">cast</span><span class="p">(</span><span class="n">ManimColor</span><span class="p">,</span> <span class="n">from_color</span><span class="p">),</span>
+            <span class="n">color</span><span class="o">=</span><span class="n">cast</span><span class="p">(</span><span class="n">ManimColor</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">from_atom</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">color</span><span class="p">),</span>
         <span class="p">)</span>
         <span class="n">half_bond_2</span> <span class="o">=</span> <span class="n">ThreeDLine</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">to_atom</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span>
             <span class="n">midpoint</span><span class="p">,</span>
-            <span class="n">color</span><span class="o">=</span><span class="n">cast</span><span class="p">(</span><span class="n">ManimColor</span><span class="p">,</span> <span class="n">to_color</span><span class="p">),</span>
+            <span class="n">color</span><span class="o">=</span><span class="n">cast</span><span class="p">(</span><span class="n">ManimColor</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">to_atom</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">color</span><span class="p">),</span>
         <span class="p">)</span>
 
         <span class="n">bond</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">half_bond_1</span><span class="p">,</span> <span class="n">half_bond_2</span><span class="p">)</span>

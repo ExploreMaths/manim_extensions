@@ -1561,13 +1561,13 @@
 <span class="sd">               self.set_camera_orientation(phi=70 * DEGREES, theta=30 * DEGREES)</span>
 <span class="sd">               atoms = {</span>
 <span class="sd">                   1: {"element": get_element("C"), "coords": np.array([0.0, 0.0, 0.0])},</span>
-<span class="sd">                   2: {"element": get_element("O"), "coords": np.array([1.2, 0.0, 0.0])},</span>
+<span class="sd">                   2: {"element": get_element("O"), "coords": np.array([2.2, 0.0, 0.0])},</span>
 <span class="sd">               }</span>
 <span class="sd">               bonds = {1: [{"to": 2, "type": 2}]}</span>
 <span class="sd">               molecule = ThreeDMolecule(</span>
 <span class="sd">                   atoms_dict=atoms, bonds_dict=bonds, source_csv=None</span>
 <span class="sd">               )</span>
-<span class="sd">               molecule.scale(2.0)</span>
+<span class="sd">               molecule.scale(3.0)</span>
 <span class="sd">               self.add(molecule)</span>
 
 

@@ -1749,7 +1749,7 @@
     <span class="n">Og_ESP</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">..element.element</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..element.element</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span><span class="p">,</span> <span class="n">GenericElement</span>
 
 
 <div class="viewcode-block" id="mol_parser_string">
@@ -1966,7 +1966,14 @@
     <span class="k">else</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unsupported language: </span><span class="si">{</span><span class="n">language</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-    <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="n">Element</span><span class="p">,</span> <span class="n">element_dict</span><span class="p">[</span><span class="n">element</span><span class="p">])</span></div>
+    <span class="n">generic</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="n">GenericElement</span><span class="p">,</span> <span class="n">element_dict</span><span class="p">[</span><span class="n">element</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">Element</span><span class="p">(</span>
+        <span class="n">symbol</span><span class="o">=</span><span class="n">generic</span><span class="o">.</span><span class="n">symbol</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="n">generic</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+        <span class="n">atomic_number</span><span class="o">=</span><span class="n">generic</span><span class="o">.</span><span class="n">atomic_number</span><span class="p">,</span>
+        <span class="n">mass</span><span class="o">=</span><span class="n">generic</span><span class="o">.</span><span class="n">mass</span><span class="p">,</span>
+        <span class="n">color</span><span class="o">=</span><span class="n">generic</span><span class="o">.</span><span class="n">cpk_color</span><span class="p">,</span>
+    <span class="p">)</span></div>
 
 
 
