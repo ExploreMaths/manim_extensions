@@ -94,9 +94,9 @@ from base Manim in blue.
    manim_extensions.three_d.core.EllipsoidSurfaceScene
    manim_extensions.three_d.core.TorusSurfaceScene
    manim_extensions.three_d.core.HyperboloidOneSheetScene
-   manim_extensions.code_blocks.manim_code_blocks.Theme
-   manim_extensions.code_blocks.manim_code_blocks.ProgrammingLanguage
-   manim_extensions.code_blocks.manim_code_blocks.CodeBlock
+   manim_extensions.code_blocks.Theme
+   manim_extensions.code_blocks.ProgrammingLanguage
+   manim_extensions.code_blocks.CodeBlock
    manim_extensions.data_structures.m_array.MArrayElement
    manim_extensions.data_structures.m_array.MArray
    manim_extensions.data_structures.m_array.MArrayPointer
@@ -139,7 +139,7 @@ from base Manim in blue.
    manim_extensions.economics.ad_as.ADASDiagram
    manim_extensions.economics.is_lm.ISLMDiagram
    manim_extensions.economics.solow.SolowDiagram
-   manim_extensions.fontawesome.manim_fontawesome
+   manim_extensions.fontawesome
    manim_extensions.machine_learning.neural_network.neural_network.NeuralNetwork
    manim_extensions.machine_learning.decision_tree.decision_tree.DecisionTreeDiagram
    manim_extensions.pymunk.space.SpaceScene.SpaceScene
@@ -151,7 +151,7 @@ from base Manim in blue.
    manim_extensions.table.table.Table
    manim_extensions.table.row.Row
    manim_extensions.table.cell.Cell
-   manim_extensions.weighted_line.weighted_line.WeightedLine
+   manim_extensions.weighted_line.WeightedLine
    manim_extensions.nerdfont.icons.NerdFontIcon
    :parts: 1
    :private-bases:

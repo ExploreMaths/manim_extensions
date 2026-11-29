@@ -29,3 +29,19 @@ These scene classes provide the moving-camera rig used by the straightedge-and-c
            self.draw_arc(niddle_point=A, pen_point=B, angle=PI / 2)
            self.put_compass_aside(4 * LEFT)
            self.wait()
+
+Modules
+-------
+
+.. autosummary::
+   :nosignatures:
+
+   ~compass_scene
+   ~ruler_scene
+
+.. toctree::
+   :hidden:
+   :maxdepth: 1
+
+   compass_scene
+   ruler_scene

@@ -21,16 +21,16 @@ Classes
 .. autosummary::
    :nosignatures:
 
-   ~manim_extensions.animations.FadeInRandom
-   ~manim_extensions.animations.FadeOutRandom
-   ~manim_extensions.animations.GrowRandom
-   ~manim_extensions.animations.HighLightWithLines
-   ~manim_extensions.animations.LaggedCreation
-   ~manim_extensions.animations.PassingRectangle
-   ~manim_extensions.animations.ReversedWrite
-   ~manim_extensions.animations.TypeWriter
-   ~manim_extensions.animations.UnHighLightWithLines
-   ~manim_extensions.animations.WriteRandom
+   FadeInRandom
+   FadeOutRandom
+   GrowRandom
+   HighLightWithLines
+   LaggedCreation
+   PassingRectangle
+   ReversedWrite
+   TypeWriter
+   UnHighLightWithLines
+   WriteRandom
 
 Functions
 ---------

@@ -44,9 +44,9 @@ icons — attribute access returns a ready-made
 
 Available styles:
 
-- :data:`~manim_extensions.fontawesome.manim_fontawesome.solid` – solid (filled) icons (Font Awesome ``fas`` set).
-- :data:`~manim_extensions.fontawesome.manim_fontawesome.regular` – regular (outline) icons (Font Awesome ``far`` set).
-- :data:`~manim_extensions.fontawesome.manim_fontawesome.brand` – brand / logo icons (Font Awesome ``fab`` set).
+- :data:`~manim_extensions.fontawesome.solid` – solid (filled) icons (Font Awesome ``fas`` set).
+- :data:`~manim_extensions.fontawesome.regular` – regular (outline) icons (Font Awesome ``far`` set).
+- :data:`~manim_extensions.fontawesome.brand` – brand / logo icons (Font Awesome ``fab`` set).
 
 Any bundled icon name works as an attribute on its style namespace — for
 example, the regular-style angry face:
@@ -62,7 +62,7 @@ example, the regular-style angry face:
            self.camera.background_color = BLACK
            self.add(regular.face_angry)
 
-The variable :data:`~manim_extensions.fontawesome.manim_fontawesome.FONT_AWESOME_VERSION` reports the bundled Font Awesome
+The variable :data:`~manim_extensions.fontawesome.FONT_AWESOME_VERSION` reports the bundled Font Awesome
 version string.
 
 Gallery
@@ -125,22 +125,37 @@ A wall of solid icons, staggered in and spun like on the
            ))
            self.wait()
 
-Modules
+Classes
 -------
 
 .. autosummary::
    :nosignatures:
 
-   ~manim_fontawesome
+   ~Brand
+   ~BrandEnum
+   ~Regular
+   ~RegularEnum
+   ~Solid
+   ~SolidEnum
+
+Functions
+---------
+
+.. autofunction:: manim_extensions.fontawesome.list_icons
 
 Constants
 ---------
 
-.. autodata:: manim_extensions.fontawesome.FONT_AWESOME_VERSION
-   :no-value:
+.. autoall:: manim_extensions.fontawesome
+   :types: data
 
 .. toctree::
    :hidden:
    :maxdepth: 1
 
-   manim_fontawesome/index
+   Brand
+   BrandEnum
+   Regular
+   RegularEnum
+   Solid
+   SolidEnum

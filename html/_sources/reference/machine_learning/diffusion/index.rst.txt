@@ -9,7 +9,7 @@ diffusion
 Usage
 -----
 
-The MCMC helpers are building blocks for diffusion and sampling scenes; import the sampler and visualisation helpers from the `mcmc` module.
+The MCMC helpers are building blocks for diffusion and sampling scenes; import the sampler and visualisation helpers from the ``mcmc`` module.
 
 .. code-block:: python
 

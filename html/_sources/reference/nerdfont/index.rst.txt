@@ -75,11 +75,9 @@ Modules
    ~icons
    ~icons_dict
 
-Constants
----------
-
-.. autoall:: manim_extensions.nerdfont
-   :types: data
+The public constants live in the modules above: the icon-name table
+:data:`~manim_extensions.nerdfont.icons_dict.SYMBOLS_UNICODE` is defined in
+:mod:`~manim_extensions.nerdfont.icons_dict`.
 
 .. toctree::
    :hidden:
