@@ -1072,11 +1072,11 @@ class GeoLine(Line):
 
     @property
     def midpoint(self) -> Point3D:
-        """The midpoint of the segment as a 3-D array.
+        """The midpoint of the segment.
 
         Returns
         -------
-            The midpoint of the segment as a 3-D array.
+            The point halfway along the segment, as a 3-D array.
 
         Examples
         --------
@@ -1090,12 +1090,13 @@ class GeoLine(Line):
                def construct(self):
                    line = GeoLine(LEFT * 2.5, RIGHT * 2.5, color=BLUE)
                    tick = Line(line.midpoint + UP * 1.2, line.midpoint + DOWN * 1.2, color=YELLOW)
-                   self.add(line, tick, Dot(line.midpoint, color=YELLOW))
+                   label = Text(f"midpoint = ({line.midpoint[0]:.2f}, {line.midpoint[1]:.2f})", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(line, tick, Dot(line.midpoint, color=YELLOW), label)
         """
         return _point3((self.get_start() + self.get_end()) / 2.0)
 
     def division_points(self, n: int) -> list[Point3D]:
-        """Return the interior points that split the segment into ``n`` equal parts.
+        """Return the interior points that split the segment into equal parts.
 
         Parameters
         ----------
@@ -1104,7 +1105,8 @@ class GeoLine(Line):
 
         Returns
         -------
-            The ``n - 1`` interior division points, in order from start to end.
+            The division points ordered from start to end; empty when fewer
+            than two parts are requested.
 
         Examples
         --------
@@ -1118,7 +1120,8 @@ class GeoLine(Line):
                def construct(self):
                    line = GeoLine(LEFT * 2.5, RIGHT * 2.5, color=BLUE)
                    tick = Line(line.midpoint + UP * 1.2, line.midpoint + DOWN * 1.2, color=YELLOW)
-                   self.add(line, tick, VGroup(*[Dot(p, color=YELLOW) for p in line.division_points(4)]))
+                   label = Text(f"division points = {len(line.division_points(4))}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(line, tick, VGroup(*[Dot(p, color=YELLOW) for p in line.division_points(4)]), label)
         """
         if n < 2:
             return []
@@ -1127,7 +1130,7 @@ class GeoLine(Line):
         return [_point3(start + (end - start) * index / n) for index in range(1, n)]
 
     def perpendicular_at(self, point: Point3DLike) -> Line:
-        """Return a line through ``point`` perpendicular to this line.
+        """Return a line through a point perpendicular to this line.
 
         Parameters
         ----------
@@ -1136,8 +1139,8 @@ class GeoLine(Line):
 
         Returns
         -------
-            A :class:`~manim.mobject.geometry.line.Line` centred on ``point``,
-            with the same length as this segment.
+            A line centred on the given point, with the same length as this
+            segment.
 
         Examples
         --------
@@ -1184,11 +1187,11 @@ class GeoCircle(Circle):
 
     @property
     def diameter(self) -> float:
-        """The circle's diameter.
+        """The diameter of the circle.
 
         Returns
         -------
-            The circle's diameter.
+            Twice the radius, in scene units.
 
         Examples
         --------
@@ -1201,17 +1204,18 @@ class GeoCircle(Circle):
            class GeoCircleDiameterScene(Scene):
                def construct(self):
                    circle = GeoCircle(radius=1.5, color=BLUE)
-                   self.add(circle, Line(circle.get_left(), circle.get_right(), color=YELLOW))
+                   label = Text(f"diameter = {circle.diameter:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(circle, Line(circle.get_left(), circle.get_right(), color=YELLOW), label)
         """
         return 2.0 * float(self.radius)
 
     @property
     def circumference(self) -> float:
-        """The circle's circumference.
+        """The length of the outline.
 
         Returns
         -------
-            The circle's circumference.
+            That outline length, in scene units.
 
         Examples
         --------
@@ -1224,17 +1228,18 @@ class GeoCircle(Circle):
            class GeoCircleCircumferenceScene(Scene):
                def construct(self):
                    circle = GeoCircle(radius=1.5, color=BLUE)
-                   self.add(circle)
+                   label = Text(f"circumference = {circle.circumference:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(circle, label)
         """
         return 2.0 * math.pi * float(self.radius)
 
     @property
     def area(self) -> float:
-        """The circle's area.
+        """The area enclosed by the circle.
 
         Returns
         -------
-            The circle's area.
+            Enclosed area, in square scene units.
 
         Examples
         --------
@@ -1247,12 +1252,13 @@ class GeoCircle(Circle):
            class GeoCircleAreaScene(Scene):
                def construct(self):
                    circle = GeoCircle(radius=1.5, color=BLUE)
-                   self.add(circle)
+                   label = Text(f"area = {circle.area:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(circle, label)
         """
         return math.pi * float(self.radius) ** 2
 
     def chord_length(self, angle_1: float, angle_2: float) -> float:
-        """Return the chord length between two angles on the circle.
+        """Return the length of the chord between two angles.
 
         Parameters
         ----------
@@ -1263,7 +1269,7 @@ class GeoCircle(Circle):
 
         Returns
         -------
-            The straight chord length between the two points.
+            The straight distance between the two end points.
 
         Examples
         --------
@@ -1280,13 +1286,14 @@ class GeoCircle(Circle):
                    p1 = center + circle.radius * RIGHT
                    p2 = center + circle.radius * UP
                    chord = Line(p1, p2, color=YELLOW)
-                   self.add(circle, chord)
+                   label = Text(f"chord length = {circle.chord_length(0, PI / 2):.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(circle, chord, label)
         """
         delta = abs(angle_2 - angle_1)
         return 2.0 * float(self.radius) * abs(math.sin(delta / 2.0))
 
     def chord_distance(self, chord_len: float) -> float:
-        """Return the perpendicular distance from the centre to a chord.
+        """Return the distance from the centre to a chord.
 
         Parameters
         ----------
@@ -1295,8 +1302,8 @@ class GeoCircle(Circle):
 
         Returns
         -------
-            The chord's distance from the centre.  When ``chord_len`` exceeds
-            the diameter the distance is clamped to zero.
+            The perpendicular distance; clamped to zero when the chord exceeds
+            the diameter.
 
         Examples
         --------
@@ -1313,13 +1320,14 @@ class GeoCircle(Circle):
                    p1 = center + circle.radius * RIGHT
                    p2 = center + circle.radius * UP
                    chord = Line(p1, p2, color=YELLOW)
-                   self.add(circle, chord)
+                   label = Text(f"chord distance = {circle.chord_distance(circle.chord_length(0, PI / 2)):.2f}", font_size=24, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(circle, chord, label)
         """
         squared = max(0.0, float(self.radius) ** 2 - (chord_len / 2.0) ** 2)
         return math.sqrt(squared)
 
     def tangent_at(self, angle: float) -> Line:
-        """Return the tangent line at the point on ``angle``.
+        """Return the tangent at the point with the given angle.
 
         Parameters
         ----------
@@ -1328,7 +1336,7 @@ class GeoCircle(Circle):
 
         Returns
         -------
-            A :class:`~manim.mobject.geometry.line.Line` tangent to the circle.
+            A line touching the circle at that point.
 
         Examples
         --------
@@ -1375,11 +1383,11 @@ class GeoEllipse(Ellipse):
 
     @property
     def semi_major(self) -> float:
-        """The semi-major axis length ``a``.
+        """The semi-major axis.
 
         Returns
         -------
-            The semi-major axis length ``a``.
+            Half the width of the ellipse, in scene units.
 
         Examples
         --------
@@ -1392,17 +1400,18 @@ class GeoEllipse(Ellipse):
            class GeoEllipseSemiMajorScene(Scene):
                def construct(self):
                    ellipse = GeoEllipse(width=4, height=2, color=BLUE)
-                   self.add(ellipse, Line(ellipse.get_left(), ellipse.get_right(), color=YELLOW))
+                   label = Text(f"a = {ellipse.semi_major:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(ellipse, Line(ellipse.get_left(), ellipse.get_right(), color=YELLOW), label)
         """
         return max(float(self.width), float(self.height)) / 2.0
 
     @property
     def semi_minor(self) -> float:
-        """The semi-minor axis length ``b``.
+        """The semi-minor axis.
 
         Returns
         -------
-            The semi-minor axis length ``b``.
+            Half the height of the ellipse, in scene units.
 
         Examples
         --------
@@ -1415,17 +1424,18 @@ class GeoEllipse(Ellipse):
            class GeoEllipseSemiMinorScene(Scene):
                def construct(self):
                    ellipse = GeoEllipse(width=4, height=2, color=BLUE)
-                   self.add(ellipse, Line(ellipse.get_top(), ellipse.get_bottom(), color=YELLOW))
+                   label = Text(f"b = {ellipse.semi_minor:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(ellipse, Line(ellipse.get_top(), ellipse.get_bottom(), color=YELLOW), label)
         """
         return min(float(self.width), float(self.height)) / 2.0
 
     @property
     def focal_distance(self) -> float:
-        r"""The centre-to-focus distance :math:`c = \sqrt{a^2-b^2}`.
+        """The offset of the foci from the centre.
 
         Returns
         -------
-            The centre-to-focus distance :math:`c = \sqrt{a^2-b^2}`.
+            That offset, in scene units.
 
         Examples
         --------
@@ -1438,17 +1448,18 @@ class GeoEllipse(Ellipse):
            class GeoEllipseFocalDistanceScene(Scene):
                def construct(self):
                    ellipse = GeoEllipse(width=4, height=2, color=BLUE)
-                   self.add(ellipse, VGroup(*[Dot(f, color=YELLOW) for f in ellipse.foci]))
+                   label = Text(f"c = {ellipse.focal_distance:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(ellipse, VGroup(*[Dot(f, color=YELLOW) for f in ellipse.foci]), label)
         """
         return math.sqrt(max(0.0, self.semi_major**2 - self.semi_minor**2))
 
     @property
     def eccentricity(self) -> float:
-        """The eccentricity :math:`e = c/a`.
+        """The eccentricity of the ellipse.
 
         Returns
         -------
-            The eccentricity :math:`e = c/a`.
+            The ratio between the focal distance and the semi-major axis.
 
         Examples
         --------
@@ -1461,18 +1472,19 @@ class GeoEllipse(Ellipse):
            class GeoEllipseEccentricityScene(Scene):
                def construct(self):
                    ellipse = GeoEllipse(width=4, height=2, color=BLUE)
-                   self.add(ellipse)
+                   label = Text(f"e = {ellipse.eccentricity:.3f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(ellipse, label)
         """
         major = self.semi_major
         return self.focal_distance / major if major > _EPS else 0.0
 
     @property
     def foci(self) -> list[Point3D]:
-        """The two focus points as 3-D arrays.
+        """The two focus points.
 
         Returns
         -------
-            The two focus points as 3-D arrays.
+            Both foci as 3-D arrays, ordered left to right.
 
         Examples
         --------
@@ -1485,7 +1497,8 @@ class GeoEllipse(Ellipse):
            class GeoEllipseFociScene(Scene):
                def construct(self):
                    ellipse = GeoEllipse(width=4, height=2, color=BLUE)
-                   self.add(ellipse, VGroup(*[Dot(f, color=YELLOW) for f in ellipse.foci]))
+                   label = Text(f"foci = ({ellipse.foci[0][0]:.2f}, {ellipse.foci[0][1]:.2f}) and ({ellipse.foci[1][0]:.2f}, {ellipse.foci[1][1]:.2f})", font_size=22, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(ellipse, VGroup(*[Dot(f, color=YELLOW) for f in ellipse.foci]), label)
         """
         center = self.get_center()
         focal = self.focal_distance
@@ -1501,11 +1514,11 @@ class GeoEllipse(Ellipse):
 
     @property
     def area(self) -> float:
-        r"""The ellipse area :math:`\pi a b`.
+        """The area enclosed by the ellipse.
 
         Returns
         -------
-            The ellipse area :math:`\pi a b`.
+            Enclosed area, in square scene units.
 
         Examples
         --------
@@ -1518,17 +1531,18 @@ class GeoEllipse(Ellipse):
            class GeoEllipseAreaScene(Scene):
                def construct(self):
                    ellipse = GeoEllipse(width=4, height=2, color=BLUE)
-                   self.add(ellipse)
+                   label = Text(f"area = {ellipse.area:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(ellipse, label)
         """
         return math.pi * self.semi_major * self.semi_minor
 
     @property
     def circumference_approx(self) -> float:
-        """The ellipse perimeter using Ramanujan's approximation.
+        """The perimeter estimated by Ramanujan's approximation.
 
         Returns
         -------
-            The ellipse perimeter using Ramanujan's approximation.
+            The estimated perimeter, in scene units.
 
         Examples
         --------
@@ -1541,7 +1555,8 @@ class GeoEllipse(Ellipse):
            class GeoEllipseCircumferenceApproxScene(Scene):
                def construct(self):
                    ellipse = GeoEllipse(width=4, height=2, color=BLUE)
-                   self.add(ellipse)
+                   label = Text(f"perimeter = {ellipse.circumference_approx:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(ellipse, label)
         """
         a = self.semi_major
         b = self.semi_minor
@@ -1568,11 +1583,11 @@ class GeoArc(Arc):
 
     @property
     def arc_length(self) -> float:
-        r"""The arc length :math:`r\theta`.
+        """The length along the arc.
 
         Returns
         -------
-            The arc length :math:`r\theta`.
+            The arc length, in scene units.
 
         Examples
         --------
@@ -1586,17 +1601,18 @@ class GeoArc(Arc):
                def construct(self):
                    arc = GeoArc(radius=2.0, angle=1.4, color=BLUE)
                    arc.scale(2.6)
-                   self.add(arc)
+                   label = Text(f"arc length = {arc.arc_length:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(arc, label)
         """
         return float(self.radius) * float(self.angle)
 
     @property
     def sector_area(self) -> float:
-        r"""The area of the full sector swept by the arc, :math:`\tfrac{1}{2} r^2 \theta`.
+        """The area of the full sector spanned by the arc.
 
         Returns
         -------
-            The area of the full sector swept by the arc, :math:`\tfrac{1}{2} r^2 \theta`.
+            That sector area, in square scene units.
 
         Examples
         --------
@@ -1610,17 +1626,18 @@ class GeoArc(Arc):
                def construct(self):
                    arc = GeoArc(radius=2.0, angle=1.4, color=BLUE)
                    arc.scale(2.6)
-                   self.add(arc)
+                   label = Text(f"sector area = {arc.sector_area:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(arc, label)
         """
         return 0.5 * float(self.radius) ** 2 * float(self.angle)
 
     @property
     def segment_area(self) -> float:
-        """The circular segment area (sector minus triangle).
+        """The area between the arc and its chord.
 
         Returns
         -------
-            The circular segment area (sector minus triangle).
+            The segment area, in square scene units.
 
         Examples
         --------
@@ -1634,7 +1651,8 @@ class GeoArc(Arc):
                def construct(self):
                    arc = GeoArc(radius=2.0, angle=1.4, color=BLUE)
                    arc.scale(2.6)
-                   self.add(arc)
+                   label = Text(f"segment area = {arc.segment_area:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(arc, label)
         """
         return self.sector_area - 0.5 * float(self.radius) ** 2 * math.sin(
             float(self.angle)
@@ -1661,11 +1679,11 @@ class GeoSector(Sector):
 
     @property
     def arc_length(self) -> float:
-        r"""The outer arc length :math:`R\theta`.
+        """The length of the outer arc.
 
         Returns
         -------
-            The outer arc length :math:`R\theta`.
+            The arc length, in scene units.
 
         Examples
         --------
@@ -1679,17 +1697,18 @@ class GeoSector(Sector):
                def construct(self):
                    sector = GeoSector(radius=1.4, angle=1.2, color=BLUE)
                    sector.scale(1.9)
-                   self.add(sector)
+                   label = Text(f"arc length = {sector.arc_length:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(sector, label)
         """
         return float(self.outer_radius) * float(self.angle)
 
     @property
     def area(self) -> float:
-        r"""The sector area :math:`\tfrac{1}{2} R^2 \theta`.
+        """The area of the sector.
 
         Returns
         -------
-            The sector area :math:`\tfrac{1}{2} R^2 \theta`.
+            The sector area, in square scene units.
 
         Examples
         --------
@@ -1703,7 +1722,8 @@ class GeoSector(Sector):
                def construct(self):
                    sector = GeoSector(radius=1.4, angle=1.2, color=BLUE)
                    sector.scale(1.9)
-                   self.add(sector)
+                   label = Text(f"area = {sector.area:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(sector, label)
         """
         return 0.5 * float(self.outer_radius) ** 2 * float(self.angle)
 
@@ -1727,11 +1747,11 @@ class GeoAnnulus(Annulus):
 
     @property
     def area(self) -> float:
-        r"""The annulus area :math:`\pi(R^2-r^2)`.
+        """The area of the ring.
 
         Returns
         -------
-            The annulus area :math:`\pi(R^2-r^2)`.
+            The ring area, in square scene units.
 
         Examples
         --------
@@ -1744,7 +1764,8 @@ class GeoAnnulus(Annulus):
            class GeoAnnulusAreaScene(Scene):
                def construct(self):
                    ring = GeoAnnulus(inner_radius=0.6, outer_radius=1.2, color=BLUE)
-                   self.add(ring)
+                   label = Text(f"area = {ring.area:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(ring, label)
         """
         return math.pi * (float(self.outer_radius) ** 2 - float(self.inner_radius) ** 2)
 
@@ -1769,11 +1790,11 @@ class GeoAnnularSector(AnnularSector):
 
     @property
     def central_angle(self) -> float:
-        """The swept central angle in radians.
+        """The swept central angle.
 
         Returns
         -------
-            The swept central angle in radians.
+            The angle in radians.
 
         Examples
         --------
@@ -1787,17 +1808,18 @@ class GeoAnnularSector(AnnularSector):
                def construct(self):
                    sector = GeoAnnularSector(inner_radius=0.7, outer_radius=1.4, angle=1.0, color=BLUE)
                    sector.scale(2.4)
-                   self.add(sector)
+                   label = Text(f"central angle = {sector.central_angle:.2f} rad", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(sector, label)
         """
         return float(self.angle)
 
     @property
     def inner_arc_length(self) -> float:
-        r"""The inner arc length :math:`r\theta`.
+        """The length of the inner arc.
 
         Returns
         -------
-            The inner arc length :math:`r\theta`.
+            That arc length, in scene units.
 
         Examples
         --------
@@ -1811,17 +1833,18 @@ class GeoAnnularSector(AnnularSector):
                def construct(self):
                    sector = GeoAnnularSector(inner_radius=0.7, outer_radius=1.4, angle=1.0, color=BLUE)
                    sector.scale(2.4)
-                   self.add(sector)
+                   label = Text(f"inner arc = {sector.inner_arc_length:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(sector, label)
         """
         return float(self.inner_radius) * float(self.angle)
 
     @property
     def outer_arc_length(self) -> float:
-        r"""The outer arc length :math:`R\theta`.
+        """The length of the outer arc.
 
         Returns
         -------
-            The outer arc length :math:`R\theta`.
+            That arc length, in scene units.
 
         Examples
         --------
@@ -1835,17 +1858,18 @@ class GeoAnnularSector(AnnularSector):
                def construct(self):
                    sector = GeoAnnularSector(inner_radius=0.7, outer_radius=1.4, angle=1.0, color=BLUE)
                    sector.scale(2.4)
-                   self.add(sector)
+                   label = Text(f"outer arc = {sector.outer_arc_length:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(sector, label)
         """
         return float(self.outer_radius) * float(self.angle)
 
     @property
     def area(self) -> float:
-        r"""The annular sector area :math:`\tfrac{1}{2}(R^2-r^2)\theta`.
+        """The area of the annular sector.
 
         Returns
         -------
-            The annular sector area :math:`\tfrac{1}{2}(R^2-r^2)\theta`.
+            That area, in square scene units.
 
         Examples
         --------
@@ -1859,7 +1883,8 @@ class GeoAnnularSector(AnnularSector):
                def construct(self):
                    sector = GeoAnnularSector(inner_radius=0.7, outer_radius=1.4, angle=1.0, color=BLUE)
                    sector.scale(2.4)
-                   self.add(sector)
+                   label = Text(f"area = {sector.area:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(sector, label)
         """
         return (
             0.5
@@ -1949,11 +1974,11 @@ class GeoPolygon(Polygon):
 
     @property
     def vertices(self) -> np.ndarray:
-        """The polygon vertices as an ``(N, 3)`` array.
+        """The vertices of the polygon.
 
         Returns
         -------
-            The polygon vertices as an ``(N, 3)`` array.
+            An array of shape ``(N, 3)``.
 
         Examples
         --------
@@ -1966,17 +1991,18 @@ class GeoPolygon(Polygon):
            class GeoPolygonVerticesScene(Scene):
                def construct(self):
                    polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0], color=BLUE)
-                   self.add(polygon, VGroup(*[Dot(v, color=YELLOW) for v in polygon.vertices]))
+                   label = Text(f"vertices = {len(polygon.vertices)}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(polygon, VGroup(*[Dot(v, color=YELLOW) for v in polygon.vertices]), label)
         """
         return np.asarray(self.get_vertices(), dtype=float)
 
     @property
     def side_lengths(self) -> list[float]:
-        """Length of every side, listed around the polygon.
+        """The length of every side.
 
         Returns
         -------
-            Length of every side, listed around the polygon.
+            One length per side, ordered around the polygon.
 
         Examples
         --------
@@ -1989,17 +2015,18 @@ class GeoPolygon(Polygon):
            class GeoPolygonSideLengthsScene(Scene):
                def construct(self):
                    polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0], color=BLUE)
-                   self.add(polygon)
+                   label = Text(f"side lengths = {', '.join(f'{x:.2f}' for x in polygon.side_lengths)}", font_size=24, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(polygon, label)
         """
         return _side_lengths(self.vertices)
 
     @property
     def perimeter(self) -> float:
-        """The total perimeter.
+        """The distance around the polygon.
 
         Returns
         -------
-            The total perimeter.
+            The total perimeter, in scene units.
 
         Examples
         --------
@@ -2012,17 +2039,18 @@ class GeoPolygon(Polygon):
            class GeoPolygonPerimeterScene(Scene):
                def construct(self):
                    polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0], color=BLUE)
-                   self.add(polygon)
+                   label = Text(f"perimeter = {polygon.perimeter:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(polygon, label)
         """
         return sum(self.side_lengths)
 
     @property
     def interior_angles(self) -> list[float]:
-        """The interior angles in radians, listed per vertex.
+        """The interior angle at every vertex.
 
         Returns
         -------
-            The interior angles in radians, listed per vertex.
+            One angle per vertex, in radians.
 
         Examples
         --------
@@ -2035,17 +2063,18 @@ class GeoPolygon(Polygon):
            class GeoPolygonInteriorAnglesScene(Scene):
                def construct(self):
                    polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0], color=BLUE)
-                   self.add(polygon)
+                   label = Text(f"interior angles = {', '.join(f'{a:.2f}' for a in polygon.interior_angles)}", font_size=24, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(polygon, label)
         """
         return _interior_angles(self.vertices)
 
     @property
     def area(self) -> float:
-        """The shoelace polygon area.
+        """The area enclosed by the polygon.
 
         Returns
         -------
-            The shoelace polygon area.
+            Enclosed area, in square scene units.
 
         Examples
         --------
@@ -2058,17 +2087,19 @@ class GeoPolygon(Polygon):
            class GeoPolygonAreaScene(Scene):
                def construct(self):
                    polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0], color=BLUE)
-                   self.add(polygon)
+                   label = Text(f"area = {polygon.area:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(polygon, label)
         """
         return _polygon_area(self.vertices)
 
     @property
     def is_convex(self) -> bool:
-        """Whether every turn has the same orientation (convex polygon).
+        """Whether the polygon is convex.
 
         Returns
         -------
-            Whether every turn has the same orientation (convex polygon).
+            Convexity flag; ``True`` when every turn shares the same
+            orientation.
 
         Examples
         --------
@@ -2081,7 +2112,8 @@ class GeoPolygon(Polygon):
            class GeoPolygonIsConvexScene(Scene):
                def construct(self):
                    polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0], color=BLUE)
-                   self.add(polygon)
+                   label = Text(f"convex = {polygon.is_convex}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(polygon, label)
         """
         return _is_convex(self.vertices)
 
@@ -2105,11 +2137,11 @@ class GeoTriangle(Triangle):
 
     @property
     def vertices(self) -> np.ndarray:
-        """The three vertices as a ``(3, 3)`` array.
+        """The three vertices of the triangle.
 
         Returns
         -------
-            The three vertices as a ``(3, 3)`` array.
+            An array of shape ``(3, 3)``.
 
         Examples
         --------
@@ -2122,17 +2154,19 @@ class GeoTriangle(Triangle):
            class GeoTriangleVerticesScene(Scene):
                def construct(self):
                    triangle = GeoTriangle().scale(1.6)
-                   self.add(triangle, VGroup(*[Dot(v, color=YELLOW) for v in triangle.vertices]))
+                   label = Text(f"vertices = {len(triangle.vertices)}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(triangle, VGroup(*[Dot(v, color=YELLOW) for v in triangle.vertices]), label)
         """
         return np.asarray(self.get_vertices()[:3], dtype=float)
 
     @property
     def side_lengths(self) -> list[float]:
-        """Side lengths ``[|BC|, |CA|, |AB|]`` opposite vertices ``A, B, C``.
+        """The three side lengths.
 
         Returns
         -------
-            Side lengths ``[|BC|, |CA|, |AB|]`` opposite vertices ``A, B, C``.
+            One length per side, ordered opposite vertices ``A``, ``B`` and
+            ``C``.
 
         Examples
         --------
@@ -2145,18 +2179,19 @@ class GeoTriangle(Triangle):
            class GeoTriangleSideLengthsScene(Scene):
                def construct(self):
                    triangle = GeoTriangle().scale(1.6)
-                   self.add(triangle)
+                   label = Text(f"side lengths = {', '.join(f'{x:.2f}' for x in triangle.side_lengths)}", font_size=24, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(triangle, label)
         """
         a, b, c = self.vertices
         return [_distance(b, c), _distance(c, a), _distance(a, b)]
 
     @property
     def perimeter(self) -> float:
-        """The triangle perimeter.
+        """The distance around the triangle.
 
         Returns
         -------
-            The triangle perimeter.
+            The total perimeter, in scene units.
 
         Examples
         --------
@@ -2169,17 +2204,18 @@ class GeoTriangle(Triangle):
            class GeoTrianglePerimeterScene(Scene):
                def construct(self):
                    triangle = GeoTriangle().scale(1.6)
-                   self.add(triangle)
+                   label = Text(f"perimeter = {triangle.perimeter:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(triangle, label)
         """
         return sum(self.side_lengths)
 
     @property
     def angles(self) -> list[float]:
-        """Interior angles ``[∠A, ∠B, ∠C]`` in radians.
+        """The interior angles of the triangle.
 
         Returns
         -------
-            Interior angles ``[∠A, ∠B, ∠C]`` in radians.
+            One angle per vertex, in radians.
 
         Examples
         --------
@@ -2192,7 +2228,8 @@ class GeoTriangle(Triangle):
            class GeoTriangleAnglesScene(Scene):
                def construct(self):
                    triangle = GeoTriangle().scale(1.6)
-                   self.add(triangle)
+                   label = Text(f"angles = {', '.join(f'{a:.2f}' for a in triangle.angles)}", font_size=24, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(triangle, label)
         """
         side_bc, side_ca, side_ab = self.side_lengths
 
@@ -2212,11 +2249,11 @@ class GeoTriangle(Triangle):
 
     @property
     def area(self) -> float:
-        """The triangle area.
+        """The area enclosed by the triangle.
 
         Returns
         -------
-            The triangle area.
+            Enclosed area, in square scene units.
 
         Examples
         --------
@@ -2229,17 +2266,18 @@ class GeoTriangle(Triangle):
            class GeoTriangleAreaScene(Scene):
                def construct(self):
                    triangle = GeoTriangle().scale(1.6)
-                   self.add(triangle)
+                   label = Text(f"area = {triangle.area:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(triangle, label)
         """
         return _polygon_area(self.vertices)
 
     @property
     def centroid_point(self) -> Point3D:
-        """The centroid (intersection of the medians).
+        """The centroid of the triangle.
 
         Returns
         -------
-            The centroid (intersection of the medians).
+            The point where the three medians meet, as a 3-D array.
 
         Examples
         --------
@@ -2252,17 +2290,18 @@ class GeoTriangle(Triangle):
            class GeoTriangleCentroidPointScene(Scene):
                def construct(self):
                    triangle = GeoTriangle().scale(1.6)
-                   self.add(triangle, Dot(triangle.centroid_point, color=YELLOW))
+                   label = Text(f"centroid = ({triangle.centroid_point[0]:.2f}, {triangle.centroid_point[1]:.2f})", font_size=24, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(triangle, Dot(triangle.centroid_point, color=YELLOW), label)
         """
         return _point3(self.vertices.mean(axis=0))
 
     @property
     def circumcenter(self) -> Point3D:
-        """The circumcentre (centre of the circumcircle).
+        """The centre of the circumcircle.
 
         Returns
         -------
-            The circumcentre (centre of the circumcircle).
+            The point equidistant from all three vertices.
 
         Examples
         --------
@@ -2275,18 +2314,19 @@ class GeoTriangle(Triangle):
            class GeoTriangleCircumcenterScene(Scene):
                def construct(self):
                    triangle = GeoTriangle().scale(1.6)
-                   self.add(triangle, Dot(triangle.circumcenter, color=YELLOW))
+                   label = Text(f"circumcenter = ({triangle.circumcenter[0]:.2f}, {triangle.circumcenter[1]:.2f})", font_size=22, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(triangle, Dot(triangle.circumcenter, color=YELLOW), label)
         """
         a, b, c = self.vertices
         return _circumcenter(a, b, c)
 
     @property
     def incenter(self) -> Point3D:
-        """The incentre (centre of the incircle).
+        """The centre of the incircle.
 
         Returns
         -------
-            The incentre (centre of the incircle).
+            The point equidistant from all three sides.
 
         Examples
         --------
@@ -2299,7 +2339,8 @@ class GeoTriangle(Triangle):
            class GeoTriangleIncenterScene(Scene):
                def construct(self):
                    triangle = GeoTriangle().scale(1.6)
-                   self.add(triangle, Dot(triangle.incenter, color=YELLOW))
+                   label = Text(f"incenter = ({triangle.incenter[0]:.2f}, {triangle.incenter[1]:.2f})", font_size=24, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(triangle, Dot(triangle.incenter, color=YELLOW), label)
         """
         a, b, c = self.vertices
         side_bc, side_ca, side_ab = self.side_lengths
@@ -2308,11 +2349,11 @@ class GeoTriangle(Triangle):
 
     @property
     def orthocenter(self) -> Point3D:
-        """The orthocentre (intersection of the altitudes).
+        """The intersection of the altitudes.
 
         Returns
         -------
-            The orthocentre (intersection of the altitudes).
+            The point where the three altitudes meet, as a 3-D array.
 
         Examples
         --------
@@ -2325,7 +2366,8 @@ class GeoTriangle(Triangle):
            class GeoTriangleOrthocenterScene(Scene):
                def construct(self):
                    triangle = GeoTriangle().scale(1.6)
-                   self.add(triangle, Dot(triangle.orthocenter, color=YELLOW))
+                   label = Text(f"orthocenter = ({triangle.orthocenter[0]:.2f}, {triangle.orthocenter[1]:.2f})", font_size=22, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(triangle, Dot(triangle.orthocenter, color=YELLOW), label)
         """
         return _point3(self.vertices.sum(axis=0) - 2.0 * self.circumcenter)
 
@@ -2376,11 +2418,11 @@ class GeoTriangle(Triangle):
 
     @property
     def medians(self) -> VGroup:
-        """The three medians joining each vertex to the opposite midpoint.
+        """The three medians of the triangle.
 
         Returns
         -------
-            The three medians joining each vertex to the opposite midpoint.
+            One median per vertex, joining it to the opposite midpoint.
 
         Examples
         --------
@@ -2403,7 +2445,7 @@ class GeoTriangle(Triangle):
 
         Returns
         -------
-            The three internal angle bisectors.
+            One bisector per vertex, halving the interior angle.
 
         Examples
         --------
@@ -2422,11 +2464,11 @@ class GeoTriangle(Triangle):
 
     @property
     def altitudes(self) -> VGroup:
-        """The three altitudes from each vertex to the opposite side.
+        """The three altitudes.
 
         Returns
         -------
-            The three altitudes from each vertex to the opposite side.
+            One altitude per vertex, dropped onto the opposite side.
 
         Examples
         --------
@@ -2445,11 +2487,11 @@ class GeoTriangle(Triangle):
 
     @property
     def perpendicular_bisectors(self) -> VGroup:
-        """The three perpendicular bisectors of the sides.
+        """The perpendicular bisectors of the sides.
 
         Returns
         -------
-            The three perpendicular bisectors of the sides.
+            One line per side, through its midpoint and normal to it.
 
         Examples
         --------
@@ -2485,11 +2527,11 @@ class GeoTriangle(Triangle):
 
     @property
     def midsegment(self) -> VGroup:
-        """The three midsegments joining pairs of side midpoints.
+        """The three midsegments.
 
         Returns
         -------
-            The three midsegments joining pairs of side midpoints.
+            One segment per pair of side midpoints.
 
         Examples
         --------
@@ -2523,11 +2565,11 @@ class GeoTriangle(Triangle):
 
     @property
     def circumradius(self) -> float:
-        r"""The circumradius :math:`abc / (4\,\text{area})`.
+        """The radius of the circumcircle.
 
         Returns
         -------
-            The circumradius :math:`abc / (4\,\text{area})`.
+            The shared distance from the circumcentre to each vertex.
 
         Examples
         --------
@@ -2540,7 +2582,8 @@ class GeoTriangle(Triangle):
            class GeoTriangleCircumradiusScene(Scene):
                def construct(self):
                    triangle = GeoTriangle().scale(1.6)
-                   self.add(triangle, Dot(triangle.circumcenter, color=YELLOW))
+                   label = Text(f"R = {triangle.circumradius:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(triangle, Dot(triangle.circumcenter, color=YELLOW), label)
         """
         side_bc, side_ca, side_ab = self.side_lengths
         area = self.area
@@ -2552,7 +2595,7 @@ class GeoTriangle(Triangle):
 
         Returns
         -------
-            The circle through all three vertices.
+            The smallest circle enclosing the triangle.
 
         Examples
         --------
@@ -2576,11 +2619,11 @@ class GeoTriangle(Triangle):
 
     @property
     def inradius(self) -> float:
-        r"""The inradius :math:`2\,\text{area} / \text{perimeter}`.
+        """The radius of the incircle.
 
         Returns
         -------
-            The inradius :math:`2\,\text{area} / \text{perimeter}`.
+            The perpendicular distance from the incentre to any side.
 
         Examples
         --------
@@ -2593,7 +2636,8 @@ class GeoTriangle(Triangle):
            class GeoTriangleInradiusScene(Scene):
                def construct(self):
                    triangle = GeoTriangle().scale(1.6)
-                   self.add(triangle, Dot(triangle.incenter, color=YELLOW))
+                   label = Text(f"r = {triangle.inradius:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(triangle, Dot(triangle.incenter, color=YELLOW), label)
         """
         return 2.0 * self.area / self.perimeter if self.perimeter > _EPS else 0.0
 
@@ -2603,7 +2647,7 @@ class GeoTriangle(Triangle):
 
         Returns
         -------
-            The circle tangent to all three sides.
+            The largest circle fitting inside the triangle.
 
         Examples
         --------
@@ -2627,11 +2671,11 @@ class GeoTriangle(Triangle):
 
     @property
     def shape_kind(self) -> str:
-        """Classification such as ``acute scalene`` or ``right isosceles``.
+        """The shape classification of the triangle.
 
         Returns
         -------
-            Classification such as ``acute scalene`` or ``right isosceles``.
+            A pair of words such as ``acute scalene`` or ``right isosceles``.
 
         Examples
         --------
@@ -2644,7 +2688,8 @@ class GeoTriangle(Triangle):
            class GeoTriangleShapeKindScene(Scene):
                def construct(self):
                    triangle = GeoTriangle().scale(1.6)
-                   self.add(triangle)
+                   label = Text(f"shape = {triangle.shape_kind}", font_size=26, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(triangle, label)
         """
         largest_angle = max(self.angles)
         if largest_angle > math.pi / 2.0 + _EPS:
@@ -2683,11 +2728,11 @@ class GeoRegularPolygon(RegularPolygon):
 
     @property
     def vertices(self) -> np.ndarray:
-        """The polygon vertices as an ``(N, 3)`` array.
+        """The vertices of the polygon.
 
         Returns
         -------
-            The polygon vertices as an ``(N, 3)`` array.
+            An array of shape ``(N, 3)``.
 
         Examples
         --------
@@ -2700,17 +2745,18 @@ class GeoRegularPolygon(RegularPolygon):
            class GeoRegularPolygonVerticesScene(Scene):
                def construct(self):
                    polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)
-                   self.add(polygon, VGroup(*[Dot(v, color=YELLOW) for v in polygon.vertices]))
+                   label = Text(f"vertices = {len(polygon.vertices)}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(polygon, VGroup(*[Dot(v, color=YELLOW) for v in polygon.vertices]), label)
         """
         return np.asarray(self.get_vertices(), dtype=float)
 
     @property
     def circumradius(self) -> float:
-        """Distance from the centre to a vertex.
+        """The distance from the centre to a vertex.
 
         Returns
         -------
-            Distance from the centre to a vertex.
+            The circumradius, in scene units.
 
         Examples
         --------
@@ -2723,18 +2769,19 @@ class GeoRegularPolygon(RegularPolygon):
            class GeoRegularPolygonCircumradiusScene(Scene):
                def construct(self):
                    polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)
-                   self.add(polygon, Line(polygon.get_center(), polygon.vertices[0], color=YELLOW))
+                   label = Text(f"R = {polygon.circumradius:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(polygon, Line(polygon.get_center(), polygon.vertices[0], color=YELLOW), label)
         """
         center = self.get_center()
         return float(np.linalg.norm(self.vertices[0] - center))
 
     @property
     def inradius(self) -> float:
-        """The apothem (distance from the centre to a side).
+        """The distance from the centre to a side.
 
         Returns
         -------
-            The apothem (distance from the centre to a side).
+            The apothem, in scene units.
 
         Examples
         --------
@@ -2747,18 +2794,19 @@ class GeoRegularPolygon(RegularPolygon):
            class GeoRegularPolygonInradiusScene(Scene):
                def construct(self):
                    polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)
-                   self.add(polygon, Line(polygon.get_center(), (polygon.vertices[0] + polygon.vertices[1]) / 2, color=YELLOW))
+                   label = Text(f"r = {polygon.inradius:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(polygon, Line(polygon.get_center(), (polygon.vertices[0] + polygon.vertices[1]) / 2, color=YELLOW), label)
         """
         count = len(self.vertices)
         return self.circumradius * math.cos(math.pi / count)
 
     @property
     def side_length(self) -> float:
-        """Length of one side.
+        """The length of one side.
 
         Returns
         -------
-            Length of one side.
+            The side length, in scene units.
 
         Examples
         --------
@@ -2771,18 +2819,19 @@ class GeoRegularPolygon(RegularPolygon):
            class GeoRegularPolygonSideLengthScene(Scene):
                def construct(self):
                    polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)
-                   self.add(polygon, Line(polygon.vertices[0], polygon.vertices[1], color=YELLOW))
+                   label = Text(f"side = {polygon.side_length:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(polygon, Line(polygon.vertices[0], polygon.vertices[1], color=YELLOW), label)
         """
         count = len(self.vertices)
         return 2.0 * self.circumradius * math.sin(math.pi / count)
 
     @property
     def interior_angle(self) -> float:
-        r"""The interior angle in radians, :math:`(n-2)\pi/n`.
+        """The interior angle at each vertex.
 
         Returns
         -------
-            The interior angle in radians, :math:`(n-2)\pi/n`.
+            The angle in radians.
 
         Examples
         --------
@@ -2795,18 +2844,19 @@ class GeoRegularPolygon(RegularPolygon):
            class GeoRegularPolygonInteriorAngleScene(Scene):
                def construct(self):
                    polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)
-                   self.add(polygon)
+                   label = Text(f"interior angle = {polygon.interior_angle:.2f} rad", font_size=24, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(polygon, label)
         """
         count = len(self.vertices)
         return (count - 2.0) * math.pi / count
 
     @property
     def exterior_angle(self) -> float:
-        r"""The exterior angle in radians, :math:`2\pi/n`.
+        """The turn between consecutive sides.
 
         Returns
         -------
-            The exterior angle in radians, :math:`2\pi/n`.
+            The exterior angle in radians.
 
         Examples
         --------
@@ -2819,17 +2869,18 @@ class GeoRegularPolygon(RegularPolygon):
            class GeoRegularPolygonExteriorAngleScene(Scene):
                def construct(self):
                    polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)
-                   self.add(polygon)
+                   label = Text(f"exterior angle = {polygon.exterior_angle:.2f} rad", font_size=24, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(polygon, label)
         """
         return 2.0 * math.pi / len(self.vertices)
 
     @property
     def central_angle(self) -> float:
-        r"""The angle subtended by one side at the centre, :math:`2\pi/n`.
+        """The angle one side subtends at the centre.
 
         Returns
         -------
-            The angle subtended by one side at the centre, :math:`2\pi/n`.
+            The angle in radians.
 
         Examples
         --------
@@ -2842,17 +2893,18 @@ class GeoRegularPolygon(RegularPolygon):
            class GeoRegularPolygonCentralAngleScene(Scene):
                def construct(self):
                    polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)
-                   self.add(polygon, VGroup(Line(polygon.get_center(), polygon.vertices[0], color=YELLOW), Line(polygon.get_center(), polygon.vertices[1], color=YELLOW)))
+                   label = Text(f"central angle = {polygon.central_angle:.2f} rad", font_size=24, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(polygon, VGroup(Line(polygon.get_center(), polygon.vertices[0], color=YELLOW), Line(polygon.get_center(), polygon.vertices[1], color=YELLOW)), label)
         """
         return self.exterior_angle
 
     @property
     def diagonal_count(self) -> int:
-        """Number of diagonals ``n(n - 3) / 2``.
+        """The number of diagonals.
 
         Returns
         -------
-            Number of diagonals ``n(n - 3) / 2``.
+            The count for the current number of sides.
 
         Examples
         --------
@@ -2865,18 +2917,20 @@ class GeoRegularPolygon(RegularPolygon):
            class GeoRegularPolygonDiagonalCountScene(Scene):
                def construct(self):
                    polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)
-                   self.add(polygon)
+                   label = Text(f"diagonals = {polygon.diagonal_count}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(polygon, label)
         """
         count = len(self.vertices)
         return count * (count - 3) // 2
 
     @property
     def diagonal_lengths(self) -> list[float]:
-        """Distinct diagonal lengths, ordered by their skip count.
+        """The distinct diagonal lengths.
 
         Returns
         -------
-            Distinct diagonal lengths, ordered by their skip count.
+            One length per skip distance, ordered by how many vertices each
+            diagonal skips.
 
         Examples
         --------
@@ -2889,7 +2943,8 @@ class GeoRegularPolygon(RegularPolygon):
            class GeoRegularPolygonDiagonalLengthsScene(Scene):
                def construct(self):
                    polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)
-                   self.add(polygon)
+                   label = Text(f"diagonals = {', '.join(f'{x:.2f}' for x in polygon.diagonal_lengths)}", font_size=24, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(polygon, label)
         """
         count = len(self.vertices)
         radius = self.circumradius
@@ -2900,11 +2955,11 @@ class GeoRegularPolygon(RegularPolygon):
 
     @property
     def area(self) -> float:
-        r"""The regular-polygon area, :math:`\tfrac{1}{2} n R^2 \sin(2\pi/n)`.
+        """The area enclosed by the polygon.
 
         Returns
         -------
-            The regular-polygon area, :math:`\tfrac{1}{2} n R^2 \sin(2\pi/n)`.
+            Enclosed area, in square scene units.
 
         Examples
         --------
@@ -2917,7 +2972,8 @@ class GeoRegularPolygon(RegularPolygon):
            class GeoRegularPolygonAreaScene(Scene):
                def construct(self):
                    polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)
-                   self.add(polygon)
+                   label = Text(f"area = {polygon.area:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(polygon, label)
         """
         count = len(self.vertices)
         return 0.5 * count * self.circumradius**2 * math.sin(2.0 * math.pi / count)
@@ -2943,11 +2999,11 @@ class GeoRectangle(Rectangle):
 
     @property
     def diagonal_length(self) -> float:
-        """Length of a diagonal.
+        """The length of a diagonal.
 
         Returns
         -------
-            Length of a diagonal.
+            The diagonal length, in scene units.
 
         Examples
         --------
@@ -2961,17 +3017,18 @@ class GeoRectangle(Rectangle):
                def construct(self):
                    rectangle = GeoRectangle(width=3.4, height=1.8, color=BLUE)
                    rectangle.scale(1.25)
-                   self.add(rectangle, Line(rectangle.get_corner(UL), rectangle.get_corner(DR), color=YELLOW))
+                   label = Text(f"diagonal = {rectangle.diagonal_length:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(rectangle, Line(rectangle.get_corner(UL), rectangle.get_corner(DR), color=YELLOW), label)
         """
         return math.sqrt(float(self.width) ** 2 + float(self.height) ** 2)
 
     @property
     def diagonal_angle(self) -> float:
-        """The acute angle between the two diagonals, in radians.
+        """The acute angle between the diagonals.
 
         Returns
         -------
-            The acute angle between the two diagonals, in radians.
+            The angle in radians.
 
         Examples
         --------
@@ -2985,7 +3042,8 @@ class GeoRectangle(Rectangle):
                def construct(self):
                    rectangle = GeoRectangle(width=3.4, height=1.8, color=BLUE)
                    rectangle.scale(1.25)
-                   self.add(rectangle, VGroup(Line(rectangle.get_corner(UL), rectangle.get_corner(DR), color=YELLOW), Line(rectangle.get_corner(UR), rectangle.get_corner(DL), color=YELLOW)))
+                   label = Text(f"diagonal angle = {rectangle.diagonal_angle:.2f} rad", font_size=24, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(rectangle, VGroup(Line(rectangle.get_corner(UL), rectangle.get_corner(DR), color=YELLOW), Line(rectangle.get_corner(UR), rectangle.get_corner(DL), color=YELLOW)), label)
         """
         long_side = max(float(self.width), float(self.height))
         short_side = min(float(self.width), float(self.height))
@@ -2993,11 +3051,11 @@ class GeoRectangle(Rectangle):
 
     @property
     def area(self) -> float:
-        """The rectangle area.
+        """The area of the rectangle.
 
         Returns
         -------
-            The rectangle area.
+            Enclosed area, in square scene units.
 
         Examples
         --------
@@ -3011,7 +3069,8 @@ class GeoRectangle(Rectangle):
                def construct(self):
                    rectangle = GeoRectangle(width=3.4, height=1.8, color=BLUE)
                    rectangle.scale(1.25)
-                   self.add(rectangle)
+                   label = Text(f"area = {rectangle.area:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(rectangle, label)
         """
         return float(self.width) * float(self.height)
 
@@ -3031,7 +3090,9 @@ class GeoSquare(Square, GeoRectangle):
            def construct(self):
                square = GeoSquare(side_length=2.0, color=BLUE)
                square.scale(1.6)
-               self.add(square)
+               label = Text(f"diagonal = {square.diagonal_length:.2f}", font_size=28, font="DejaVu Sans Mono")
+               label.to_edge(DOWN, buff=0.4)
+               self.add(square, label)
     """
 
 
@@ -3055,11 +3116,11 @@ class GeoAngle(Angle):
 
     @property
     def measure(self) -> float:
-        """The actual angle measure in radians.
+        """The angle between the two sides.
 
         Returns
         -------
-            The actual angle measure in radians.
+            The measure in radians.
 
         Examples
         --------
@@ -3073,17 +3134,18 @@ class GeoAngle(Angle):
                def construct(self):
                    angle = GeoAngle(Line(ORIGIN, RIGHT * 2), Line(ORIGIN, UP * 2), color=BLUE)
                    angle.scale(5.0)
-                   self.add(angle)
+                   label = Text(f"measure = {angle.measure:.2f} rad", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(angle, label)
         """
         return float(self.get_value())
 
     @property
     def supplement(self) -> float:
-        r"""The supplementary angle :math:`\pi - \text{measure}`.
+        """The angle that completes the measure to a straight angle.
 
         Returns
         -------
-            The supplementary angle :math:`\pi - \text{measure}`.
+            The supplementary angle in radians.
 
         Examples
         --------
@@ -3097,17 +3159,18 @@ class GeoAngle(Angle):
                def construct(self):
                    angle = GeoAngle(Line(ORIGIN, RIGHT * 2), Line(ORIGIN, UP * 2), color=BLUE)
                    angle.scale(5.0)
-                   self.add(angle)
+                   label = Text(f"supplement = {angle.supplement:.2f} rad", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(angle, label)
         """
         return math.pi - self.measure
 
     @property
     def complement(self) -> float:
-        r"""The complementary angle :math:`\pi/2 - \text{measure}`.
+        """The angle that completes the measure to a right angle.
 
         Returns
         -------
-            The complementary angle :math:`\pi/2 - \text{measure}`.
+            The complementary angle in radians.
 
         Examples
         --------
@@ -3121,6 +3184,7 @@ class GeoAngle(Angle):
                def construct(self):
                    angle = GeoAngle(Line(ORIGIN, RIGHT * 2), Line(ORIGIN, UP * 2), color=BLUE)
                    angle.scale(5.0)
-                   self.add(angle)
+                   label = Text(f"complement = {angle.complement:.2f} rad", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)
+                   self.add(angle, label)
         """
         return math.pi / 2.0 - self.measure
