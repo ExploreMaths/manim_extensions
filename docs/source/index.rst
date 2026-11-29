@@ -22,11 +22,8 @@ Additional mobjects and helpers built directly on top of Manim:
 
 * :class:`~manim_extensions.mobjects.ChineseMathTex` – Chinese-aware LaTeX
   rendering with ``xeCJK``.
-* :class:`~manim_extensions.mobjects.LabelDot`,
-  :class:`~manim_extensions.mobjects.MathTexLine`,
-  :class:`~manim_extensions.mobjects.MathTexBrace`,
-  :class:`~manim_extensions.mobjects.MathTexDoublearrow` – annotated
-  geometric primitives.
+* :class:`~manim_extensions.mobjects.LabelDot` – a dot paired with a
+  formula label.
 * :class:`~manim_extensions.mobjects.ExtendedLine`,
   :class:`~manim_extensions.mobjects.PerpendicularLine`,
   :class:`~manim_extensions.mobjects.PerpendicularSign` – construction-style

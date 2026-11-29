@@ -316,6 +316,15 @@ Changed (35)
   updated to describe the package-wide check rather than the first-party
   allowlist.
 
+Removed (3)
+~~~~~~~~~~~
+
+* Dropped ``MathTexLine``, ``MathTexBrace`` and ``MathTexDoublearrow``. Each
+  only wrapped a primitive (``Line``, ``Brace``, ``DoubleArrow``) in a
+  ``VGroup`` next to ``formula.next_to(primitive, direction)``; write that
+  with ``VGroup`` and ``next_to`` directly instead. The inconsistently
+  spelled ``MathTexDoublearrow`` name disappears with them.
+
 Fixed (21)
 ~~~~~~~~~~
 

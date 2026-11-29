@@ -27,24 +27,6 @@ straight to the demo you need.
            )
            self.add(triangle, a, b, c)
 
-.. manim:: MathTexHelpers
-   :save_last_frame:
-   :ref_classes: MathTexLine MathTexBrace MathTexDoublearrow
-   :section:
-
-   from manim import *
-   from manim_extensions import MathTexLine, MathTexBrace, MathTexDoublearrow
-
-   class MathTexHelpers(Scene):
-       def construct(self):
-           line = Line(LEFT * 3, RIGHT * 3)
-           self.add(line)
-
-           slope = MathTexLine(MathTex("y = x"), direction=UP, color=BLUE).next_to(line, UP*2, buff=1.0)
-           brace = MathTexBrace(line, MathTex(r"\Delta x"), direction=UP)
-           arrow = MathTexDoublearrow(MathTex(r"\Leftrightarrow"), direction=DOWN).next_to(line, DOWN, buff=1.0)
-           self.add(slope, brace, arrow)
-
 .. manim:: GeometryHelpers
    :save_last_frame:
    :ref_classes: ExtendedLine PerpendicularLine PerpendicularSign
