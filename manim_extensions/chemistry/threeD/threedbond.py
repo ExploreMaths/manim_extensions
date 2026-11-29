@@ -468,12 +468,15 @@ class ThreeDBond(OpenGLGroup):
                self.set_camera_orientation(phi=70 * DEGREES, theta=30 * DEGREES)
                carbon = ThreeDAtom(get_element("C"), coords=np.array([0.0, 0.0, 0.0]))
                oxygen = ThreeDAtom(get_element("O"), coords=np.array([1.2, 0.0, 0.0]))
-               single = ThreeDBond(from_atom=carbon, to_atom=oxygen, bond_type=1)
-               double = ThreeDBond(from_atom=carbon, to_atom=oxygen, bond_type=2)
-               triple = ThreeDBond(from_atom=carbon, to_atom=oxygen, bond_type=3)
-               for bond, height in zip((single, double, triple), (1.6, 0.0, -1.6)):
+               bonds = []
+               for bond_type, height in zip((1, 2, 3), (1.6, 0.0, -1.6)):
+                   bond = ThreeDBond(from_atom=carbon, to_atom=oxygen, bond_type=bond_type)
                    bond.shift(np.array([0.0, height, 0.0]))
-               self.add(single, double, triple)
+                   bond.scale(2.0)
+                   bonds.append(bond)
+               carbon.scale(2.0)
+               oxygen.scale(2.0)
+               self.add(carbon, oxygen, *bonds)
     """
 
     def __str__(self) -> str:
@@ -539,22 +542,16 @@ class ThreeDBond(OpenGLGroup):
         """
         bond = OpenGLGroup()
         midpoint = (self.to_atom.coords + self.from_atom.coords) / 2
-        from_color = getattr(self.from_atom.element, "color", None) or getattr(
-            self.from_atom.element, "cpk_color", "#ff00ff"
-        )
-        to_color = getattr(self.to_atom.element, "color", None) or getattr(
-            self.to_atom.element, "cpk_color", "#ff00ff"
-        )
 
         half_bond_1 = ThreeDLine(
             self.from_atom.coords,
             midpoint,
-            color=cast(ManimColor, from_color),
+            color=cast(ManimColor, self.from_atom.element.color),
         )
         half_bond_2 = ThreeDLine(
             self.to_atom.coords,
             midpoint,
-            color=cast(ManimColor, to_color),
+            color=cast(ManimColor, self.to_atom.element.color),
         )
 
         bond.add(half_bond_1, half_bond_2)

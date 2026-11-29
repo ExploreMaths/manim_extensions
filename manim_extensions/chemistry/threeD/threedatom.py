@@ -51,8 +51,5 @@ class ThreeDAtom(OpenGLSphere):
         self.coords = coords
         self.element = element
 
-        element_color = getattr(element, "color", None) or getattr(
-            element, "cpk_color", "#ff00ff"
-        )
-        super().__init__(center=coords, color=element_color, **kwargs)
+        super().__init__(center=coords, color=element.color, **kwargs)
         self.scale(0.25)

@@ -250,7 +250,7 @@ from ..element import (
     Og_ESP,
 )
 
-from ..element.element import Element
+from ..element.element import Element, GenericElement
 
 
 def mol_parser_string(  # explicit-any-ok: heterogeneous parsed payload
@@ -453,7 +453,14 @@ def get_element(element: str, language: Literal["ENG", "ESP"] = "ENG") -> Elemen
     else:
         raise ValueError(f"unsupported language: {language}")
 
-    return cast(Element, element_dict[element])
+    generic = cast(GenericElement, element_dict[element])
+    return Element(
+        symbol=generic.symbol,
+        name=generic.name,
+        atomic_number=generic.atomic_number,
+        mass=generic.mass,
+        color=generic.cpk_color,
+    )
 
 
 def mol_to_graph(  # explicit-any-ok: heterogeneous parsed payload

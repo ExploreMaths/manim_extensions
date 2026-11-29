@@ -60,13 +60,13 @@ class ThreeDMolecule(OpenGLGroup, AbstractMolecule):
                self.set_camera_orientation(phi=70 * DEGREES, theta=30 * DEGREES)
                atoms = {
                    1: {"element": get_element("C"), "coords": np.array([0.0, 0.0, 0.0])},
-                   2: {"element": get_element("O"), "coords": np.array([1.2, 0.0, 0.0])},
+                   2: {"element": get_element("O"), "coords": np.array([2.2, 0.0, 0.0])},
                }
                bonds = {1: [{"to": 2, "type": 2}]}
                molecule = ThreeDMolecule(
                    atoms_dict=atoms, bonds_dict=bonds, source_csv=None
                )
-               molecule.scale(2.0)
+               molecule.scale(3.0)
                self.add(molecule)
 
 
