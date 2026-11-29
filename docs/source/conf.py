@@ -156,7 +156,8 @@ autodoc_preserve_defaults = True
 # The ``typehints_formatter`` config value holds a callable, which Sphinx's
 # config cache cannot pickle; this is expected for formatter hooks.
 # ``myst.header`` flags the included VENDORED.md fragment for starting at H2,
-# but the parent ``vendored.rst`` already supplies the H1 document title.
+# but the parent ``vendored.rst`` already supplies the H1 document title and
+# the include skips the registry's own H1.
 suppress_warnings = [
     "sphinx_autodoc_typehints.guarded_import",
     "config.cache",

@@ -17,6 +17,8 @@ one is recorded). On 2026-10-25 all vendored packages that were behind
 upstream were re-synced to the latest upstream commit, so the recorded
 sync points for those packages now exactly match their upstream HEAD. -->
 
+# Vendored packages
+
 
 ## `manim_extensions/algorithm`
   - **Upstream:** [sinianluoye/manim-algorithm](https://github.com/sinianluoye/manim-algorithm)

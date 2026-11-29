@@ -8,4 +8,4 @@ upstream.
 
 .. include:: ../../VENDORED.md
    :parser: myst_parser.sphinx_
-   :start-after: -->
+   :start-after: # Vendored packages
