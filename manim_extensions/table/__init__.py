@@ -6,14 +6,9 @@
 A clean, modular extension for Manim Community Edition (manim CE) to
 animate database tables, rows, columns, and cells.
 
-Usage:
-    from manim_extensions.table import Table
-
-    table = Table([
-        ["first_name", "last_name", "age"],
-        ["Philippe", "Oger", "26"],
-        ["Renata", "Oger", "25"],
-    ])
+Import :class:`~manim_extensions.table.table.Table` together with
+:class:`~manim_extensions.table.row.Row` and
+:class:`~manim_extensions.table.cell.Cell` to build and animate a table.
 """
 
 from .table import Table

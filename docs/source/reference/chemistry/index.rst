@@ -245,6 +245,7 @@ Constants
 
 .. autodata:: manim_extensions.chemistry.manim_chemistry_molecule.mc_element.MC_ELEMENT_DICT
    :no-value:
+   :no-index:
 
 .. autodata:: manim_extensions.chemistry.MC_ELEMENT_DICT
    :no-value:

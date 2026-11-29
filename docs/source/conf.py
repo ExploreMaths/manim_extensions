@@ -152,7 +152,15 @@ autodoc_preserve_defaults = True
 # ``TypeError: unsupported operand type(s) for |`` on every build.  This
 # lives in third-party code, so suppress the specific warning class
 # rather than the whole typehints machinery.
-suppress_warnings = ["sphinx_autodoc_typehints.guarded_import"]
+# The ``typehints_formatter`` config value holds a callable, which Sphinx's
+# config cache cannot pickle; this is expected for formatter hooks.
+# ``myst.header`` flags the included VENDORED.md fragment for starting at H2,
+# but the parent ``vendored.rst`` already supplies the H1 document title.
+suppress_warnings = [
+    "sphinx_autodoc_typehints.guarded_import",
+    "config.cache",
+    "myst.header",
+]
 
 # sphinx-copybutton: keep nbcell/manim prompts ("In [1]:", "$") out of the
 # copied text; the buttons themselves are hidden on prompts by nbcell.css.
@@ -833,6 +841,8 @@ def _skip_internal_autodoc_member(app, what, name, obj, skip, options):
         return True
     short = name.rsplit(".", 1)[-1]
     if short in _INTERNAL_ATTRIBUTES:
+        return True
+    if short.startswith("@"):
         return True
     if short.startswith("__") and short.endswith("__"):
         return True

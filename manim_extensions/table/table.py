@@ -550,6 +550,8 @@ class Table(VGroup):
 
         Examples
         --------
+        .. code-block:: python
+
             new_row, anims = table.add_row(["Alice", "Smith", "30"])
             self.play(AnimationGroup(*anims, lag_ratio=0.05))
         """
@@ -697,6 +699,8 @@ class Table(VGroup):
 
         Examples
         --------
+        .. code-block:: python
+
             deleted, anims = table.delete_row(1)
             self.play(AnimationGroup(*anims, lag_ratio=0.05))
         """

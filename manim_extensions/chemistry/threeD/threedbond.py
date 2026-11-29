@@ -520,8 +520,12 @@ class ThreeDBond(OpenGLGroup):
             self.bonds = self.add_triple_bond()
 
         else:
+            from_index = getattr(self.from_atom, "index", "?")
+            to_index = getattr(self.to_atom, "index", "?")
             raise Exception(
-                f"Unknown or unsupported bond type at bond with from atom {self.from_atom} with index {getattr(self.from_atom, "index", "?")} and to atom {self.to_atom} with index {getattr(self.from_atom, "index", "?")}"
+                f"Unknown or unsupported bond type at bond with from atom "
+                f"{self.from_atom} with index {from_index} and to atom "
+                f"{self.to_atom} with index {to_index}"
             )
 
         self.add(self.bonds)
@@ -535,16 +539,22 @@ class ThreeDBond(OpenGLGroup):
         """
         bond = OpenGLGroup()
         midpoint = (self.to_atom.coords + self.from_atom.coords) / 2
+        from_color = getattr(self.from_atom.element, "color", None) or getattr(
+            self.from_atom.element, "cpk_color", "#ff00ff"
+        )
+        to_color = getattr(self.to_atom.element, "color", None) or getattr(
+            self.to_atom.element, "cpk_color", "#ff00ff"
+        )
 
         half_bond_1 = ThreeDLine(
             self.from_atom.coords,
             midpoint,
-            color=cast(ManimColor, self.from_atom.element.color),
+            color=cast(ManimColor, from_color),
         )
         half_bond_2 = ThreeDLine(
             self.to_atom.coords,
             midpoint,
-            color=cast(ManimColor, self.to_atom.element.color),
+            color=cast(ManimColor, to_color),
         )
 
         bond.add(half_bond_1, half_bond_2)

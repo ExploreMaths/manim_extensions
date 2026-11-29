@@ -20,7 +20,7 @@ Classes
 .. autosummary::
    :nosignatures:
 
-   ~manim_extensions.scenes.ConstantStrokeWidthScene
+   ConstantStrokeWidthScene
 
 .. toctree::
    :hidden:

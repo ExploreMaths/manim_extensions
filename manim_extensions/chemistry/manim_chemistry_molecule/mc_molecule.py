@@ -264,9 +264,9 @@ class MCMolecule:
             A list of the results.
         """
 
-        list_of_data_dicts = cast(
-            list[tuple[dict[int, dict[str, object]], BondsDict]],
-            FileHandler(file_path=filepath).parsed_atoms_bonds_data(),
+        parsed_data = FileHandler(file_path=filepath).parsed_atoms_bonds_data()
+        list_of_data_dicts = (
+            [parsed_data] if isinstance(parsed_data, tuple) else parsed_data
         )
         mc_molecules = []
         for atoms_dict, bonds_dict in list_of_data_dicts:
