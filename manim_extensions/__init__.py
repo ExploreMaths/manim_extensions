@@ -14,24 +14,25 @@ try:
 except PackageNotFoundError:  # pragma: no cover - package not installed
     __version__ = "0.0.0"
 
-from .mobjects import *
-from .geometry import *
 from .animations import *
+from .charts import *
+from .geometry import *
+from .mobjects import *
 from .scenes import *
-from . import meshes
-from . import physics
-from . import rubikscube
-from . import fontawesome
+from . import arabic
 from . import chemistry
 from . import economics
+from . import fontawesome
+from . import machine_learning
+from . import meshes
+from . import mobject_svg
+from . import physics
+from . import pymunk
 from . import qr_codes
+from . import rubikscube
+from . import svg_animations
 from . import table
 from . import weighted_line
-from . import pymunk
-from . import arabic
-from . import machine_learning
-from . import svg_animations
-from . import mobject_svg
 
 __all__ = [
     "ChineseMathTex",
@@ -40,16 +41,32 @@ __all__ = [
     "CropImageMobject",
     "DEFAULT_CJK_FONT",
     "DEFAULT_MONO_FONT",
+    "DEFAULT_PIE_COLORS",
     "ExtendedLine",
     "FadeInRandom",
     "FadeOutRandom",
     "FileTree",
+    "GeoAngle",
+    "GeoAnnularSector",
+    "GeoAnnulus",
+    "GeoArc",
+    "GeoCircle",
+    "GeoEllipse",
+    "GeoLine",
+    "GeoPolygon",
+    "GeoRectangle",
+    "GeoRegularPolygon",
+    "GeoSector",
+    "GeoSquare",
+    "GeoTriangle",
     "GrowRandom",
     "HighLightWithLines",
     "LabelDot",
     "LaggedCreation",
     "ObjectBorder",
     "PassingRectangle",
+    "PieChart",
+    "PieChartSector",
     "PerpendicularLine",
     "PerpendicularSign",
     "ReversedWrite",
@@ -65,6 +82,7 @@ __all__ = [
     "VideoMobject",
     "WriteRandom",
     "arabic",
+    "charts",
     "chemistry",
     "ease_in_bounce",
     "ease_in_out_bounce",

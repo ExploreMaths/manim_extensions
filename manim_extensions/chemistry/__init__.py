@@ -13,9 +13,6 @@ from .utils import *  # noqa F841
 from .molecule import Molecule as Molecule  # noqa F841
 from .manim_chemistry_molecule import *  # noqa F841
 
-#: Mapping from element symbol to the corresponding
-#: :class:`~manim_extensions.chemistry.manim_chemistry_molecule.mc_element.MCElement`.
-MC_ELEMENT_DICT = MC_ELEMENT_DICT
 
 from importlib.metadata import PackageNotFoundError, version
 

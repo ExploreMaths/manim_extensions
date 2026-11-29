@@ -191,6 +191,30 @@ def documented_keys():
     return keys, warnings
 
 
+#: Scalar values whose ``id`` is not a reliable identity: small integers,
+#: interned strings and floats are reused by unrelated constants, so identity
+#: matching would report them as covered when they are not.
+_SCALAR_TYPES = (bool, int, float, complex, str, bytes, bytearray, type(None))
+
+
+def documented_object_ids(keys):
+    """Return the ``id`` of every documented non-scalar object.
+
+    A name re-exported from a package root is the *same* object that another
+    page documents under its defining FQN.  Comparing identities lets the
+    check accept that re-export without asking for a second, duplicate
+    ``autodata`` block — Sphinx would otherwise warn about a duplicate
+    object description.
+    """
+    ids = set()
+    for key in keys:
+        obj = resolve_dotted(key)
+        if obj is None or isinstance(obj, _SCALAR_TYPES):
+            continue
+        ids.add(id(obj))
+    return ids
+
+
 def missing_only_coverage():
     """Canonical dotted names that :missing-only: autoall blocks inject."""
     keys = set()
@@ -275,6 +299,7 @@ def main():
         print(f"WARNING: {w}")
 
     covered = explicit | injected
+    documented_ids = documented_object_ids(covered)
     total = 0
     missing = []
     for module in iter_modules():
@@ -294,8 +319,11 @@ def main():
                 continue
             total += 1
             key = defining_dotted(module, name, obj)
-            if key not in covered and key not in IGNORED_PUBLIC_NAMES:
-                missing.append(f"{module.__name__}.{name}")
+            if key in covered or key in IGNORED_PUBLIC_NAMES:
+                continue
+            if not isinstance(obj, _SCALAR_TYPES) and id(obj) in documented_ids:
+                continue  # re-export of an object documented under its defining FQN
+            missing.append(f"{module.__name__}.{name}")
 
     covered_count = total - len(missing)
     percent = 100.0 * covered_count / total if total else 100.0

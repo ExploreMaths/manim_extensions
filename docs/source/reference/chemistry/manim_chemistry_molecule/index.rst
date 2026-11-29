@@ -32,12 +32,6 @@ Represent a molecule as atoms and bonds, then feed it to a 2D or 3D renderer.
        name="methane fragment",
    )
 
-Constants
----------
-
-.. autoall:: manim_extensions.chemistry.manim_chemistry_molecule
-   :types: data
-
 Modules
 -------
 

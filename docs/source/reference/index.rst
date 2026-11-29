@@ -18,6 +18,7 @@ from base Manim in blue.
 .. inheritance-diagram::
    manim_extensions.mobjects
    manim_extensions.geometry
+   manim_extensions.charts
    manim_extensions.animations
    manim_extensions.gearbox.gear_mobjects.gear_mobject
    manim_extensions.mindmap.mindmap.mindmap
@@ -167,12 +168,9 @@ Module Index
    :titlesonly:
 
    algorithm/index
+   basic/animations
    arabic/index
    automata/index
-   basic/animations
-   basic/geometry
-   basic/mobjects
-   basic/scenes
    cad_drawing_utils/index
    chemistry/index
    circuit/index
@@ -182,16 +180,20 @@ Module Index
    economics/index
    fontawesome/index
    gearbox/index
+   basic/geometry
    machine_learning/index
    meshes/index
    mindmap/index
    mobject_svg/index
+   basic/mobjects
    nerdfont/index
    physics/index
+   basic/charts
    pymunk/index
    qr_codes/index
    radar/index
    rubikscube/index
+   basic/scenes
    sequence_diagram/index
    svg_animations/index
    table/index
@@ -203,7 +205,6 @@ Module Index
 * :vendorstatus:`algorithm`
 * :vendorstatus:`arabic`
 * :vendorstatus:`automata`
-* :vendorstatus:`basic`
 * :vendorstatus:`cad_drawing_utils`
 * :vendorstatus:`chemistry`
 * :vendorstatus:`circuit`

@@ -17,7 +17,24 @@ constructions as mobjects.
 
 # unlinked-class-ok: Array, Arrays, Select
 
-from manim import Line, Mobject, VGroup, VMobject
+from manim import (
+    Angle,
+    AnnularSector,
+    Annulus,
+    Arc,
+    Circle,
+    Ellipse,
+    Line,
+    Mobject,
+    Polygon,
+    Rectangle,
+    RegularPolygon,
+    Sector,
+    Square,
+    Triangle,
+    VGroup,
+    VMobject,
+)
 import math
 from typing import Any  # explicit-any-ok: forwarded through Manim's untyped **kwargs
 import numpy as np
@@ -832,3 +849,1381 @@ class PerpendicularSign(VGroup):
             key=lambda c: np.dot(c[2], corner_direction),
         )
         return best[0], best[1]
+
+
+_EPS = 1e-9
+
+
+def _point3(point: Point3DLike) -> Point3D:
+    """Coerce a 2-D or 3-D point into a 3-D array with zero ``z``.
+
+    Parameters
+    ----------
+    point
+        The 2-D or 3-D point to coerce.
+
+    Returns
+    -------
+        The matching 3-D array.
+
+    """
+    arr = np.asarray(point, dtype=float)
+    out = np.zeros(3, dtype=float)
+    out[: min(3, len(arr))] = arr[:3]
+    return out
+
+
+def _distance(point_a: Point3D, point_b: Point3D) -> float:
+    """Euclidean distance between two 3-D points.
+
+    Parameters
+    ----------
+    point_a
+        First 3-D point.
+    point_b
+        Second 3-D point.
+
+    Returns
+    -------
+        The Euclidean distance.
+
+    """
+    return float(np.linalg.norm(_point3(point_a) - _point3(point_b)))
+
+
+def _unit(vector: np.ndarray) -> np.ndarray:
+    """Return a unit vector along ``vector``.
+
+    Parameters
+    ----------
+    vector
+        The input vector.
+
+    Returns
+    -------
+        The normalized unit vector.
+
+    """
+    arr = _point3(vector)
+    norm = float(np.linalg.norm(arr))
+    return arr / norm if norm > _EPS else arr
+
+
+def _side_lengths(vertices: np.ndarray) -> list[float]:
+    """Side lengths around a closed vertex loop.
+
+    Parameters
+    ----------
+    vertices
+        The closed polygon vertices.
+
+    Returns
+    -------
+        The side lengths in loop order.
+
+    """
+    count = len(vertices)
+    return [_distance(vertices[i], vertices[(i + 1) % count]) for i in range(count)]
+
+
+def _polygon_area(vertices: np.ndarray) -> float:
+    """Shoelace area of a closed polygon.
+
+    Parameters
+    ----------
+    vertices
+        The closed polygon vertices.
+
+    Returns
+    -------
+        The shoelace area.
+
+    """
+    doubled = 0.0
+    count = len(vertices)
+    for i in range(count):
+        current = vertices[i]
+        following = vertices[(i + 1) % count]
+        doubled += current[0] * following[1] - following[0] * current[1]
+    return abs(doubled) / 2.0
+
+
+def _interior_angles(vertices: np.ndarray) -> list[float]:
+    """Interior angles per vertex of a closed polygon.
+
+    Parameters
+    ----------
+    vertices
+        The closed polygon vertices.
+
+    Returns
+    -------
+        The interior angles in radians, per vertex.
+
+    """
+    count = len(vertices)
+    angles: list[float] = []
+    for i in range(count):
+        previous = vertices[(i - 1) % count]
+        current = vertices[i]
+        following = vertices[(i + 1) % count]
+        edge_a = previous - current
+        edge_b = following - current
+        cosine = np.dot(edge_a, edge_b) / (
+            np.linalg.norm(edge_a) * np.linalg.norm(edge_b) + _EPS
+        )
+        cosine = min(1.0, max(-1.0, float(cosine)))
+        angles.append(float(math.acos(cosine)))
+    return angles
+
+
+def _is_convex(vertices: np.ndarray) -> bool:
+    """Whether all turns share one orientation.
+
+    Parameters
+    ----------
+    vertices
+        The closed polygon vertices.
+
+    Returns
+    -------
+        Whether the polygon is convex.
+
+    """
+    count = len(vertices)
+    positive = False
+    negative = False
+    for i in range(count):
+        before = vertices[(i - 1) % count]
+        current = vertices[i]
+        after = vertices[(i + 1) % count]
+        cross = (current[0] - before[0]) * (after[1] - current[1]) - (
+            current[1] - before[1]
+        ) * (after[0] - current[0])
+        if cross > _EPS:
+            positive = True
+        elif cross < -_EPS:
+            negative = True
+    return not (positive and negative)
+
+
+def _ray_segment_intersection(
+    origin: Point3D,
+    direction: np.ndarray,
+    segment_a: Point3D,
+    segment_b: Point3D,
+) -> Point3D | None:
+    """Intersect a 2-D ray with a segment.
+
+    Parameters
+    ----------
+    origin
+        The ray origin.
+    direction
+        The ray direction.
+    segment_a
+        First segment endpoint.
+    segment_b
+        Second segment endpoint.
+
+    Returns
+    -------
+        The hit point, or ``None`` when the ray misses the segment.
+
+    """
+    p = _point3(origin)
+    d = _unit(direction)
+    a = _point3(segment_a)
+    b = _point3(segment_b)
+    edge = b - a
+    denom = d[0] * edge[1] - d[1] * edge[0]
+    if abs(denom) < _EPS:
+        return None
+    relative = a - p
+    ray_t = (relative[0] * edge[1] - relative[1] * edge[0]) / denom
+    seg_t = (relative[0] * d[1] - relative[1] * d[0]) / denom
+    if ray_t < -_EPS or seg_t < -_EPS or seg_t > 1 + _EPS:
+        return None
+    return _point3(p + ray_t * d)
+
+
+class GeoLine(Line):
+    """A :class:`~manim.mobject.geometry.line.Line` with geometric measurements.
+
+    Extends Manim's line with a midpoint, equal-division points and a
+    perpendicular construction, without changing the original constructor.
+
+    .. doc-example-covers: perpendicular_at
+
+    Examples
+    --------
+    .. manim:: GeoLineScene
+       :save_last_frame:
+
+       from manim import *
+       from manim_extensions import GeoLine
+
+       class GeoLineScene(Scene):
+           def construct(self):
+               line = GeoLine(LEFT * 2, RIGHT * 2, color=BLUE)
+               mid = Dot(line.midpoint, color=YELLOW)
+               perpendicular = line.perpendicular_at(line.midpoint)
+               self.add(line, mid, perpendicular)
+    """
+
+    @property
+    def midpoint(self) -> Point3D:
+        """The midpoint of the segment as a 3-D array.
+
+        Returns
+        -------
+            The midpoint of the segment as a 3-D array.
+        """
+        return _point3((self.get_start() + self.get_end()) / 2.0)
+
+    def division_points(self, n: int) -> list[Point3D]:
+        """Return the interior points that split the segment into ``n`` equal parts.
+
+        Parameters
+        ----------
+        n
+            Number of equal segments.  Values below ``2`` return an empty list.
+
+        Returns
+        -------
+            The ``n - 1`` interior division points, in order from start to end.
+        """
+        if n < 2:
+            return []
+        start = self.get_start()
+        end = self.get_end()
+        return [_point3(start + (end - start) * index / n) for index in range(1, n)]
+
+    def perpendicular_at(self, point: Point3DLike) -> Line:
+        """Return a line through ``point`` perpendicular to this line.
+
+        Parameters
+        ----------
+        point
+            The point the perpendicular passes through.
+
+        Returns
+        -------
+            A :class:`~manim.mobject.geometry.line.Line` centred on ``point``,
+            with the same length as this segment.
+        """
+        anchor = _point3(point)
+        direction = _unit(self.get_end() - self.get_start())
+        normal = np.array([-direction[1], direction[0], 0.0])
+        half = self.get_length() / 2.0
+        return Line(
+            anchor - normal * half,
+            anchor + normal * half,
+            color=self.get_stroke_color(),
+            stroke_width=self.get_stroke_width(),
+        )
+
+
+class GeoCircle(Circle):
+    """A :class:`~manim.mobject.geometry.arc.Circle` with measurements and constructions.
+
+    .. doc-example-covers: tangent_at
+
+    Examples
+    --------
+    .. manim:: GeoCircleScene
+       :save_last_frame:
+
+       from manim import *
+       from manim_extensions import GeoCircle
+
+       class GeoCircleScene(Scene):
+           def construct(self):
+               circle = GeoCircle(radius=1.5, color=BLUE)
+               tangent = circle.tangent_at(PI / 4)
+               self.add(circle, tangent)
+    """
+
+    @property
+    def diameter(self) -> float:
+        """The circle's diameter.
+
+        Returns
+        -------
+            The circle's diameter.
+        """
+        return 2.0 * float(self.radius)
+
+    @property
+    def circumference(self) -> float:
+        """The circle's circumference.
+
+        Returns
+        -------
+            The circle's circumference.
+        """
+        return 2.0 * math.pi * float(self.radius)
+
+    @property
+    def area(self) -> float:
+        """The circle's area.
+
+        Returns
+        -------
+            The circle's area.
+        """
+        return math.pi * float(self.radius) ** 2
+
+    def chord_length(self, angle_1: float, angle_2: float) -> float:
+        """Return the chord length between two angles on the circle.
+
+        Parameters
+        ----------
+        angle_1
+            First angle in radians, measured from the positive ``x`` axis.
+        angle_2
+            Second angle in radians.
+
+        Returns
+        -------
+            The straight chord length between the two points.
+        """
+        delta = abs(angle_2 - angle_1)
+        return 2.0 * float(self.radius) * abs(math.sin(delta / 2.0))
+
+    def chord_distance(self, chord_len: float) -> float:
+        """Return the perpendicular distance from the centre to a chord.
+
+        Parameters
+        ----------
+        chord_len
+            The chord length.
+
+        Returns
+        -------
+            The chord's distance from the centre.  When ``chord_len`` exceeds
+            the diameter the distance is clamped to zero.
+        """
+        squared = max(0.0, float(self.radius) ** 2 - (chord_len / 2.0) ** 2)
+        return math.sqrt(squared)
+
+    def tangent_at(self, angle: float) -> Line:
+        """Return the tangent line at the point on ``angle``.
+
+        Parameters
+        ----------
+        angle
+            Point angle in radians from the positive ``x`` axis.
+
+        Returns
+        -------
+            A :class:`~manim.mobject.geometry.line.Line` tangent to the circle.
+        """
+        center = self.get_center()
+        radial = np.array([math.cos(angle), math.sin(angle), 0.0])
+        point = center + float(self.radius) * radial
+        tangent = np.array([-radial[1], radial[0], 0.0])
+        half = float(self.radius)
+        return Line(
+            point - tangent * half,
+            point + tangent * half,
+            color=self.get_stroke_color(),
+            stroke_width=self.get_stroke_width(),
+        )
+
+
+class GeoEllipse(Ellipse):
+    """An :class:`~manim.mobject.geometry.arc.Ellipse` with conic measurements.
+
+    Examples
+    --------
+    .. manim:: GeoEllipseScene
+       :save_last_frame:
+
+       from manim import *
+       from manim_extensions import GeoEllipse
+
+       class GeoEllipseScene(Scene):
+           def construct(self):
+               ellipse = GeoEllipse(width=4, height=2, color=BLUE)
+               self.add(ellipse, Dot(ellipse.foci[0], color=YELLOW), Dot(ellipse.foci[1], color=YELLOW))
+    """
+
+    @property
+    def semi_major(self) -> float:
+        """The semi-major axis length ``a``.
+
+        Returns
+        -------
+            The semi-major axis length ``a``.
+        """
+        return max(float(self.width), float(self.height)) / 2.0
+
+    @property
+    def semi_minor(self) -> float:
+        """The semi-minor axis length ``b``.
+
+        Returns
+        -------
+            The semi-minor axis length ``b``.
+        """
+        return min(float(self.width), float(self.height)) / 2.0
+
+    @property
+    def focal_distance(self) -> float:
+        r"""The centre-to-focus distance :math:`c = \sqrt{a^2-b^2}`.
+
+        Returns
+        -------
+            The centre-to-focus distance :math:`c = \sqrt{a^2-b^2}`.
+        """
+        return math.sqrt(max(0.0, self.semi_major**2 - self.semi_minor**2))
+
+    @property
+    def eccentricity(self) -> float:
+        """The eccentricity :math:`e = c/a`.
+
+        Returns
+        -------
+            The eccentricity :math:`e = c/a`.
+        """
+        major = self.semi_major
+        return self.focal_distance / major if major > _EPS else 0.0
+
+    @property
+    def foci(self) -> list[Point3D]:
+        """The two focus points as 3-D arrays.
+
+        Returns
+        -------
+            The two focus points as 3-D arrays.
+        """
+        center = self.get_center()
+        focal = self.focal_distance
+        if float(self.width) >= float(self.height):
+            return [
+                _point3(center + np.array([-focal, 0.0, 0.0])),
+                _point3(center + np.array([focal, 0.0, 0.0])),
+            ]
+        return [
+            _point3(center + np.array([0.0, -focal, 0.0])),
+            _point3(center + np.array([0.0, focal, 0.0])),
+        ]
+
+    @property
+    def area(self) -> float:
+        r"""The ellipse area :math:`\pi a b`.
+
+        Returns
+        -------
+            The ellipse area :math:`\pi a b`.
+        """
+        return math.pi * self.semi_major * self.semi_minor
+
+    @property
+    def circumference_approx(self) -> float:
+        """The ellipse perimeter using Ramanujan's approximation.
+
+        Returns
+        -------
+            The ellipse perimeter using Ramanujan's approximation.
+        """
+        a = self.semi_major
+        b = self.semi_minor
+        return math.pi * (3.0 * (a + b) - math.sqrt((3.0 * a + b) * (a + 3.0 * b)))
+
+
+class GeoArc(Arc):
+    """An :class:`~manim.mobject.geometry.arc.Arc` with arc and sector measurements.
+
+    Examples
+    --------
+    .. manim:: GeoArcScene
+       :save_last_frame:
+
+       from manim import *
+       from manim_extensions import GeoArc
+
+       class GeoArcScene(Scene):
+           def construct(self):
+               arc = GeoArc(radius=1.2, angle=1.0, color=BLUE)
+               self.add(arc)
+    """
+
+    @property
+    def arc_length(self) -> float:
+        r"""The arc length :math:`r\theta`.
+
+        Returns
+        -------
+            The arc length :math:`r\theta`.
+        """
+        return float(self.radius) * float(self.angle)
+
+    @property
+    def sector_area(self) -> float:
+        r"""The area of the full sector swept by the arc, :math:`\tfrac{1}{2} r^2 \theta`.
+
+        Returns
+        -------
+            The area of the full sector swept by the arc, :math:`\tfrac{1}{2} r^2 \theta`.
+        """
+        return 0.5 * float(self.radius) ** 2 * float(self.angle)
+
+    @property
+    def segment_area(self) -> float:
+        """The circular segment area (sector minus triangle).
+
+        Returns
+        -------
+            The circular segment area (sector minus triangle).
+        """
+        return self.sector_area - 0.5 * float(self.radius) ** 2 * math.sin(
+            float(self.angle)
+        )
+
+
+class GeoSector(Sector):
+    """A :class:`~manim.mobject.geometry.arc.Sector` with arc and area.
+
+    Examples
+    --------
+    .. manim:: GeoSectorScene
+       :save_last_frame:
+
+       from manim import *
+       from manim_extensions import GeoSector
+
+       class GeoSectorScene(Scene):
+           def construct(self):
+               sector = GeoSector(radius=1.3, angle=1.1, color=BLUE)
+               self.add(sector)
+    """
+
+    @property
+    def arc_length(self) -> float:
+        r"""The outer arc length :math:`R\theta`.
+
+        Returns
+        -------
+            The outer arc length :math:`R\theta`.
+        """
+        return float(self.outer_radius) * float(self.angle)
+
+    @property
+    def area(self) -> float:
+        r"""The sector area :math:`\tfrac{1}{2} R^2 \theta`.
+
+        Returns
+        -------
+            The sector area :math:`\tfrac{1}{2} R^2 \theta`.
+        """
+        return 0.5 * float(self.outer_radius) ** 2 * float(self.angle)
+
+
+class GeoAnnulus(Annulus):
+    """An :class:`~manim.mobject.geometry.arc.Annulus` with its area.
+
+    Examples
+    --------
+    .. manim:: GeoAnnulusScene
+       :save_last_frame:
+
+       from manim import *
+       from manim_extensions import GeoAnnulus
+
+       class GeoAnnulusScene(Scene):
+           def construct(self):
+               ring = GeoAnnulus(inner_radius=0.6, outer_radius=1.2, color=BLUE)
+               self.add(ring)
+    """
+
+    @property
+    def area(self) -> float:
+        r"""The annulus area :math:`\pi(R^2-r^2)`.
+
+        Returns
+        -------
+            The annulus area :math:`\pi(R^2-r^2)`.
+        """
+        return math.pi * (float(self.outer_radius) ** 2 - float(self.inner_radius) ** 2)
+
+
+class GeoAnnularSector(AnnularSector):
+    """An :class:`~manim.mobject.geometry.arc.AnnularSector` with ring-sector measurements.
+
+    Examples
+    --------
+    .. manim:: GeoAnnularSectorScene
+       :save_last_frame:
+
+       from manim import *
+       from manim_extensions import GeoAnnularSector
+
+       class GeoAnnularSectorScene(Scene):
+           def construct(self):
+               sector = GeoAnnularSector(inner_radius=0.6, outer_radius=1.2, angle=0.9, color=BLUE)
+               self.add(sector)
+    """
+
+    @property
+    def central_angle(self) -> float:
+        """The swept central angle in radians.
+
+        Returns
+        -------
+            The swept central angle in radians.
+        """
+        return float(self.angle)
+
+    @property
+    def inner_arc_length(self) -> float:
+        r"""The inner arc length :math:`r\theta`.
+
+        Returns
+        -------
+            The inner arc length :math:`r\theta`.
+        """
+        return float(self.inner_radius) * float(self.angle)
+
+    @property
+    def outer_arc_length(self) -> float:
+        r"""The outer arc length :math:`R\theta`.
+
+        Returns
+        -------
+            The outer arc length :math:`R\theta`.
+        """
+        return float(self.outer_radius) * float(self.angle)
+
+    @property
+    def area(self) -> float:
+        r"""The annular sector area :math:`\tfrac{1}{2}(R^2-r^2)\theta`.
+
+        Returns
+        -------
+            The annular sector area :math:`\tfrac{1}{2}(R^2-r^2)\theta`.
+        """
+        return (
+            0.5
+            * (float(self.outer_radius) ** 2 - float(self.inner_radius) ** 2)
+            * float(self.angle)
+        )
+
+
+def _circumcenter(a: Point3D, b: Point3D, c: Point3D) -> Point3D:
+    """Circumcentre of the triangle through three points.
+
+    Parameters
+    ----------
+    a
+        First triangle vertex.
+    b
+        Second triangle vertex.
+    c
+        Third triangle vertex.
+
+    Returns
+    -------
+        The circumcentre as a 3-D point.
+
+    """
+    determinant = 2.0 * (
+        a[0] * (b[1] - c[1]) + b[0] * (c[1] - a[1]) + c[0] * (a[1] - b[1])
+    )
+    if abs(determinant) < _EPS:
+        return _point3((a + b + c) / 3.0)
+    ux = (
+        (a[0] ** 2 + a[1] ** 2) * (b[1] - c[1])
+        + (b[0] ** 2 + b[1] ** 2) * (c[1] - a[1])
+        + (c[0] ** 2 + c[1] ** 2) * (a[1] - b[1])
+    ) / determinant
+    uy = (
+        (a[0] ** 2 + a[1] ** 2) * (c[0] - b[0])
+        + (b[0] ** 2 + b[1] ** 2) * (a[0] - c[0])
+        + (c[0] ** 2 + c[1] ** 2) * (b[0] - a[0])
+    ) / determinant
+    return np.array([ux, uy, 0.0])
+
+
+def _foot_of_perpendicular(
+    point: Point3D, segment_a: Point3D, segment_b: Point3D
+) -> Point3D:
+    """Projection of ``point`` onto the segment joining two points.
+
+    Parameters
+    ----------
+    point
+        The external point.
+    segment_a
+        First segment endpoint.
+    segment_b
+        Second segment endpoint.
+
+    Returns
+    -------
+        The perpendicular foot on the segment.
+
+    """
+    edge = segment_b - segment_a
+    squared = float(np.dot(edge, edge))
+    if squared < _EPS:
+        return _point3(segment_a)
+    projection = float(np.dot(point - segment_a, edge)) / squared
+    return _point3(segment_a + projection * edge)
+
+
+class GeoPolygon(Polygon):
+    """A :class:`~manim.mobject.geometry.polygram.Polygon` with polygon measurements.
+
+    Examples
+    --------
+    .. manim:: GeoPolygonScene
+       :save_last_frame:
+
+       from manim import *
+       from manim_extensions import GeoPolygon
+
+       class GeoPolygonScene(Scene):
+           def construct(self):
+               polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0], color=BLUE)
+               self.add(polygon)
+    """
+
+    @property
+    def vertices(self) -> np.ndarray:
+        """The polygon vertices as an ``(N, 3)`` array.
+
+        Returns
+        -------
+            The polygon vertices as an ``(N, 3)`` array.
+        """
+        return np.asarray(self.get_vertices(), dtype=float)
+
+    @property
+    def side_lengths(self) -> list[float]:
+        """Length of every side, listed around the polygon.
+
+        Returns
+        -------
+            Length of every side, listed around the polygon.
+        """
+        return _side_lengths(self.vertices)
+
+    @property
+    def perimeter(self) -> float:
+        """The total perimeter.
+
+        Returns
+        -------
+            The total perimeter.
+        """
+        return sum(self.side_lengths)
+
+    @property
+    def interior_angles(self) -> list[float]:
+        """The interior angles in radians, listed per vertex.
+
+        Returns
+        -------
+            The interior angles in radians, listed per vertex.
+        """
+        return _interior_angles(self.vertices)
+
+    @property
+    def area(self) -> float:
+        """The shoelace polygon area.
+
+        Returns
+        -------
+            The shoelace polygon area.
+        """
+        return _polygon_area(self.vertices)
+
+    @property
+    def is_convex(self) -> bool:
+        """Whether every turn has the same orientation (convex polygon).
+
+        Returns
+        -------
+            Whether every turn has the same orientation (convex polygon).
+        """
+        return _is_convex(self.vertices)
+
+
+class GeoTriangle(Triangle):
+    """A :class:`~manim.mobject.geometry.polygram.Triangle` with triangle centres and constructions.
+
+    .. doc-example-covers: medians, angle_bisectors, altitudes, perpendicular_bisectors, midsegment, circumcircle, incircle
+
+    Examples
+    --------
+    .. manim:: GeoTriangleScene
+       :save_last_frame:
+
+       from manim import *
+       from manim_extensions import GeoTriangle
+
+       class GeoTriangleScene(Scene):
+           def construct(self):
+               triangle = GeoTriangle().scale(1.6)
+               self.add(triangle, triangle.circumcircle, triangle.incircle)
+    """
+
+    @property
+    def vertices(self) -> np.ndarray:
+        """The three vertices as a ``(3, 3)`` array.
+
+        Returns
+        -------
+            The three vertices as a ``(3, 3)`` array.
+        """
+        return np.asarray(self.get_vertices()[:3], dtype=float)
+
+    @property
+    def side_lengths(self) -> list[float]:
+        """Side lengths ``[|BC|, |CA|, |AB|]`` opposite vertices ``A, B, C``.
+
+        Returns
+        -------
+            Side lengths ``[|BC|, |CA|, |AB|]`` opposite vertices ``A, B, C``.
+        """
+        a, b, c = self.vertices
+        return [_distance(b, c), _distance(c, a), _distance(a, b)]
+
+    @property
+    def perimeter(self) -> float:
+        """The triangle perimeter.
+
+        Returns
+        -------
+            The triangle perimeter.
+        """
+        return sum(self.side_lengths)
+
+    @property
+    def angles(self) -> list[float]:
+        """Interior angles ``[∠A, ∠B, ∠C]`` in radians.
+
+        Returns
+        -------
+            Interior angles ``[∠A, ∠B, ∠C]`` in radians.
+        """
+        side_bc, side_ca, side_ab = self.side_lengths
+
+        def _angle(opposite: float, adjacent_1: float, adjacent_2: float) -> float:
+            """Law-of-cosines angle opposite the ``opposite`` side."""
+            cosine = (adjacent_1**2 + adjacent_2**2 - opposite**2) / (
+                2.0 * adjacent_1 * adjacent_2 + _EPS
+            )
+            cosine = min(1.0, max(-1.0, cosine))
+            return float(math.acos(cosine))
+
+        return [
+            _angle(side_bc, side_ca, side_ab),
+            _angle(side_ca, side_ab, side_bc),
+            _angle(side_ab, side_bc, side_ca),
+        ]
+
+    @property
+    def area(self) -> float:
+        """The triangle area.
+
+        Returns
+        -------
+            The triangle area.
+        """
+        return _polygon_area(self.vertices)
+
+    @property
+    def centroid_point(self) -> Point3D:
+        """The centroid (intersection of the medians).
+
+        Returns
+        -------
+            The centroid (intersection of the medians).
+        """
+        return _point3(self.vertices.mean(axis=0))
+
+    @property
+    def circumcenter(self) -> Point3D:
+        """The circumcentre (centre of the circumcircle).
+
+        Returns
+        -------
+            The circumcentre (centre of the circumcircle).
+        """
+        a, b, c = self.vertices
+        return _circumcenter(a, b, c)
+
+    @property
+    def incenter(self) -> Point3D:
+        """The incentre (centre of the incircle).
+
+        Returns
+        -------
+            The incentre (centre of the incircle).
+        """
+        a, b, c = self.vertices
+        side_bc, side_ca, side_ab = self.side_lengths
+        total = side_bc + side_ca + side_ab
+        return _point3((side_bc * a + side_ca * b + side_ab * c) / total)
+
+    @property
+    def orthocenter(self) -> Point3D:
+        """The orthocentre (intersection of the altitudes).
+
+        Returns
+        -------
+            The orthocentre (intersection of the altitudes).
+        """
+        return _point3(self.vertices.sum(axis=0) - 2.0 * self.circumcenter)
+
+    def _cevians(self, kind: str) -> VGroup:
+        """Build the requested cevian group for the three vertices.
+
+        Parameters
+        ----------
+        kind
+            ``median``, ``altitude``, or ``bisector``.
+
+        Returns
+        -------
+            The group of constructed cevian lines.
+
+        Raises
+        ------
+        ValueError
+            If the cevian kind is not recognised.
+
+        """
+        vertices = self.vertices
+        group = VGroup()
+        for index in range(3):
+            vertex = vertices[index]
+            opposite = [vertices[(index + 1) % 3], vertices[(index + 2) % 3]]
+            if kind == "median":
+                target = (opposite[0] + opposite[1]) / 2.0
+            elif kind == "altitude":
+                target = _foot_of_perpendicular(vertex, opposite[0], opposite[1])
+            elif kind == "bisector":
+                direction = _unit(opposite[0] - vertex) + _unit(opposite[1] - vertex)
+                hit = _ray_segment_intersection(
+                    vertex, direction, opposite[0], opposite[1]
+                )
+                target = hit if hit is not None else (opposite[0] + opposite[1]) / 2.0
+            else:
+                raise ValueError(f"Unknown cevian kind: {kind}")
+            group.add(
+                Line(
+                    vertex,
+                    target,
+                    color=self.get_stroke_color(),
+                    stroke_width=self.get_stroke_width(),
+                )
+            )
+        return group
+
+    @property
+    def medians(self) -> VGroup:
+        """The three medians joining each vertex to the opposite midpoint.
+
+        Returns
+        -------
+            The three medians joining each vertex to the opposite midpoint.
+        """
+        return self._cevians("median")
+
+    @property
+    def angle_bisectors(self) -> VGroup:
+        """The three internal angle bisectors.
+
+        Returns
+        -------
+            The three internal angle bisectors.
+        """
+        return self._cevians("bisector")
+
+    @property
+    def altitudes(self) -> VGroup:
+        """The three altitudes from each vertex to the opposite side.
+
+        Returns
+        -------
+            The three altitudes from each vertex to the opposite side.
+        """
+        return self._cevians("altitude")
+
+    @property
+    def perpendicular_bisectors(self) -> VGroup:
+        """The three perpendicular bisectors of the sides.
+
+        Returns
+        -------
+            The three perpendicular bisectors of the sides.
+        """
+        vertices = self.vertices
+        group = VGroup()
+        half = max(self.side_lengths) / 2.0
+        for index in range(3):
+            start = vertices[index]
+            end = vertices[(index + 1) % 3]
+            midpoint = (start + end) / 2.0
+            edge = _unit(end - start)
+            normal = np.array([-edge[1], edge[0], 0.0])
+            group.add(
+                Line(
+                    midpoint - normal * half,
+                    midpoint + normal * half,
+                    color=self.get_stroke_color(),
+                    stroke_width=self.get_stroke_width(),
+                )
+            )
+        return group
+
+    @property
+    def midsegment(self) -> VGroup:
+        """The three midsegments joining pairs of side midpoints.
+
+        Returns
+        -------
+            The three midsegments joining pairs of side midpoints.
+        """
+        vertices = self.vertices
+        midpoints = [
+            (vertices[(index + 1) % 3] + vertices[(index + 2) % 3]) / 2.0
+            for index in range(3)
+        ]
+        group = VGroup()
+        for index in range(3):
+            group.add(
+                Line(
+                    midpoints[index],
+                    midpoints[(index + 1) % 3],
+                    color=self.get_stroke_color(),
+                    stroke_width=self.get_stroke_width(),
+                )
+            )
+        return group
+
+    @property
+    def circumradius(self) -> float:
+        r"""The circumradius :math:`abc / (4\,\text{area})`.
+
+        Returns
+        -------
+            The circumradius :math:`abc / (4\,\text{area})`.
+        """
+        side_bc, side_ca, side_ab = self.side_lengths
+        area = self.area
+        return side_bc * side_ca * side_ab / (4.0 * area) if area > _EPS else 0.0
+
+    @property
+    def circumcircle(self) -> Circle:
+        """The circle through all three vertices.
+
+        Returns
+        -------
+            The circle through all three vertices.
+        """
+        circle = Circle(
+            radius=self.circumradius,
+            color=self.get_stroke_color(),
+            stroke_width=self.get_stroke_width(),
+        )
+        return circle.move_to(self.circumcenter)
+
+    @property
+    def inradius(self) -> float:
+        r"""The inradius :math:`2\,\text{area} / \text{perimeter}`.
+
+        Returns
+        -------
+            The inradius :math:`2\,\text{area} / \text{perimeter}`.
+        """
+        return 2.0 * self.area / self.perimeter if self.perimeter > _EPS else 0.0
+
+    @property
+    def incircle(self) -> Circle:
+        """The circle tangent to all three sides.
+
+        Returns
+        -------
+            The circle tangent to all three sides.
+        """
+        circle = Circle(
+            radius=self.inradius,
+            color=self.get_stroke_color(),
+            stroke_width=self.get_stroke_width(),
+        )
+        return circle.move_to(self.incenter)
+
+    @property
+    def shape_kind(self) -> str:
+        """Classification such as ``acute scalene`` or ``right isosceles``.
+
+        Returns
+        -------
+            Classification such as ``acute scalene`` or ``right isosceles``.
+        """
+        largest_angle = max(self.angles)
+        if largest_angle > math.pi / 2.0 + _EPS:
+            angle_kind = "obtuse"
+        elif abs(largest_angle - math.pi / 2.0) <= _EPS:
+            angle_kind = "right"
+        else:
+            angle_kind = "acute"
+
+        sides = sorted(self.side_lengths)
+        if abs(sides[0] - sides[2]) <= _EPS:
+            side_kind = "equilateral"
+        elif abs(sides[0] - sides[1]) <= _EPS or abs(sides[1] - sides[2]) <= _EPS:
+            side_kind = "isosceles"
+        else:
+            side_kind = "scalene"
+        return f"{angle_kind} {side_kind}"
+
+
+class GeoRegularPolygon(RegularPolygon):
+    """A :class:`~manim.mobject.geometry.polygram.RegularPolygon` with regular-polygon measurements.
+
+    Examples
+    --------
+    .. manim:: GeoRegularPolygonScene
+       :save_last_frame:
+
+       from manim import *
+       from manim_extensions import GeoRegularPolygon
+
+       class GeoRegularPolygonScene(Scene):
+           def construct(self):
+               polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)
+               self.add(polygon)
+    """
+
+    @property
+    def vertices(self) -> np.ndarray:
+        """The polygon vertices as an ``(N, 3)`` array.
+
+        Returns
+        -------
+            The polygon vertices as an ``(N, 3)`` array.
+        """
+        return np.asarray(self.get_vertices(), dtype=float)
+
+    @property
+    def circumradius(self) -> float:
+        """Distance from the centre to a vertex.
+
+        Returns
+        -------
+            Distance from the centre to a vertex.
+        """
+        center = self.get_center()
+        return float(np.linalg.norm(self.vertices[0] - center))
+
+    @property
+    def inradius(self) -> float:
+        """The apothem (distance from the centre to a side).
+
+        Returns
+        -------
+            The apothem (distance from the centre to a side).
+        """
+        count = len(self.vertices)
+        return self.circumradius * math.cos(math.pi / count)
+
+    @property
+    def side_length(self) -> float:
+        """Length of one side.
+
+        Returns
+        -------
+            Length of one side.
+        """
+        count = len(self.vertices)
+        return 2.0 * self.circumradius * math.sin(math.pi / count)
+
+    @property
+    def interior_angle(self) -> float:
+        r"""The interior angle in radians, :math:`(n-2)\pi/n`.
+
+        Returns
+        -------
+            The interior angle in radians, :math:`(n-2)\pi/n`.
+        """
+        count = len(self.vertices)
+        return (count - 2.0) * math.pi / count
+
+    @property
+    def exterior_angle(self) -> float:
+        r"""The exterior angle in radians, :math:`2\pi/n`.
+
+        Returns
+        -------
+            The exterior angle in radians, :math:`2\pi/n`.
+        """
+        return 2.0 * math.pi / len(self.vertices)
+
+    @property
+    def central_angle(self) -> float:
+        r"""The angle subtended by one side at the centre, :math:`2\pi/n`.
+
+        Returns
+        -------
+            The angle subtended by one side at the centre, :math:`2\pi/n`.
+        """
+        return self.exterior_angle
+
+    @property
+    def diagonal_count(self) -> int:
+        """Number of diagonals ``n(n - 3) / 2``.
+
+        Returns
+        -------
+            Number of diagonals ``n(n - 3) / 2``.
+        """
+        count = len(self.vertices)
+        return count * (count - 3) // 2
+
+    @property
+    def diagonal_lengths(self) -> list[float]:
+        """Distinct diagonal lengths, ordered by their skip count.
+
+        Returns
+        -------
+            Distinct diagonal lengths, ordered by their skip count.
+        """
+        count = len(self.vertices)
+        radius = self.circumradius
+        return [
+            2.0 * radius * math.sin(k * math.pi / count)
+            for k in range(2, count // 2 + 1)
+        ]
+
+    @property
+    def area(self) -> float:
+        r"""The regular-polygon area, :math:`\tfrac{1}{2} n R^2 \sin(2\pi/n)`.
+
+        Returns
+        -------
+            The regular-polygon area, :math:`\tfrac{1}{2} n R^2 \sin(2\pi/n)`.
+        """
+        count = len(self.vertices)
+        return 0.5 * count * self.circumradius**2 * math.sin(2.0 * math.pi / count)
+
+
+class GeoRectangle(Rectangle):
+    """A :class:`~manim.mobject.geometry.polygram.Rectangle` with diagonal and area measurements.
+
+    Examples
+    --------
+    .. manim:: GeoRectangleScene
+       :save_last_frame:
+
+       from manim import *
+       from manim_extensions import GeoRectangle
+
+       class GeoRectangleScene(Scene):
+           def construct(self):
+               rectangle = GeoRectangle(width=3, height=1.5, color=BLUE)
+               self.add(rectangle)
+    """
+
+    @property
+    def diagonal_length(self) -> float:
+        """Length of a diagonal.
+
+        Returns
+        -------
+            Length of a diagonal.
+        """
+        return math.sqrt(float(self.width) ** 2 + float(self.height) ** 2)
+
+    @property
+    def diagonal_angle(self) -> float:
+        """The acute angle between the two diagonals, in radians.
+
+        Returns
+        -------
+            The acute angle between the two diagonals, in radians.
+        """
+        long_side = max(float(self.width), float(self.height))
+        short_side = min(float(self.width), float(self.height))
+        return 2.0 * math.atan2(short_side, long_side)
+
+    @property
+    def area(self) -> float:
+        """The rectangle area.
+
+        Returns
+        -------
+            The rectangle area.
+        """
+        return float(self.width) * float(self.height)
+
+
+class GeoSquare(Square, GeoRectangle):
+    """A :class:`~manim.mobject.geometry.polygram.Square` reusing the rectangle measurements.
+
+    Examples
+    --------
+    .. manim:: GeoSquareScene
+       :save_last_frame:
+
+       from manim import *
+       from manim_extensions import GeoSquare
+
+       class GeoSquareScene(Scene):
+           def construct(self):
+               square = GeoSquare(side_length=1.8, color=BLUE)
+               self.add(square)
+    """
+
+
+class GeoAngle(Angle):
+    """An :class:`~manim.mobject.geometry.line.Angle` with angle supplements.
+
+    Examples
+    --------
+    .. manim:: GeoAngleScene
+       :save_last_frame:
+
+       from manim import *
+       from manim_extensions import GeoAngle
+
+       class GeoAngleScene(Scene):
+           def construct(self):
+               angle = GeoAngle(Line(ORIGIN, RIGHT), Line(ORIGIN, UP), color=BLUE)
+               self.add(angle)
+    """
+
+    @property
+    def measure(self) -> float:
+        """The actual angle measure in radians.
+
+        Returns
+        -------
+            The actual angle measure in radians.
+        """
+        return float(self.get_value())
+
+    @property
+    def supplement(self) -> float:
+        r"""The supplementary angle :math:`\pi - \text{measure}`.
+
+        Returns
+        -------
+            The supplementary angle :math:`\pi - \text{measure}`.
+        """
+        return math.pi - self.measure
+
+    @property
+    def complement(self) -> float:
+        r"""The complementary angle :math:`\pi/2 - \text{measure}`.
+
+        Returns
+        -------
+            The complementary angle :math:`\pi/2 - \text{measure}`.
+        """
+        return math.pi / 2.0 - self.measure
