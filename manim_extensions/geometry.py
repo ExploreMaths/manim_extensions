@@ -34,6 +34,7 @@ from manim import (
     Triangle,
     VGroup,
     VMobject,
+    WHITE,
 )
 import math
 from typing import Any  # explicit-any-ok: forwarded through Manim's untyped **kwargs
@@ -1928,7 +1929,7 @@ class GeoTriangle(Triangle):
         """
         circle = Circle(
             radius=self.circumradius,
-            color=self.get_stroke_color(),
+            color=self.get_stroke_color() or WHITE,
             stroke_width=self.get_stroke_width(),
         )
         return circle.move_to(self.circumcenter)
@@ -1953,7 +1954,7 @@ class GeoTriangle(Triangle):
         """
         circle = Circle(
             radius=self.inradius,
-            color=self.get_stroke_color(),
+            color=self.get_stroke_color() or WHITE,
             stroke_width=self.get_stroke_width(),
         )
         return circle.move_to(self.incenter)
