@@ -69,7 +69,7 @@ class FeedForwardToImage(ConnectiveLayer):
     input_class = FeedForwardLayer
     output_class = ImageLayer
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         input_layer: FeedForwardLayer,
         output_layer: ImageLayer,
@@ -84,7 +84,7 @@ class FeedForwardToImage(ConnectiveLayer):
         self.feed_forward_layer = input_layer
         self.image_layer = output_layer
 
-    def construct_layer(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def construct_layer(
         self,
         input_layer: NeuralNetworkLayer,
         output_layer: NeuralNetworkLayer,
@@ -105,7 +105,9 @@ class FeedForwardToImage(ConnectiveLayer):
         return None
 
     def make_forward_pass_animation(
-        self, layer_args: dict[str, object] = {}, **kwargs: object
+        self,
+        layer_args: dict[str, object] = {},
+        **kwargs: object,  # explicit-any-ok: heterogeneous parsed payload
     ) -> AnimationGroup:
         """Makes dots diverge from the given location and move to the feed forward nodes decoder.
 

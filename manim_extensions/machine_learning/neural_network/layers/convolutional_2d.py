@@ -252,7 +252,7 @@ class Convolutional2DLayer(VGroupNeuralNetworkLayer, ThreeDLayer):
 
     untransformed_width: float | tuple[float, ...]
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         num_feature_maps: int,
         feature_map_size: int | tuple[int, int] | None = None,
@@ -310,7 +310,7 @@ class Convolutional2DLayer(VGroupNeuralNetworkLayer, ThreeDLayer):
         self.fill_opacity = fill_opacity
         self.padding_dashed = padding_dashed
 
-    def construct_layer(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def construct_layer(
         self,
         input_layer: NeuralNetworkLayer,
         output_layer: NeuralNetworkLayer,
@@ -414,7 +414,10 @@ class Convolutional2DLayer(VGroupNeuralNetworkLayer, ThreeDLayer):
         )
 
     def make_forward_pass_animation(
-        self, run_time: float = 5, layer_args: dict[str, object] = {}, **kwargs: object
+        self,
+        run_time: float = 5,
+        layer_args: dict[str, object] = {},
+        **kwargs: object,  # explicit-any-ok: heterogeneous parsed payload
     ) -> AnimationGroup:
         """Convolution forward pass animation.
 
@@ -531,7 +534,11 @@ class Convolutional2DLayer(VGroupNeuralNetworkLayer, ThreeDLayer):
         return self
 
     @override_animation(Create)
-    def _create_override(self, **kwargs: object) -> Animation:
+    def _create_override(
+        self, **kwargs: object
+    ) -> (
+        Animation
+    ):  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
         """Fade in the feature maps.
 
         Parameters

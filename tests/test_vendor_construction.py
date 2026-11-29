@@ -72,9 +72,9 @@ CASES = [
     "manim_extensions.economics.linked:LinkedISLMADAS",
     "manim_extensions.economics.solow:SolowDiagram",
     "manim_extensions.economics.supply_demand:SupplyDemandDiagram",
-    "manim_extensions.fontawesome.manim_fontawesome:Brand",
-    "manim_extensions.fontawesome.manim_fontawesome:Regular",
-    "manim_extensions.fontawesome.manim_fontawesome:Solid",
+    "manim_extensions.fontawesome:Brand",
+    "manim_extensions.fontawesome:Regular",
+    "manim_extensions.fontawesome:Solid",
     "manim_extensions.machine_learning:ManimMLConfig",
     "manim_extensions.machine_learning.diffusion.mcmc:MCMCAxes",
     "manim_extensions.machine_learning.diffusion.mcmc:MultidimensionalGaussianPosterior",
@@ -125,7 +125,7 @@ CASES = [
     "manim_extensions.scenes:ConstantStrokeWidthScene",
     "manim_extensions.sequence_diagram.seq_action:SeqAction",
     "manim_extensions.tikz.template:TikzTemplate",
-    "manim_extensions.weighted_line.weighted_line:WeightedLine",
+    "manim_extensions.weighted_line:WeightedLine",
 ]
 
 

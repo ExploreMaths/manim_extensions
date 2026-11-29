@@ -91,7 +91,7 @@ class PairedQueryLayer(NeuralNetworkLayer):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         positive: Any,
         negative: Any,
@@ -112,7 +112,7 @@ class PairedQueryLayer(NeuralNetworkLayer):
         self.add(self.assets)
         self.add(self.title)
 
-    def construct_layer(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def construct_layer(
         self,
         input_layer: NeuralNetworkLayer,
         output_layer: NeuralNetworkLayer,
@@ -133,7 +133,7 @@ class PairedQueryLayer(NeuralNetworkLayer):
         return None
 
     @classmethod
-    def from_paths(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def from_paths(
         cls,
         positive_path: str,
         negative_path: str,
@@ -211,7 +211,9 @@ class PairedQueryLayer(NeuralNetworkLayer):
         return FadeIn(self.assets)
 
     def make_forward_pass_animation(
-        self, layer_args: dict[str, object] = {}, **kwargs: object
+        self,
+        layer_args: dict[str, object] = {},
+        **kwargs: object,  # explicit-any-ok: heterogeneous parsed payload
     ) -> AnimationGroup:
         """Forward pass for query.
 

@@ -108,7 +108,7 @@ class SplitCompass(AnimationGroup):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         compass: Compass,
         span: float | None = None,
@@ -164,7 +164,7 @@ class RotateCompass(Rotate):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         compass: Compass,
         angle: float | None = None,
@@ -204,7 +204,7 @@ class MoveNiddleTipTo(ApplyMethod):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         compass: Compass,
         point: Point3D | None = None,
@@ -251,7 +251,7 @@ class PutCompass(ApplyMethod):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         compass: Compass,
         niddle_pos: Point3D | None = None,
@@ -302,7 +302,7 @@ class PutCompassAway(PutCompass):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         compass: Compass,
         point: Point3D = RIGHT,

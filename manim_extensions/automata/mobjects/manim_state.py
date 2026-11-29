@@ -66,7 +66,7 @@ class ManimState(State, VGroup):
                self.add(initial, normal, final)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         name: str,
         x: float,

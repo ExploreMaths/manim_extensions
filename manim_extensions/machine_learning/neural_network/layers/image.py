@@ -84,7 +84,7 @@ class ImageLayer(NeuralNetworkLayer):
                self.wait(1)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         numpy_image: PixelArray,
         height: float = 1.5,
@@ -96,7 +96,7 @@ class ImageLayer(NeuralNetworkLayer):
         self.numpy_image = numpy_image
         self.show_image_on_create = show_image_on_create
 
-    def construct_layer(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def construct_layer(
         self,
         input_layer: NeuralNetworkLayer,
         output_layer: NeuralNetworkLayer,
@@ -129,7 +129,7 @@ class ImageLayer(NeuralNetworkLayer):
         super().construct_layer(input_layer, output_layer, **kwargs)
 
     @classmethod
-    def from_path(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def from_path(
         cls,
         image_path: str,
         grayscale: bool = True,
@@ -159,7 +159,11 @@ class ImageLayer(NeuralNetworkLayer):
         return image_layer
 
     @override_animation(Create)
-    def _create_override(self, **kwargs: object) -> Animation:
+    def _create_override(
+        self, **kwargs: object
+    ) -> (
+        Animation
+    ):  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
         """Fade in the image when configured, otherwise wait.
 
         Parameters
@@ -182,7 +186,9 @@ class ImageLayer(NeuralNetworkLayer):
             return Wait(run_time=0)
 
     def make_forward_pass_animation(
-        self, layer_args: dict[str, object] = {}, **kwargs: object
+        self,
+        layer_args: dict[str, object] = {},
+        **kwargs: object,  # explicit-any-ok: heterogeneous parsed payload
     ) -> AnimationGroup:
         """Return an empty animation group; the image layer has no forward pass effect.
 
@@ -209,7 +215,11 @@ class ImageLayer(NeuralNetworkLayer):
         """
         return self.image_mobject.get_right()
 
-    def scale(self, scale_factor: float, **kwargs: object) -> "ImageLayer":
+    def scale(
+        self, scale_factor: float, **kwargs: object
+    ) -> (
+        "ImageLayer"
+    ):  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
         """Scales the image mobject.
 
         Parameters

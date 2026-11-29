@@ -56,13 +56,13 @@ class ChemicalFormula(MarkupText):
                self.add(formula)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary; *args forwarded to a dynamic callable
+    def __init__(
         self,
         formula: str,
         metal_color: ManimColor | str = WHITE,
         non_metal_color: ManimColor | str = WHITE,
         oxygen_color: ManimColor | str = WHITE,
-        *args: Any,  # explicit-any-ok: forwarded unchanged to a dynamically dispatched callable
+        *args: Any,
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary
     ) -> None:
         self.formula = formula
@@ -213,7 +213,7 @@ class NamedFormula(VGroup):
                                      metal_color=BLUE, non_metal_color=GREEN))
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary; *args forwarded to a dynamic callable
+    def __init__(
         self,
         metal_name: str,
         non_metal_name: str,
@@ -225,7 +225,7 @@ class NamedFormula(VGroup):
         spanish_structure: bool = False,
         buff: float = DEFAULT_MOBJECT_TO_MOBJECT_BUFFER,
         direction: Vector3D = DOWN,
-        *args: Any,  # explicit-any-ok: forwarded unchanged to a dynamically dispatched callable
+        *args: Any,
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary
     ) -> None:
         super().__init__(*args, **kwargs)
@@ -414,13 +414,13 @@ class NamedComplexFormula(VGroup):
                ))
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary; *args forwarded to a dynamic callable
+    def __init__(
         self,
         name_dict: dict[str, object],
         formula_dict: dict[str, object],
         direction: Vector3D = DOWN,
         buff: float = DEFAULT_MOBJECT_TO_MOBJECT_BUFFER,
-        *args: Any,  # explicit-any-ok: forwarded unchanged to a dynamically dispatched callable
+        *args: Any,
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary
     ) -> None:
         self.name_dict = name_dict

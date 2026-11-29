@@ -317,7 +317,7 @@ class Node:
                Group(*self.mobjects).scale(1.3).move_to(ORIGIN)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         vmobject: VMobject | None = None,
         buff: float = 0.2,
@@ -518,7 +518,7 @@ class Node:
         middle = np.array([start[0], end[1], 0])
         return Line(start, middle, **kwargs).add_line_to(end)
 
-    def get_connector(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def get_connector(
         self,
         layout_type: LayoutType,
         direction: Vector3D,
@@ -552,7 +552,7 @@ class Node:
             case LayoutType.Catalog:
                 return self._get_catalog_connector(**kwargs)
 
-    def set_connector(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def set_connector(
         self,
         layout_type: LayoutType,
         direction: Vector3D = RIGHT,
@@ -576,7 +576,7 @@ class Node:
                 lambda m: m.become(self.get_connector(layout_type, direction, **kwargs))
             )
 
-    def change_connector(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def change_connector(
         self,
         change_dir: bool,
         change_layout: bool,

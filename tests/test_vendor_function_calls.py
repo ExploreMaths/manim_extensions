@@ -19,7 +19,7 @@ CASES = [
     ("manim_extensions.chemistry.future_classes.future_classes:inverse_linear", (1,)),
     ("manim_extensions.chemistry.future_classes.future_classes:inverse_smooth", (1,)),
     ("manim_extensions.chemistry.future_classes.future_classes:zero", (1,)),
-    ("manim_extensions.fontawesome.manim_fontawesome:list_icons", ()),
+    ("manim_extensions.fontawesome:list_icons", ()),
     (
         "manim_extensions.machine_learning.diffusion.mcmc:gaussian_proposal",
         (np.array([0.0, 0.0, 0.0]),),

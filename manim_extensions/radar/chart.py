@@ -346,7 +346,7 @@ class RadarChart(VGroup):
     before the next animation.
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         data: RadarData | None = None,
         *,
@@ -1236,7 +1236,7 @@ class RadarChart(VGroup):
     # ==================================================================
     # camera helpers (new in 0.1.1)
     # ==================================================================
-    def push_in(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def push_in(
         self,
         factor: float = 1.35,
         run_time: float = 1.0,
@@ -1268,7 +1268,7 @@ class RadarChart(VGroup):
             builder.set_run_time(run_time) if run_time else builder,
         )
 
-    def pull_out(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def pull_out(
         self,
         factor: float = 1.35,
         run_time: float = 1.0,
@@ -1318,7 +1318,7 @@ class RadarChart(VGroup):
     # ==================================================================
     # animations
     # ==================================================================
-    def morph_to(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def morph_to(
         self,
         data: RadarInputList,
         *,
@@ -1522,7 +1522,7 @@ class RadarChart(VGroup):
     # ==================================================================
     # scene helpers
     # ==================================================================
-    def attach_backdrop(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def attach_backdrop(
         self,
         scene: Scene,
         theme: RadarTheme | None = None,
@@ -1593,7 +1593,9 @@ class RadarChart(VGroup):
         return out
 
     @staticmethod
-    def _coerce_values(item: Mapping[str, object] | Sequence[float]) -> Sequence[float]:
+    def _coerce_values(
+        item: Mapping[str, object] | Sequence[float],
+    ) -> Sequence[float]:  # explicit-any-ok: heterogeneous parsed payload
         """Extract a numeric value sequence from a mapping or sequence.
 
         Parameters

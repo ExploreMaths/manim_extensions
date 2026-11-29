@@ -72,7 +72,7 @@ class Hole(VMobject):
                self.add(Hole().scale(7))
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         radius: float = 0.25,
         color: ManimColor = WHITE,
@@ -107,7 +107,7 @@ class Electron(VMobject):
                self.add(Electron().scale(7))
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         radius: float = 0.2,
         color: ManimColor = BLUE_E,
@@ -158,7 +158,7 @@ class Element(VGroup):
                self.add(Element(element="Si", n_electrons=4, n_holes=4))
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         element: str = "H",
         radius: float = 1,
@@ -322,7 +322,7 @@ class ElementFrame(VGroup):
                self.add(ElementFrame(element_symbol="H", element_name="Hydrogen"))
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         element_symbol: str = "H",
         element_name: str = "Hidrógeno",
@@ -463,7 +463,7 @@ class BatterySchema(VGroup):
     """
 
     # TODO: This is not working as intended, rebuild this.
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         mob: Mobject = Square(),
         schema_type: str = "horizontal",
@@ -657,7 +657,7 @@ class MOSFETTransistor(VGroup):
                self.add(MOSFETTransistor())
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         show_holes: bool = False,
         show_battery: bool = False,
@@ -963,7 +963,9 @@ class ScatteredCopies(VGroup):
             )
 
 
-def get_element_by_data(element: dict[str, object]) -> Element:
+def get_element_by_data(
+    element: dict[str, object],
+) -> Element:  # explicit-any-ok: heterogeneous parsed payload
     """Create an :class:`~manim_extensions.chemistry.future_classes.future_classes.Element` mobject from a dictionary of element properties.
 
     Parameters

@@ -233,7 +233,9 @@ def closed(points: NDArray[np.float64]) -> NDArray[np.float64]:
     return np.vstack([points, points[:1]])
 
 
-def as_points(values: Iterable[object]) -> NDArray[np.float64]:
+def as_points(
+    values: Iterable[object],
+) -> NDArray[np.float64]:  # explicit-any-ok: heterogeneous parsed payload
     """Coerce 2D or 3D points into a float array with three columns.
 
     Parameters

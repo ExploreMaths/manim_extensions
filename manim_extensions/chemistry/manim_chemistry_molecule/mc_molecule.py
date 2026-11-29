@@ -31,29 +31,6 @@ class MCMolecule:
 
     Examples
     --------
-    .. manim:: MCMoleculeOverview
-       :save_last_frame:
-
-       from manim import *
-       from manim_extensions.chemistry.manim_chemistry_molecule.mc_molecule import MCMolecule
-
-       MCMoleculeTarget = MCMolecule
-
-       class MCMoleculeOverview(Scene):
-           def construct(self):
-               public = [n for n in dir(MCMoleculeTarget) if not n.startswith("_")]
-               card = VGroup(
-                   Text('MCMolecule', font_size=36),
-                   Text('module: manim_extensions.chemistry.manim_chemistry_molecule.mc_molecule', font_size=18, color=GREY),
-                   Text('Abstraction of a molecule', font_size=22),
-                   Text("API: " + ", ".join(public[:6]), font_size=18, color=BLUE),
-               ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-               card.scale_to_fit_width(11.5).move_to(ORIGIN)
-               frame = RoundedRectangle(
-                   width=12.1, height=card.height + 0.5, corner_radius=0.2, color=BLUE_D
-               ).move_to(card)
-               self.add(frame, card)
-
     .. code-block:: python
 
         import numpy as np
@@ -83,7 +60,9 @@ class MCMolecule:
 
     def add_atoms_from_atoms_dict(
         self,
-        atoms_dict: dict[int, dict[str, object]],
+        atoms_dict: dict[
+            int, dict[str, object]
+        ],  # explicit-any-ok: heterogeneous parsed payload
         elements_data_dict: dict[str, MCElement] | None,
     ) -> None:
         """Uses the atoms dict returned by a parser to add the atoms to the molecule.
@@ -171,7 +150,9 @@ class MCMolecule:
 
     @staticmethod
     def construct_from_data_dict(
-        atoms_data_dict: dict[int, dict[str, object]],
+        atoms_data_dict: dict[
+            int, dict[str, object]
+        ],  # explicit-any-ok: heterogeneous parsed payload
         bonds_data_dict: BondsDict,
         ignore_hydrogens: bool = True,
         ignore_all_hydrogens: bool = False,

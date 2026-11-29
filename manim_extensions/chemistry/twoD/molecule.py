@@ -111,14 +111,10 @@ class MMoleculeObject(VGroup, AbstractMolecule):
                self.add(mmolecule[-1])
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
-        atoms_dict: dict[
-            int, dict[str, Any]
-        ],  # explicit-any-ok: parser atom records vary by file format
-        bonds_dict: dict[
-            int, list[dict[str, Any]]
-        ],  # explicit-any-ok: parser bond records vary by file format
+        atoms_dict: dict[int, dict[str, Any]],
+        bonds_dict: dict[int, list[dict[str, Any]]],
         representation_type: Literal["complete", "skeleton", "over_bond"] | None = None,
         explicit_carbons: bool = False,
         explicit_hydrogens: bool = False,
@@ -461,7 +457,7 @@ class MMoleculeObject(VGroup, AbstractMolecule):
         return MMoleculeObject(atoms, bonds, *args, **kwargs)
 
     @staticmethod
-    def from_mol_string(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary; *args forwarded to a dynamic callable
+    def from_mol_string(
         mol_string: str,
         *args: Any,
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged to a dynamically dispatched callable
@@ -487,7 +483,7 @@ class MMoleculeObject(VGroup, AbstractMolecule):
         return MMoleculeObject(atoms, bonds, *args, **kwargs)
 
     @staticmethod
-    def from_sdf_file(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary; *args forwarded to a dynamic callable
+    def from_sdf_file(
         filename: str,
         *args: Any,
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged to a dynamically dispatched callable
@@ -514,7 +510,7 @@ class MMoleculeObject(VGroup, AbstractMolecule):
         return moleculeObjects
 
     @staticmethod
-    def from_sdf_string(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary; *args forwarded to a dynamic callable
+    def from_sdf_string(
         sdf_string: str,
         *args: Any,
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged to a dynamically dispatched callable
@@ -877,7 +873,7 @@ class NamedMolecule(VGroup):
                self.add(named_molecule)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary; *args forwarded to a dynamic callable
+    def __init__(
         self,
         name: str,
         molecule_data: MMoleculeObject | dict[int, dict[str, object]],
@@ -885,7 +881,7 @@ class NamedMolecule(VGroup):
         buff: float = 1,
         tex: bool = False,
         font: str = "",
-        *args: Any,  # explicit-any-ok: forwarded unchanged to a dynamically dispatched callable
+        *args: Any,
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary
     ) -> None:
         if isinstance(molecule_data, MMoleculeObject):
@@ -913,14 +909,14 @@ class NamedMolecule(VGroup):
         self.bonds = self.molecule.bonds
 
     @staticmethod
-    def from_mol_file(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary; *args forwarded to a dynamic callable
+    def from_mol_file(
         name: str,
         filename: str,
         direction: Point3D = DOWN,
         buff: float = 1,
         tex: bool = False,
         font: str = "",
-        *args: Any,  # explicit-any-ok: forwarded unchanged to a dynamically dispatched callable
+        *args: Any,
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary
     ) -> "NamedMolecule":
         """Create a :class:`~manim_extensions.chemistry.twoD.molecule.NamedMolecule` from a .mol file and a name string.
@@ -966,14 +962,14 @@ class NamedMolecule(VGroup):
         return NamedMolecule(name, molecule, *args, **call_kwargs)
 
     @staticmethod
-    def from_mol_string(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary; *args forwarded to a dynamic callable
+    def from_mol_string(
         name: str,
         mol_str: str,
         direction: Point3D = DOWN,
         buff: float = 1,
         tex: bool = False,
         font: str = "",
-        *args: Any,  # explicit-any-ok: forwarded unchanged to a dynamically dispatched callable
+        *args: Any,
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary
     ) -> "NamedMolecule":
         """Create a :class:`~manim_extensions.chemistry.twoD.molecule.NamedMolecule` from a mol-format string and a name string.
@@ -1015,14 +1011,14 @@ class NamedMolecule(VGroup):
         return NamedMolecule(name, molecule, *args, **call_kwargs)
 
     @staticmethod
-    def from_sdf_file(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary; *args forwarded to a dynamic callable
+    def from_sdf_file(
         name: str,
         filename: str,
         direction: Point3D = DOWN,
         buff: float = 1,
         tex: bool = False,
         font: str = "",
-        *args: Any,  # explicit-any-ok: forwarded unchanged to a dynamically dispatched callable
+        *args: Any,
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary
     ) -> "list[NamedMolecule]":
         r"""Create a list of :class:`~manim_extensions.chemistry.twoD.molecule.NamedMolecule`\ s from an .sdf file with a shared base name.
@@ -1070,14 +1066,14 @@ class NamedMolecule(VGroup):
         return named_molecules
 
     @staticmethod
-    def from_sdf_string(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary; *args forwarded to a dynamic callable
+    def from_sdf_string(
         name: str,
         sdf_str: str,
         direction: Point3D = DOWN,
         buff: float = 1,
         tex: bool = False,
         font: str = "",
-        *args: Any,  # explicit-any-ok: forwarded unchanged to a dynamically dispatched callable
+        *args: Any,
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary
     ) -> "list[NamedMolecule]":
         r"""Create a list of :class:`~manim_extensions.chemistry.twoD.molecule.NamedMolecule`\ s from an sdf-format string with a shared base name.

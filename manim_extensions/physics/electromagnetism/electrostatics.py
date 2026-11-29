@@ -75,7 +75,7 @@ class Charge(VGroup):
                self.add(plain)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         magnitude: float = 1,
         point: Point3D = ORIGIN,

@@ -58,29 +58,6 @@ class ThreeDCylinder(OpenGLSurface):
 
     Examples
     --------
-    .. manim:: ThreeDCylinderOverview
-       :save_last_frame:
-
-       from manim import *
-       from manim_extensions.chemistry.threeD.threedbond import ThreeDCylinder
-
-       ThreeDCylinderTarget = ThreeDCylinder
-
-       class ThreeDCylinderOverview(Scene):
-           def construct(self):
-               public = [n for n in dir(ThreeDCylinderTarget) if not n.startswith("_")]
-               card = VGroup(
-                   Text('ThreeDCylinder', font_size=36),
-                   Text('module: manim_extensions.chemistry.threeD.threedbond', font_size=18, color=GREY),
-                   Text('Absolutely yoinked from manim.mobject.three_d.three_dimensions.Cylinder class and adapted to OpenGL rendering', font_size=22),
-                   Text("API: " + ", ".join(public[:6]), font_size=18, color=BLUE),
-               ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-               card.scale_to_fit_width(11.5).move_to(ORIGIN)
-               frame = RoundedRectangle(
-                   width=12.1, height=card.height + 0.5, corner_radius=0.2, color=BLUE_D
-               ).move_to(card)
-               self.add(frame, card)
-
     .. code-block:: python
 
         from manim_extensions.chemistry.threeD.threedbond import ThreeDCylinder
@@ -88,7 +65,7 @@ class ThreeDCylinder(OpenGLSurface):
         cylinder = ThreeDCylinder(radius=0.3, height=2)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         radius: float = 1,
         height: float = 2,
@@ -233,29 +210,6 @@ class ThreeDLine(ThreeDCylinder):
 
     Examples
     --------
-    .. manim:: ThreeDLineOverview
-       :save_last_frame:
-
-       from manim import *
-       from manim_extensions.chemistry.threeD.threedbond import ThreeDLine
-
-       ThreeDLineTarget = ThreeDLine
-
-       class ThreeDLineOverview(Scene):
-           def construct(self):
-               public = [n for n in dir(ThreeDLineTarget) if not n.startswith("_")]
-               card = VGroup(
-                   Text('ThreeDLine', font_size=36),
-                   Text('module: manim_extensions.chemistry.threeD.threedbond', font_size=18, color=GREY),
-                   Text('Absolutely yoinked from manim_extensions.chemistry.threeD.threedbond.ThreeDLine class and adapted to OpenGL rendering', font_size=22),
-                   Text("API: " + ", ".join(public[:6]), font_size=18, color=BLUE),
-               ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-               card.scale_to_fit_width(11.5).move_to(ORIGIN)
-               frame = RoundedRectangle(
-                   width=12.1, height=card.height + 0.5, corner_radius=0.2, color=BLUE_D
-               ).move_to(card)
-               self.add(frame, card)
-
     .. code-block:: python
 
         from manim_extensions.chemistry.threeD.threedbond import ThreeDLine
@@ -263,7 +217,7 @@ class ThreeDLine(ThreeDCylinder):
         line = ThreeDLine(start=[-1, 0, 0], end=[1, 0, 0], thickness=0.08)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         start: Point3D = LEFT,
         end: Point3D = RIGHT,
@@ -276,7 +230,7 @@ class ThreeDLine(ThreeDCylinder):
         if color is not None:
             self.set_color(color)
 
-    def set_start_and_end_attrs(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def set_start_and_end_attrs(
         self,
         start: Point3D,
         end: Point3D,
@@ -360,7 +314,7 @@ class ThreeDLine(ThreeDCylinder):
         return self.end
 
     @classmethod
-    def parallel_to(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def parallel_to(
         cls,
         line: Line3D,
         point: Point3D = ORIGIN,
@@ -390,18 +344,18 @@ class ThreeDLine(ThreeDCylinder):
         .. manim:: ParallelLine
            :save_last_frame:
 
-            from manim import *
-            from manim_extensions.chemistry.threeD.threedbond import ThreeDLine
+           from manim import *
+           from manim_extensions.chemistry.threeD.threedbond import ThreeDLine
 
-            class ParallelLine(Scene):
-                def construct(self):
-                    line = ThreeDLine(LEFT * 2, RIGHT * 2)
-                    # ThreeDLine needs the OpenGL renderer to be drawn directly;
-                    # here its resulting geometry is shown with regular mobjects.
-                    parallel = ThreeDLine.parallel_to(line, point=UP, color=BLUE)
-                    self.add(Line(LEFT * 2, RIGHT * 2, color=RED))
-                    self.add(Dot(UP, color=YELLOW))
-                    self.add(Line(parallel.get_start(), parallel.get_end(), color=BLUE))
+           class ParallelLine(Scene):
+               def construct(self):
+                   line = ThreeDLine(LEFT * 2, RIGHT * 2)
+                   # ThreeDLine needs the OpenGL renderer to be drawn directly;
+                   # here its resulting geometry is shown with regular mobjects.
+                   parallel = ThreeDLine.parallel_to(line, point=UP, color=BLUE)
+                   self.add(Line(LEFT * 2, RIGHT * 2, color=RED))
+                   self.add(Dot(UP, color=YELLOW))
+                   self.add(Line(parallel.get_start(), parallel.get_end(), color=BLUE))
         """
         point = np.array(point)
         vect = normalize(line.vect)
@@ -412,7 +366,7 @@ class ThreeDLine(ThreeDCylinder):
         )
 
     @classmethod
-    def perpendicular_to(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def perpendicular_to(
         cls,
         line: Line3D,
         point: Point3D = ORIGIN,
@@ -448,20 +402,20 @@ class ThreeDLine(ThreeDCylinder):
         .. manim:: PerpLine
            :save_last_frame:
 
-            from manim import *
-            from manim_extensions.chemistry.threeD.threedbond import ThreeDLine
+           from manim import *
+           from manim_extensions.chemistry.threeD.threedbond import ThreeDLine
 
-            class PerpLine(Scene):
-                def construct(self):
-                    line = ThreeDLine(LEFT * 2, RIGHT * 2)
-                    # ThreeDLine needs the OpenGL renderer to be drawn directly;
-                    # here its resulting geometry is shown with regular mobjects.
-                    perpendicular = ThreeDLine.perpendicular_to(
-                        line, point=UP, color=BLUE
-                    )
-                    self.add(Line(LEFT * 2, RIGHT * 2, color=RED))
-                    self.add(Dot(UP, color=YELLOW))
-                    self.add(Line(perpendicular.get_start(), perpendicular.get_end(), color=BLUE))
+           class PerpLine(Scene):
+               def construct(self):
+                   line = ThreeDLine(LEFT * 2, RIGHT * 2)
+                   # ThreeDLine needs the OpenGL renderer to be drawn directly;
+                   # here its resulting geometry is shown with regular mobjects.
+                   perpendicular = ThreeDLine.perpendicular_to(
+                       line, point=UP, color=BLUE
+                   )
+                   self.add(Line(LEFT * 2, RIGHT * 2, color=RED))
+                   self.add(Dot(UP, color=YELLOW))
+                   self.add(Line(perpendicular.get_start(), perpendicular.get_end(), color=BLUE))
         """
         point = np.array(point)
 
@@ -499,39 +453,27 @@ class ThreeDBond(OpenGLGroup):
 
     Examples
     --------
-    .. manim:: ThreeDBondOverview
+    .. manim:: ThreeDBondPreview
+       :renderer: opengl
        :save_last_frame:
 
+       import numpy as np
        from manim import *
+       from manim_extensions.chemistry.threeD.threedatom import ThreeDAtom
        from manim_extensions.chemistry.threeD.threedbond import ThreeDBond
+       from manim_extensions.chemistry.utils.utils import get_element
 
-       ThreeDBondTarget = ThreeDBond
-
-       class ThreeDBondOverview(Scene):
+       class ThreeDBondPreview(ThreeDScene):
            def construct(self):
-               public = [n for n in dir(ThreeDBondTarget) if not n.startswith("_")]
-               card = VGroup(
-                   Text('ThreeDBond', font_size=36),
-                   Text('module: manim_extensions.chemistry.threeD.threedbond', font_size=18, color=GREY),
-                   Text('Used to create a tridimensional bond. Uses an origin atom and a target atom to be drawn', font_size=22),
-                   Text("API: " + ", ".join(public[:6]), font_size=18, color=BLUE),
-               ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-               card.scale_to_fit_width(11.5).move_to(ORIGIN)
-               frame = RoundedRectangle(
-                   width=12.1, height=card.height + 0.5, corner_radius=0.2, color=BLUE_D
-               ).move_to(card)
-               self.add(frame, card)
-
-    .. code-block:: python
-
-        import numpy as np
-        from manim_extensions.chemistry.threeD.threedatom import ThreeDAtom
-        from manim_extensions.chemistry.threeD.threedbond import ThreeDBond
-        from manim_extensions.chemistry.utils.utils import get_element
-
-        carbon = ThreeDAtom(get_element("C"), coords=np.array([0.0, 0.0, 0.0]))
-        oxygen = ThreeDAtom(get_element("O"), coords=np.array([1.2, 0.0, 0.0]))
-        bond = ThreeDBond(from_atom=carbon, to_atom=oxygen, bond_type=2)
+               self.set_camera_orientation(phi=70 * DEGREES, theta=30 * DEGREES)
+               carbon = ThreeDAtom(get_element("C"), coords=np.array([0.0, 0.0, 0.0]))
+               oxygen = ThreeDAtom(get_element("O"), coords=np.array([1.2, 0.0, 0.0]))
+               single = ThreeDBond(from_atom=carbon, to_atom=oxygen, bond_type=1)
+               double = ThreeDBond(from_atom=carbon, to_atom=oxygen, bond_type=2)
+               triple = ThreeDBond(from_atom=carbon, to_atom=oxygen, bond_type=3)
+               for bond, height in zip((single, double, triple), (1.6, 0.0, -1.6)):
+                   bond.shift(np.array([0.0, height, 0.0]))
+               self.add(single, double, triple)
     """
 
     def __str__(self) -> str:
@@ -552,12 +494,12 @@ class ThreeDBond(OpenGLGroup):
         """
         return f"MBondObject bonding {self.from_atom} with {self.to_atom}"
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary; *args forwarded to a dynamic callable
+    def __init__(
         self,
         from_atom: ThreeDAtom,
         to_atom: ThreeDAtom,
         bond_type: int,
-        *mobjects: Any,  # explicit-any-ok: forwarded unchanged to a dynamically dispatched callable
+        *mobjects: Any,
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary
     ) -> None:
         self.from_atom = from_atom

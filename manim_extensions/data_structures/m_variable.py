@@ -40,9 +40,9 @@ class MVariable(MArrayElement):
 
     Attributes
     ----------
-    __value : `typing.Any`
+    __value : ``typing.Any``
         The value of the variable.
-    __index : `typing.Union`\[:class:`~str`, :class:`~int`]
+    __index : ``typing.Union``\[:class:`~str`, :class:`~int`]
         The value of the index.
     __label : :class:`~str`
         The value of the label.
@@ -71,7 +71,7 @@ class MVariable(MArrayElement):
                self.play(FadeOut(var))
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         scene: Scene,
         value: object = "",
@@ -84,7 +84,7 @@ class MVariable(MArrayElement):
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary
     ) -> None:
 
-        self.__value: object = value
+        self.__value: object = value  # explicit-any-ok: heterogeneous dynamic value
         self.__index: str | int = index
         self.__label: str = label
 
@@ -101,7 +101,7 @@ class MVariable(MArrayElement):
             **kwargs,
         )
 
-    def fetch_value(self) -> object:
+    def fetch_value(self) -> object:  # explicit-any-ok: heterogeneous dynamic value
         """Fetches the value of the variable.
 
         Returns

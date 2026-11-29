@@ -244,7 +244,7 @@ class PolyRadarChart(VGroup):
                self.add(chart)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         axes_names: Sequence[str],
         values: Sequence[float],
@@ -643,7 +643,7 @@ class PolyMorph(Animation):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         poly: PolyRadarChart,
         target_values: Sequence[float],

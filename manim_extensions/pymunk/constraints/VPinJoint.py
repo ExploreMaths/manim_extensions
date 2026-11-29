@@ -88,7 +88,7 @@ class VPinJoint(VConstraint):
                self.wait(3)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         a_mob: Mobject,
         b_mob: Mobject,

@@ -383,7 +383,7 @@ class WriteRandom(LaggedStart):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         mobject: VMobject,
         lag_ratio: float = 0.1,
@@ -432,7 +432,7 @@ class ReversedWrite(LaggedStart):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         mobject: VMobject,
         lag_ratio: float = 0.1,
@@ -628,7 +628,7 @@ class PassingRectangle(Animation):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         mobject: Mobject,
         color: ManimColor = RED,
@@ -712,7 +712,7 @@ class LaggedCreation(Animation):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         mobject: Mobject,
         lag_ratio: float = 1.0,
@@ -810,7 +810,7 @@ class HighLightWithLines(AnimationGroup):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         mobject: Mobject,
         color: ManimColor = RED,
@@ -888,7 +888,7 @@ class UnHighLightWithLines(AnimationGroup):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         mobject: Mobject,
         color: ManimColor = RED,

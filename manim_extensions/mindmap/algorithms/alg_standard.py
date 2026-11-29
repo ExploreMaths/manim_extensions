@@ -264,7 +264,7 @@ class StandardLayout(Layout):
                 for child in children[m::]:
                     self.right.add_child(child)
 
-    def layout(self) -> object:
+    def layout(self) -> object:  # explicit-any-ok: heterogeneous dynamic value
         """Run the two-sided layout and return the original root node.
 
         Returns

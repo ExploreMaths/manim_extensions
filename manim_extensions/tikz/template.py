@@ -70,7 +70,7 @@ class TikzTemplate(TexTemplate):
         "\n"
     )
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         packages: list[str] | None = None,
         libraries: list[str] | None = None,

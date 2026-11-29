@@ -45,43 +45,29 @@ class ThreeDMolecule(OpenGLGroup, AbstractMolecule):
         Additional keyword arguments passed to OpenGLGroup.
 
     Examples
-    ---------
-    .. manim:: ThreeDMoleculeOverview
+    --------
+    .. manim:: ThreeDMoleculePreview
+       :renderer: opengl
        :save_last_frame:
 
+       import numpy as np
        from manim import *
        from manim_extensions.chemistry.threeD.threedmolecule import ThreeDMolecule
+       from manim_extensions.chemistry.utils.utils import get_element
 
-       ThreeDMoleculeTarget = ThreeDMolecule
-
-       class ThreeDMoleculeOverview(Scene):
+       class ThreeDMoleculePreview(ThreeDScene):
            def construct(self):
-               public = [n for n in dir(ThreeDMoleculeTarget) if not n.startswith("_")]
-               card = VGroup(
-                   Text('ThreeDMolecule', font_size=36),
-                   Text('module: manim_extensions.chemistry.threeD.threedmolecule', font_size=18, color=GREY),
-                   Text('Draws a 3D manim_extensions.chemistry.molecule.molecule.Molecule', font_size=22),
-                   Text("API: " + ", ".join(public[:6]), font_size=18, color=BLUE),
-               ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-               card.scale_to_fit_width(11.5).move_to(ORIGIN)
-               frame = RoundedRectangle(
-                   width=12.1, height=card.height + 0.5, corner_radius=0.2, color=BLUE_D
-               ).move_to(card)
-               self.add(frame, card)
-
-    .. code-block:: python
-
-       from manim_chemistry import *
-
-       class ThreeDMoleculeFromFile(Scene):
-           def construct(self):
-               config.renderer = "opengl"
-               molecule = GraphMolecule.molecule_from_file(
-                   "examples/molecule_files/mol_files/acetone_3d.mol"
+               self.set_camera_orientation(phi=70 * DEGREES, theta=30 * DEGREES)
+               atoms = {
+                   1: {"element": get_element("C"), "coords": np.array([0.0, 0.0, 0.0])},
+                   2: {"element": get_element("O"), "coords": np.array([1.2, 0.0, 0.0])},
+               }
+               bonds = {1: [{"to": 2, "type": 2}]}
+               molecule = ThreeDMolecule(
+                   atoms_dict=atoms, bonds_dict=bonds, source_csv=None
                )
-               self.wait()
-               self.play(Write(molecule))
-               self.wait()
+               molecule.scale(2.0)
+               self.add(molecule)
 
 
     .. code-block:: python
@@ -131,14 +117,14 @@ class ThreeDMolecule(OpenGLGroup, AbstractMolecule):
 
     group_class: type[OpenGLGroup] = OpenGLGroup
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary; *args forwarded to a dynamic callable
+    def __init__(
         self,
         atoms_dict: dict[Any, Any],
         bonds_dict: dict[Any, Any],
         source_csv: str | None = None,
         add_bonds: bool = True,
         add_atoms: bool = True,
-        *mobjects: Any,  # explicit-any-ok: forwarded unchanged to a dynamically dispatched callable
+        *mobjects: Any,
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary
     ) -> None:
         if config.renderer != RendererType.OPENGL:

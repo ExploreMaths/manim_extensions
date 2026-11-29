@@ -47,7 +47,7 @@ class SupplyDemandDiagram(EconDiagram):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         demand_func: Callable[[float], float] | None = None,
         supply_func: Callable[[float], float] | None = None,

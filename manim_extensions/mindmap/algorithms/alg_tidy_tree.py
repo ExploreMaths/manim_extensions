@@ -23,14 +23,12 @@ class NodeLike(Protocol):
 
     Examples
     --------
-    .. manim:: NodeLikeScene
-       :save_last_frame:
+    .. code-block:: python
 
-       from manim import *
-
-       class NodeLikeScene(Scene):
-           def construct(self):
-               self.add(Text("node"))
+       class TreeNode:
+           x: float
+           y: float
+           children: Sequence[TreeNode]
     """
 
     x: float
@@ -77,7 +75,7 @@ class WrappedTree:
 
     # Reference to the original node
     #: Payload carried by this layout node.
-    node: object | None = None
+    node: object | None = None  # explicit-any-ok: heterogeneous dynamic value
     # Basic attributes
     #: Horizontal layout coordinate.
     x: float = 0.0

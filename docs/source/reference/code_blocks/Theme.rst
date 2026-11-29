@@ -5,5 +5,5 @@
 Theme
 =====
 
-.. autoclass:: manim_extensions.code_blocks.manim_code_blocks.Theme
+.. autoclass:: manim_extensions.code_blocks.Theme
    :show-inheritance:

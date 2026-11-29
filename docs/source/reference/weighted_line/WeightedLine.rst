@@ -1,8 +1,8 @@
 .. SPDX-FileCopyrightText: 2026 ExploreMaths
 .. SPDX-License-Identifier: MIT
 
-TokenLike
-=========
+WeightedLine
+============
 
-.. autoclass:: manim_extensions.code_blocks.manim_code_blocks.TokenLike
+.. autoclass:: manim_extensions.weighted_line.WeightedLine
    :show-inheritance:

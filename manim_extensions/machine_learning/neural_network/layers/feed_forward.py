@@ -104,7 +104,7 @@ class FeedForwardLayer(VGroupNeuralNetworkLayer):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         num_nodes: int,
         layer_buffer: float = SMALL_BUFF / 2,
@@ -136,7 +136,7 @@ class FeedForwardLayer(VGroupNeuralNetworkLayer):
 
         self.node_group = VGroup()
 
-    def construct_layer(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def construct_layer(
         self,
         input_layer: NeuralNetworkLayer,
         output_layer: NeuralNetworkLayer,
@@ -199,7 +199,9 @@ class FeedForwardLayer(VGroupNeuralNetworkLayer):
             self.add(self.activation_function)
 
     def make_dropout_forward_pass_animation(
-        self, layer_args: dict[str, object], **kwargs: object
+        self,
+        layer_args: dict[str, object],
+        **kwargs: object,  # explicit-any-ok: heterogeneous parsed payload
     ) -> Succession:
         """Makes a forward pass animation with dropout.
 
@@ -241,7 +243,7 @@ class FeedForwardLayer(VGroupNeuralNetworkLayer):
 
         return succession
 
-    def make_forward_pass_animation(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def make_forward_pass_animation(
         self,
         layer_args: dict[str, object] = {},
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary
@@ -289,7 +291,11 @@ class FeedForwardLayer(VGroupNeuralNetworkLayer):
                 return succession
 
     @override_animation(Create)
-    def _create_override(self, **kwargs: object) -> Animation:
+    def _create_override(
+        self, **kwargs: object
+    ) -> (
+        Animation
+    ):  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
         """Create the surrounding rectangle and all nodes.
 
         Parameters

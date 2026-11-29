@@ -4,5 +4,5 @@
 Brand
 =====
 
-.. autoclass:: manim_extensions.fontawesome.manim_fontawesome.Brand
+.. autoclass:: manim_extensions.fontawesome.Brand
    :show-inheritance:

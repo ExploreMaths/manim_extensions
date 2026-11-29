@@ -106,7 +106,7 @@ class ManimPushDownAutomaton(ManimNondeterministicFiniteAutomaton):
 
     stack: list[str]
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         json_template: dict[str, Any] | None = None,
         xml_file: str | None = None,
@@ -123,7 +123,9 @@ class ManimPushDownAutomaton(ManimNondeterministicFiniteAutomaton):
         self.stack = ["Z"]
 
     # override ManimAutomaton method
-    def construct_transitions(self, transitions: list[dict[str, object]]) -> None:
+    def construct_transitions(
+        self, transitions: list[dict[str, object]]
+    ) -> None:  # explicit-any-ok: heterogeneous parsed payload
         r"""Build pushdown-automaton transitions from XML or JSON definitions.
 
         Parameters

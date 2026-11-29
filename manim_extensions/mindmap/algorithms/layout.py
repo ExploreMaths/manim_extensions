@@ -44,7 +44,7 @@ class Layout:
                self.add(mobjects)
     """
 
-    def layout(self) -> object:
+    def layout(self) -> object:  # explicit-any-ok: heterogeneous dynamic value
         """Run the layout computation and return the root node.
 
         Returns

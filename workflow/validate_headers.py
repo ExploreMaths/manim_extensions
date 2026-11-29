@@ -208,7 +208,7 @@ def _python_files() -> list[Path]:
     except (OSError, subprocess.CalledProcessError):
         listed = []
     if listed:
-        return [ROOT / name for name in listed]
+        return [ROOT / name for name in listed if (ROOT / name).exists()]
     return sorted(ROOT.rglob("*.py"))
 
 

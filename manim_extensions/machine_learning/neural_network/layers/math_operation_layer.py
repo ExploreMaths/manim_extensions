@@ -96,7 +96,7 @@ class MathOperationLayer(VGroupNeuralNetworkLayer):
     #: Arithmetic operators accepted by this layer.
     valid_operations = ["+", "-", "*", "/"]
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         operation_type: str,
         node_radius: float = 0.5,
@@ -118,7 +118,7 @@ class MathOperationLayer(VGroupNeuralNetworkLayer):
         self.font_size = font_size
         self.activation_function = activation_function
 
-    def construct_layer(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def construct_layer(
         self,
         input_layer: NeuralNetworkLayer,
         output_layer: NeuralNetworkLayer,
@@ -164,7 +164,9 @@ class MathOperationLayer(VGroupNeuralNetworkLayer):
             self.add(self.activation_function)
 
     def make_forward_pass_animation(
-        self, layer_args: dict[str, object] = {}, **kwargs: object
+        self,
+        layer_args: dict[str, object] = {},
+        **kwargs: object,  # explicit-any-ok: heterogeneous parsed payload
     ) -> Succession | AnimationGroup:
         """Makes the forward pass animation.
 

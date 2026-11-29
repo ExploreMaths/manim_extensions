@@ -78,7 +78,11 @@ class TriangleManim2DMesh(Manim2DMesh, metaclass=ConvertToOpenGL):
         super().__init__(mesh, *args, **kwargs)
 
     def edge_flip(
-        self, scene: Scene, face_idx_1: int, face_idx_2: int, **kwargs: object
+        self,
+        scene: Scene,
+        face_idx_1: int,
+        face_idx_2: int,
+        **kwargs: object,  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
     ) -> None:
         """Flip the shared edge between two adjacent triangle faces.
 

@@ -1,8 +1,8 @@
 .. SPDX-FileCopyrightText: 2026 ExploreMaths
 .. SPDX-License-Identifier: MIT
 
-SolidEnum
-=========
+TokenizerLike
+=============
 
-.. autoclass:: manim_extensions.fontawesome.manim_fontawesome.SolidEnum
+.. autoclass:: manim_extensions.code_blocks.TokenizerLike
    :show-inheritance:

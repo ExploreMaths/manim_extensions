@@ -67,7 +67,7 @@ class EmbeddingToFeedForward(ConnectiveLayer):
     input_class = EmbeddingLayer
     output_class = FeedForwardLayer
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         input_layer: EmbeddingLayer,
         output_layer: FeedForwardLayer,
@@ -81,7 +81,7 @@ class EmbeddingToFeedForward(ConnectiveLayer):
         self.animation_dot_color = animation_dot_color
         self.dot_radius = dot_radius
 
-    def construct_layer(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def construct_layer(
         self,
         input_layer: NeuralNetworkLayer,
         output_layer: NeuralNetworkLayer,
@@ -103,7 +103,9 @@ class EmbeddingToFeedForward(ConnectiveLayer):
 
     def make_forward_pass_animation(
         self,
-        layer_args: dict[str, object] = {},
+        layer_args: dict[
+            str, object
+        ] = {},  # explicit-any-ok: heterogeneous parsed payload
         run_time: float = 1.5,
         **kwargs: object,
     ) -> Succession:
@@ -152,7 +154,11 @@ class EmbeddingToFeedForward(ConnectiveLayer):
         return animation_group
 
     @override_animation(Create)
-    def _create_override(self, **kwargs: object) -> Animation:
+    def _create_override(
+        self, **kwargs: object
+    ) -> (
+        Animation
+    ):  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
         """Return a zero-duration wait for an invisible layer.
 
         Parameters

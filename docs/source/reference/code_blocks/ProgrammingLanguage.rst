@@ -2,8 +2,8 @@
 .. SPDX-FileCopyrightText: 2026 ExploreMaths
 .. SPDX-License-Identifier: MIT
 
-CodeBlock
-=========
+ProgrammingLanguage
+===================
 
-.. autoclass:: manim_extensions.code_blocks.manim_code_blocks.CodeBlock
+.. autoclass:: manim_extensions.code_blocks.ProgrammingLanguage
    :show-inheritance:

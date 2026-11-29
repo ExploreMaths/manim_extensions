@@ -82,7 +82,7 @@ class ImageToConvolutional2DLayer(VGroupNeuralNetworkLayer, ThreeDLayer):
     input_class = ImageLayer
     output_class = Convolutional2DLayer
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         input_layer: ImageLayer,
         output_layer: Convolutional2DLayer,
@@ -92,7 +92,7 @@ class ImageToConvolutional2DLayer(VGroupNeuralNetworkLayer, ThreeDLayer):
         self.input_layer = input_layer
         self.output_layer = output_layer
 
-    def construct_layer(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def construct_layer(
         self,
         input_layer: NeuralNetworkLayer,
         output_layer: NeuralNetworkLayer,
@@ -113,7 +113,10 @@ class ImageToConvolutional2DLayer(VGroupNeuralNetworkLayer, ThreeDLayer):
         return None
 
     def make_forward_pass_animation(
-        self, run_time: float = 5, layer_args: dict[str, object] = {}, **kwargs: object
+        self,
+        run_time: float = 5,
+        layer_args: dict[str, object] = {},
+        **kwargs: object,  # explicit-any-ok: heterogeneous parsed payload
     ) -> Succession:
         """Maps image to convolutional layer.
 
@@ -261,7 +264,7 @@ class ImageToConvolutional2DLayer(VGroupNeuralNetworkLayer, ThreeDLayer):
             self.input_layer.image_mobject, self.output_layer.feature_maps[0]
         )
 
-    def scale(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def scale(
         self,
         scale_factor: float,
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary
@@ -283,7 +286,11 @@ class ImageToConvolutional2DLayer(VGroupNeuralNetworkLayer, ThreeDLayer):
         return self
 
     @override_animation(Create)
-    def _create_override(self, **kwargs: object) -> Animation:
+    def _create_override(
+        self, **kwargs: object
+    ) -> (
+        Animation
+    ):  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
         """Return a zero-duration wait for an invisible layer.
 
         Parameters

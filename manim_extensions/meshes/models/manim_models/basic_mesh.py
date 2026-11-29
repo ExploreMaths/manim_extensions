@@ -454,7 +454,9 @@ class ManimMesh(Group, metaclass=ConvertToOpenGL):
         vert_2 = self.mesh.get_3d_vertices()[edge[1]]
         e.set_points_as_corners([vert_1, vert_2])
 
-    def _as_mesh_dim(self, point: object) -> NDArray[np.float64]:
+    def _as_mesh_dim(
+        self, point: object
+    ) -> NDArray[np.float64]:  # explicit-any-ok: heterogeneous dynamic value
         """Expand a point to the mesh dimensionality, padding extra axes with zero.
 
         Parameters
@@ -565,7 +567,7 @@ class ManimMesh(Group, metaclass=ConvertToOpenGL):
         super().stretch(factor, dim, **kwargs)
         return self
 
-    def rotate(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def rotate(
         self,
         angle: float,
         axis: Vector3DLike = OUT,
@@ -681,7 +683,7 @@ class ManimMesh(Group, metaclass=ConvertToOpenGL):
         super().rotate(TAU / 2, axis, about_point=pivot)
         return self
 
-    def shift_vertex(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def shift_vertex(
         self,
         scene: Scene,
         vertex_idx: int,
@@ -761,7 +763,7 @@ class ManimMesh(Group, metaclass=ConvertToOpenGL):
         )
         scene.remove(tracker)
 
-    def move_vertices_to(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def move_vertices_to(
         self,
         scene: Scene,
         new_positions: Point3D_Array,
@@ -790,7 +792,7 @@ class ManimMesh(Group, metaclass=ConvertToOpenGL):
         shift: Point3D_Array = new_positions - self.mesh.vertices
         self.shift_vertices(scene, shift=shift, **kwargs)
 
-    def move_vertex_to(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def move_vertex_to(
         self,
         scene: Scene,
         vertex_idx: int,
@@ -822,7 +824,7 @@ class ManimMesh(Group, metaclass=ConvertToOpenGL):
         # use shift method to slowly move point to desired place
         self.shift_vertex(scene, vertex_idx, shift, **kwargs)
 
-    def move_to_grid(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def move_to_grid(
         self,
         scene: Scene,
         grid_sizes: tuple[float, ...],

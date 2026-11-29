@@ -33,54 +33,43 @@ class AbstractMolecule:
 
     Examples
     --------
-    .. manim:: AbstractMoleculeOverview
+    .. manim:: AbstractMoleculeCollection
+       :files: acetone_2d.mol
        :save_last_frame:
 
+       from pathlib import Path
        from manim import *
+       from manim_extensions.chemistry import GraphMolecule
        from manim_extensions.chemistry.molecule.abstract_molecule import AbstractMolecule
 
-       AbstractMoleculeTarget = AbstractMolecule
-
-       class AbstractMoleculeOverview(Scene):
+       class AbstractMoleculeCollection(Scene):
            def construct(self):
-               public = [n for n in dir(AbstractMoleculeTarget) if not n.startswith("_")]
-               card = VGroup(
-                   Text('AbstractMolecule', font_size=36),
-                   Text('module: manim_extensions.chemistry.molecule.abstract_molecule', font_size=18, color=GREY),
-                   Text('Abstract molecule class used as a template to create all the other molecule classes', font_size=22),
-                   Text("API: " + ", ".join(public[:6]), font_size=18, color=BLUE),
-               ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-               card.scale_to_fit_width(11.5).move_to(ORIGIN)
-               frame = RoundedRectangle(
-                   width=12.1, height=card.height + 0.5, corner_radius=0.2, color=BLUE_D
-               ).move_to(card)
-               self.add(frame, card)
-
-    .. code-block:: python
-
-        from manim_extensions.chemistry import GraphMolecule
-        from manim_extensions.chemistry.molecule.abstract_molecule import AbstractMolecule
-
-        molecule = GraphMolecule.molecule_from_file("acetone_2d.mol")
-        assert isinstance(molecule, AbstractMolecule)
-        molecule.scale(1.5)
-        molecule.get_connected_atoms_v_group(1, 2)
+               molecules = GraphMolecule.multiple_molecules_from_file("acetone_2d.mol")
+               molecules.arrange(RIGHT, buff=0.6)
+               single = GraphMolecule.molecule_from_string(
+                   Path("acetone_2d.mol").read_text(), format="mol"
+               )
+               single.scale(0.7).next_to(molecules, DOWN, buff=0.6)
+               assert isinstance(single, AbstractMolecule)
+               self.add(molecules, single)
     """
 
     group_class: type[Any] = (
         VGroup  # explicit-any-ok: subclasses install VGroup or OpenGLGroup
     )
 
-    def __init__(self, *args: object, **kwargs: object) -> None: ...
+    def __init__(  # explicit-any-ok: subclass constructors accept heterogeneous forwarded payloads
+        self, *args: object, **kwargs: object
+    ) -> None: ...
 
     @classmethod
-    def molecule_from_file(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary; *args forwarded to a dynamic callable
+    def molecule_from_file(
         cls,
         filepath: str,
         ignore_hydrogens: bool = True,
         ignore_all_hydrogens: bool = False,
         elements_data_dict: dict[Any, Any] | None = None,
-        *args: Any,  # explicit-any-ok: forwarded unchanged to a dynamically dispatched callable
+        *args: Any,
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary
     ) -> "AbstractMolecule":
         """Reads a string and returns a single molecule from the parsed data.
@@ -116,13 +105,13 @@ class AbstractMolecule:
         return cls(vertices, edges, *args, **kwargs)
 
     @classmethod
-    def multiple_molecules_from_file(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary; *args forwarded to a dynamic callable
+    def multiple_molecules_from_file(
         cls,
         filepath: str,
         ignore_hydrogens: bool = True,
         ignore_all_hydrogens: bool = False,
         elements_data_dict: dict[Any, Any] | None = None,
-        *args: Any,  # explicit-any-ok: forwarded unchanged to a dynamically dispatched callable
+        *args: Any,
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary
     ) -> OpenGLGroup | VGroup:
         """Reads a file and returns a collection of molecules from that file as a OpenGLGroup or :class:`~manim.mobject.types.vectorized_mobject.VGroup`.
@@ -168,14 +157,14 @@ class AbstractMolecule:
         return cast(OpenGLGroup, mmolecules)
 
     @classmethod
-    def molecule_from_string(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary; *args forwarded to a dynamic callable
+    def molecule_from_string(
         cls,
         string: str,
         format: Literal["mol", "sdf", "asnt", "json", "xml"] = "json",
         ignore_hydrogens: bool = True,
         ignore_all_hydrogens: bool = False,
         elements_data_dict: dict[Any, Any] | None = None,
-        *args: Any,  # explicit-any-ok: forwarded unchanged to a dynamically dispatched callable
+        *args: Any,
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary
     ) -> "AbstractMolecule":
         """Reads a string and returns a single molecule from the parsed data.
@@ -215,14 +204,14 @@ class AbstractMolecule:
         return cls(vertices, edges, *args, **kwargs)
 
     @classmethod
-    def multiple_molecules_from_string(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary; *args forwarded to a dynamic callable
+    def multiple_molecules_from_string(
         cls,
         string: str,
         format: Literal["mol", "sdf", "asnt", "json", "xml"] = "json",
         ignore_hydrogens: bool = True,
         ignore_all_hydrogens: bool = False,
         elements_data_dict: dict[Any, Any] | None = None,
-        *args: Any,  # explicit-any-ok: forwarded unchanged to a dynamically dispatched callable
+        *args: Any,
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary
     ) -> OpenGLGroup:
         """Reads a file and returns a collection of molecules from that file as a OpenGLGroup.
@@ -272,7 +261,7 @@ class AbstractMolecule:
         return mmolecules
 
     @classmethod
-    def molecule_from_pubchem(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary; *args forwarded to a dynamic callable
+    def molecule_from_pubchem(
         cls,
         cid: str | None = None,
         name: str | None = None,
@@ -280,7 +269,7 @@ class AbstractMolecule:
         inchi: str | None = None,
         three_d: bool = False,
         elements_data_dict: dict[Any, Any] | None = None,
-        *args: Any,  # explicit-any-ok: forwarded unchanged to a dynamically dispatched callable
+        *args: Any,
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary
     ) -> "AbstractMolecule":
         """Generates a :class:`~manim_extensions.chemistry.twoD.graph_molecule.GraphMolecule` from an identifier using PubChem API.
@@ -378,35 +367,35 @@ class AbstractMolecule:
            :files: acetone_2d.mol
            :save_last_frame:
 
-            from manim import *
-            from pathlib import Path
-            from manim_extensions.chemistry import MMoleculeObject
+           from manim import *
+           from pathlib import Path
+           from manim_extensions.chemistry import MMoleculeObject
 
-            class MMoleculeWithName(Scene):
-                def construct(self):
-                    molecule = MMoleculeObject.molecule_from_string(
-                        Path("acetone_2d.mol").read_text(), format="mol"
-                    )
-                    self.add(molecule)
-                    molecule.add_molecule_name(name="Acetone")
-                    self.add(molecule[-1])
+           class MMoleculeWithName(Scene):
+               def construct(self):
+                   molecule = MMoleculeObject.molecule_from_string(
+                       Path("acetone_2d.mol").read_text(), format="mol"
+                   )
+                   self.add(molecule)
+                   molecule.add_molecule_name(name="Acetone")
+                   self.add(molecule[-1])
 
         .. manim:: GraphMoleculeWithName
            :files: acetone_2d.mol
            :save_last_frame:
 
-            from manim import *
-            from pathlib import Path
-            from manim_extensions.chemistry import GraphMolecule
+           from manim import *
+           from pathlib import Path
+           from manim_extensions.chemistry import GraphMolecule
 
-            class GraphMoleculeWithName(Scene):
-                def construct(self):
-                    molecule = GraphMolecule.molecule_from_string(
-                        Path("acetone_2d.mol").read_text(), format="mol"
-                    )
-                    self.add(molecule)
-                    molecule.add_molecule_name(name="Acetone")
-                    self.add(molecule.submobjects[-1])
+           class GraphMoleculeWithName(Scene):
+               def construct(self):
+                   molecule = GraphMolecule.molecule_from_string(
+                       Path("acetone_2d.mol").read_text(), format="mol"
+                   )
+                   self.add(molecule)
+                   molecule.add_molecule_name(name="Acetone")
+                   self.add(molecule.submobjects[-1])
         """
 
         if isinstance(name, str):

@@ -38,7 +38,9 @@ from .path_mapper import *
 class _VDictAddMixin(VDict):
     """A :class:`~manim.mobject.types.vectorized_mobject.VDict` accepting any Mobject value."""
 
-    def add(self, *mobjects: object) -> Self:
+    def add(
+        self, *mobjects: object
+    ) -> Self:  # explicit-any-ok: heterogeneous dynamic value
         """Insert a named mapping or ordinary Mobjects, narrowing values for VDict.
 
         Parameters
@@ -91,7 +93,7 @@ class PointerLabelFree(_VDictAddMixin):
                self.add(pointer.scale(2))
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         point: Point3D,
         text: str | Mobject,
@@ -211,7 +213,7 @@ class PointerToMob(PointerLabelFree):
                self.add(circle, pointer)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         mob: Mobject,
         proportion: float,
@@ -306,7 +308,7 @@ class LinearDimension(_VDictAddMixin):
                self.add(line, dimension)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         start: Point3D,
         end: Point3D,
@@ -465,7 +467,7 @@ class AngleDimension3Point(_VDictAddMixin):
                self.add(dimension)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         start: Point3D,
         end: Point3D,
@@ -612,7 +614,7 @@ class AngleDimensionMob(AngleDimension3Point):
                self.add(arc, dimension)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         Mob: Mobject,
         start_proportion: float,
@@ -676,7 +678,7 @@ class CADArrowHead(CurveWarp):
                self.add(curve, head)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         target_curve: VMobject,
         anchor_point: float = 1,

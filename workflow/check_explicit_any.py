@@ -1,16 +1,19 @@
 # SPDX-FileCopyrightText: 2026 ExploreMaths
 # SPDX-License-Identifier: MIT
 
-"""Require a documented reason for every explicit ``Any`` annotation.
+"""Require a documented reason for explicit ``Any``/``object`` annotations.
 
 Runs ``mypy --disallow-any-explicit`` and treats each finding as an error
-unless the source line carries ``# explicit-any-ok: <reason>``.  This keeps
-unavoidable dynamic boundaries auditable instead of hiding them in a
-baseline: the exception is visible at the exact annotation it applies to.
+unless the source statement carries ``# explicit-any-ok: <reason>``.  A
+direct AST pass applies the same rule to ``object`` annotations, because
+``object`` hides a heterogeneous dynamic boundary just like ``Any``.  This
+keeps unavoidable dynamic boundaries auditable instead of hiding them in a
+baseline: the exception is visible at the exact statement it applies to.
 """
 
 from __future__ import annotations
 
+import ast
 import re
 import subprocess
 import sys
@@ -53,7 +56,11 @@ def _statement_block(lines: list[str], line: int) -> list[str]:
         block.append(current)
         depth += current.count("(") + current.count("[") + current.count("{")
         depth -= current.count(")") + current.count("]") + current.count("}")
-        if depth <= 0 and current.rstrip().endswith(":"):
+        code_before_comment = current.split("#", 1)[0].rstrip()
+        if depth <= 0 and (
+            code_before_comment.endswith(":")
+            or re.search(r":\s*(?:\.\.\.|pass)\s*$", code_before_comment)
+        ):
             break
     return block
 
@@ -67,6 +74,99 @@ def _block_is_excused(block: list[str]) -> bool:
     """
     any_lines = [entry for entry in block if re.search(r"\bAny\b", entry)]
     return bool(any_lines) and any(EXCUSE_RE.search(entry) for entry in block)
+
+
+def _annotation_has_object(node: ast.AST | None) -> bool:
+    """Return true when ``object`` appears anywhere in an annotation."""
+    if node is None:
+        return False
+    if isinstance(node, ast.Name):
+        return node.id == "object"
+    return any(_annotation_has_object(child) for child in ast.iter_child_nodes(node))
+
+
+def _is_conventional_object_boundary(node: ast.FunctionDef, arg: ast.arg) -> bool:
+    """Exempt Python data-model comparisons and wrapper receivers."""
+    if node.name in ("__eq__", "__ne__", "__lt__", "__gt__", "__le__", "__ge__"):
+        return arg.arg == "other"
+    return arg.arg in ("self", "cls")
+
+
+def scan_object_annotations(root: Path, package: Path) -> tuple[list[str], list[str]]:
+    """Apply the explicit-boundary rule to AST ``object`` annotations."""
+    violations: list[str] = []
+    excused: list[str] = []
+    for path in sorted(package.rglob("*.py")):
+        if "__pycache__" in path.parts:
+            continue
+        try:
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+        except SyntaxError:
+            continue
+        lines = path.read_text(encoding="utf-8").splitlines()
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                args = node.args
+                annotations = []
+                for arg in args.posonlyargs + args.args + args.kwonlyargs:
+                    if arg.annotation and _annotation_has_object(arg.annotation):
+                        annotations.append((arg.lineno, arg.arg, arg.annotation))
+                if (
+                    args.vararg
+                    and args.vararg.annotation
+                    and _annotation_has_object(args.vararg.annotation)
+                ):
+                    annotations.append(
+                        (args.vararg.lineno, args.vararg.arg, args.vararg.annotation)
+                    )
+                if (
+                    args.kwarg
+                    and args.kwarg.annotation
+                    and _annotation_has_object(args.kwarg.annotation)
+                ):
+                    annotations.append(
+                        (args.kwarg.lineno, args.kwarg.arg, args.kwarg.annotation)
+                    )
+                if node.returns and _annotation_has_object(node.returns):
+                    annotations.append((node.lineno, "return", node.returns))
+                block = _statement_block(lines, node.lineno)
+                block_excused = any(EXCUSE_RE.search(entry) for entry in block)
+                for lineno, name, annotation in annotations:
+                    arg_node = next(
+                        (
+                            a
+                            for group in (
+                                args.posonlyargs,
+                                args.args,
+                                args.kwonlyargs,
+                            )
+                            for a in group
+                            if a.arg == name
+                        ),
+                        None,
+                    )
+                    if arg_node is not None and _is_conventional_object_boundary(
+                        node, arg_node
+                    ):
+                        continue
+                    location = f"{path.relative_to(root)}:{lineno}"
+                    detail = f"{node.name}: {name}: {ast.unparse(annotation)}"
+                    if block_excused:
+                        excused.append(f"{location}: {detail}")
+                    else:
+                        violations.append(f"{location}: {detail}")
+            elif isinstance(node, ast.AnnAssign) and node.annotation:
+                if not _annotation_has_object(node.annotation):
+                    continue
+                block = _statement_block(lines, node.lineno)
+                target = ast.unparse(node.target)
+                location = f"{path.relative_to(root)}:{node.lineno}"
+                detail = f"{target}: {ast.unparse(node.annotation)}"
+                if any(EXCUSE_RE.search(entry) for entry in block):
+                    excused.append(f"{location}: {detail}")
+                else:
+                    violations.append(f"{location}: {detail}")
+    return violations, excused
 
 
 def parse_output(root: Path, output: str) -> tuple[list[str], list[str]]:
@@ -133,17 +233,20 @@ def main(argv: list[str] | None = None) -> int:
         print(output, end="")
         return exit_code
 
-    violations, excused = parse_output(root, output)
+    any_violations, any_excused = parse_output(root, output)
+    object_violations, object_excused = scan_object_annotations(root, package)
+    violations = any_violations + object_violations
+    excused = any_excused + object_excused
     if violations:
-        print("Explicit Any without `# explicit-any-ok: <reason>`:\n")
+        print("Explicit Any/object without `# explicit-any-ok: <reason>`:\n")
         for entry in violations:
             print(entry)
-        print(f"\n{len(violations)} undocumented explicit Any finding(s).")
+        print(f"\n{len(violations)} undocumented explicit boundary finding(s).")
         return 1
 
     print(
-        f"PASS explicit Any policy: {len(excused)} documented exception(s), "
-        "no undocumented Any."
+        f"PASS explicit Any/object policy: {len(excused)} documented "
+        "exception(s), no undocumented boundary."
     )
     return 0
 

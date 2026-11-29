@@ -24,16 +24,16 @@ SPDX-License-Identifier = "MIT"
 # ==================== External Resources ====================
 # Font Awesome icon assets (SVG icons) - CC BY 4.0
 [[annotations]]
-path = "manim_extensions/fontawesome/manim_fontawesome/font-awesome/**"
+path = "manim_extensions/fontawesome/font-awesome/**"
 SPDX-FileCopyrightText = ["2024 Fonticons, Inc."]
 SPDX-License-Identifier = "CC-BY-4.0"
 
 # Font Awesome Python wrapper - based on manim-fontawesome (BSD-3-Clause)
 [[annotations]]
 path = [
-    "manim_extensions/fontawesome/manim_fontawesome/__init__.py",
-    "manim_extensions/fontawesome/manim_fontawesome/__init__.pyi",
-    "manim_extensions/fontawesome/manim_fontawesome/py.typed",
+    "manim_extensions/fontawesome/__init__.py",
+    "manim_extensions/fontawesome/__init__.pyi",
+    "manim_extensions/fontawesome/py.typed",
 ]
 SPDX-FileCopyrightText = ["2021 Naveen M K", "2026 ExploreMaths"]
 SPDX-License-Identifier = "BSD-3-Clause"

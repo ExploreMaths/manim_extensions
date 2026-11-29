@@ -88,7 +88,7 @@ class GriddedRectangle(VGroup):
         fill_opacity: float = 0.2,
         show_grid_lines: bool = False,
         dotted_lines: bool = False,
-        **kwargs: object,
+        **kwargs: object,  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
     ) -> None:
         super().__init__()
         # Fields

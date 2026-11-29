@@ -65,7 +65,7 @@ class MaxPooling2DToConvolutional2D(Convolutional2DToConvolutional2D):
     input_class = MaxPooling2DLayer
     output_class = Convolutional2DLayer
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         input_layer: MaxPooling2DLayer,
         output_layer: Convolutional2DLayer,
@@ -84,7 +84,7 @@ class MaxPooling2DToConvolutional2D(Convolutional2DToConvolutional2D):
         self.stroke_width = stroke_width
         self.show_grid_lines = show_grid_lines
 
-    def construct_layer(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def construct_layer(
         self,
         input_layer: NeuralNetworkLayer,
         output_layer: NeuralNetworkLayer,

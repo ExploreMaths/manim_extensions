@@ -61,7 +61,7 @@ class VectorLayer(VGroupNeuralNetworkLayer):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         num_values: int,
         value_func: Callable[..., object] = lambda: random.uniform(0, 1),
@@ -71,7 +71,7 @@ class VectorLayer(VGroupNeuralNetworkLayer):
         self.num_values = num_values
         self.value_func = value_func
 
-    def construct_layer(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def construct_layer(
         self,
         input_layer: NeuralNetworkLayer,
         output_layer: NeuralNetworkLayer,
@@ -106,7 +106,9 @@ class VectorLayer(VGroupNeuralNetworkLayer):
         return vector_label
 
     def make_forward_pass_animation(
-        self, layer_args: dict[str, object] = {}, **kwargs: object
+        self,
+        layer_args: dict[str, object] = {},
+        **kwargs: object,  # explicit-any-ok: heterogeneous parsed payload
     ) -> AnimationGroup:
         """Return an empty animation group; the vector layer has no forward pass effect.
 

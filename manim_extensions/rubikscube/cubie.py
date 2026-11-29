@@ -150,7 +150,11 @@ class Cubie(VGroup):
         elif face == "D":
             return self.faces[tuple(IN)]
 
-    def init_colors(self, *args: object, **kwargs: object) -> "Cubie":
+    def init_colors(
+        self, *args: object, **kwargs: object
+    ) -> (
+        "Cubie"
+    ):  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
         """Apply fill, stroke, and background-stroke colours to the cubie.
 
         Parameters

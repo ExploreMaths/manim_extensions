@@ -93,7 +93,7 @@ class ManimTransition(Transition, VGroup):
     #: Graphical target state of this transition.
     transition_to: ManimState
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         transition_from: ManimState,
         transition_to: ManimState,
@@ -453,7 +453,7 @@ class ManimPushDownAutomatonTransition(ManimTransition):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         transition_from: ManimState,
         transition_to: ManimState,

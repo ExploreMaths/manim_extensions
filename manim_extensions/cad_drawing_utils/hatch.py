@@ -43,7 +43,6 @@ class HatchLines(VGroup):
        :save_last_frame:
 
        from manim import *
-       from manim import Circle, Scene
        from manim_extensions.cad_drawing_utils import HatchLines
 
        class HatchLinesScene(Scene):
@@ -53,7 +52,7 @@ class HatchLines(VGroup):
                self.add(target, hatch)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         target_mobject: Mobject,
         angle: float = PI / 6,

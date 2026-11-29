@@ -181,7 +181,7 @@ class Molecule:
             GraphMolecule, self.molecule_class.molecule_from_pubchem(*args, **kwargs)
         )
 
-    def mc_molecule_to_atoms_and_bonds(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary; *args forwarded to a dynamic callable
+    def mc_molecule_to_atoms_and_bonds(
         self,
         *args: Any,
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged to a dynamically dispatched callable

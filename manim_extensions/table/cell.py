@@ -58,7 +58,7 @@ class Cell(VGroup):
                self.add(cell)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         value: str,
         width: float = 1.5,
@@ -166,8 +166,6 @@ class Cell(VGroup):
 
         Examples
         --------
-        Instant change::
-
             cell.set_value("new text")
 
         Animated change::

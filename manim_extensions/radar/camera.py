@@ -68,7 +68,7 @@ class CameraRig:
         target: Mobject | Point3D | None = None,
         factor: float = 1.35,
         run_time: float = 1.0,
-        **kwargs: object,
+        **kwargs: object,  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
     ) -> _AnimationBuilder:
         """Zoom the camera towards a target.
 
@@ -99,7 +99,7 @@ class CameraRig:
         factor: float | None = None,
         target: Mobject | Point3D | None = None,
         run_time: float = 1.0,
-        **kwargs: object,
+        **kwargs: object,  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
     ) -> _AnimationBuilder:
         """Zoom back out towards the default frame or a target.
 
@@ -138,7 +138,7 @@ class CameraRig:
         point: Point3D,
         factor: float = 1.5,
         run_time: float = 0.9,
-        **kwargs: object,
+        **kwargs: object,  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
     ) -> _AnimationBuilder:
         """Pan to a point and zoom in during one move.
 

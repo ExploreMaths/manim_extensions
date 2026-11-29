@@ -82,7 +82,7 @@ class VoltageSource(Source):
                self.add(circuit)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         value: int | float | str = 1,
         label: bool = True,
@@ -139,7 +139,7 @@ class CurrentSource(Source):
                self.add(independent, dependent)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         value: int | float | str = 1,
         label: bool = True,
@@ -195,7 +195,7 @@ class Inductor(VMobject):
                )
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         label: str | None = None,
         direction: Vector3DLike = DOWN,
@@ -324,7 +324,7 @@ class Resistor(VMobject):
                self.add(upright, rotated)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         label: str | None = None,
         direction: Vector3DLike = DOWN,
@@ -465,7 +465,7 @@ class Capacitor(VMobject):
                self.add(content)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         label: str | None = None,
         direction: Vector3DLike = DOWN,
@@ -599,7 +599,7 @@ class Ground(VMobject):
                VGroup(digital, analog, earth, terminals).scale(2.0).move_to(ORIGIN)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         ground_type: Literal["ground", "earth"] = "ground",
         label: str | None = None,
@@ -631,7 +631,11 @@ class Ground(VMobject):
 
         self.main_body.center().scale(0.25).center()
 
-    def get_terminals(self, *args: object) -> Point3D:
+    def get_terminals(
+        self, *args: object
+    ) -> (
+        Point3D
+    ):  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
         """Return the top connection point of the ground symbol.
 
         Parameters
@@ -691,7 +695,7 @@ class Opamp(VMobject):
                    self.add(Dot(both.get_terminals(name), color=PURE_YELLOW))
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         bias_supply: str | None = None,
         label: bool = False,

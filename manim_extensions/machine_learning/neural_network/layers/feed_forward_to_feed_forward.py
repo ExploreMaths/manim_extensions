@@ -86,7 +86,7 @@ class FeedForwardToFeedForward(ConnectiveLayer):
     input_class = FeedForwardLayer
     output_class = FeedForwardLayer
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         input_layer: FeedForwardLayer,
         output_layer: FeedForwardLayer,
@@ -105,7 +105,7 @@ class FeedForwardToFeedForward(ConnectiveLayer):
         self.animation_dot_color = animation_dot_color
         self.edge_width = edge_width
 
-    def construct_layer(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def construct_layer(
         self,
         input_layer: NeuralNetworkLayer,
         output_layer: NeuralNetworkLayer,
@@ -168,7 +168,9 @@ class FeedForwardToFeedForward(ConnectiveLayer):
 
     def make_forward_pass_animation(
         self,
-        layer_args: dict[str, object] = {},
+        layer_args: dict[
+            str, object
+        ] = {},  # explicit-any-ok: heterogeneous parsed payload
         run_time: float = 1,
         feed_forward_dropout: float = 0.0,
         **kwargs: object,
@@ -298,7 +300,11 @@ class FeedForwardToFeedForward(ConnectiveLayer):
         return animation_group
 
     @override_animation(Create)
-    def _create_override(self, **kwargs: object) -> Animation:
+    def _create_override(
+        self, **kwargs: object
+    ) -> (
+        Animation
+    ):  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
         """Create every connection edge.
 
         Parameters

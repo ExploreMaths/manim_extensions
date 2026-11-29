@@ -100,29 +100,6 @@ class MultidimensionalGaussianPosterior:
 
     Examples
     --------
-    .. manim:: MultidimensionalGaussianPosteriorOverview
-       :save_last_frame:
-
-       from manim import *
-       from manim_extensions.machine_learning.diffusion.mcmc import MultidimensionalGaussianPosterior
-
-       MultidimensionalGaussianPosteriorTarget = MultidimensionalGaussianPosterior
-
-       class MultidimensionalGaussianPosteriorOverview(Scene):
-           def construct(self):
-               public = [n for n in dir(MultidimensionalGaussianPosteriorTarget) if not n.startswith("_")]
-               card = VGroup(
-                   Text('MultidimensionalGaussianPosterior', font_size=36),
-                   Text('module: manim_extensions.machine_learning.diffusion.mcmc', font_size=18, color=GREY),
-                   Text('N-Dimensional Gaussian distribution with', font_size=22),
-                   Text("API: " + ", ".join(public[:6]), font_size=18, color=BLUE),
-               ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-               card.scale_to_fit_width(11.5).move_to(ORIGIN)
-               frame = RoundedRectangle(
-                   width=12.1, height=card.height + 0.5, corner_radius=0.2, color=BLUE_D
-               ).move_to(card)
-               self.add(frame, card)
-
     .. code-block:: python
 
         from manim_extensions.machine_learning.diffusion.mcmc import MultidimensionalGaussianPosterior
@@ -282,7 +259,7 @@ class SampleDistributionImage(ImageMobject):
                self.add(image)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         samples: Point2D_Array,
         ylim: Sequence[float] | None,
@@ -442,7 +419,11 @@ class MCMCAxes(Group):
         self.add(self.axes)
 
     @override_animation(Create)
-    def _create_override(self, **kwargs: object) -> AnimationGroup:
+    def _create_override(
+        self, **kwargs: object
+    ) -> (
+        AnimationGroup
+    ):  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
         """Create the axes with a guarded animation.
 
         Parameters

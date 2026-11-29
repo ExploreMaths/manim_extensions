@@ -60,7 +60,7 @@ class MaxPooling2DToFeedForward(Convolutional2DToFeedForward):
     input_class = MaxPooling2DLayer
     output_class = FeedForwardLayer
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         input_layer: MaxPooling2DLayer,
         output_layer: FeedForwardLayer,
@@ -71,7 +71,7 @@ class MaxPooling2DToFeedForward(Convolutional2DToFeedForward):
             cast(Convolutional2DLayer, input_layer), output_layer, **kwargs
         )
 
-    def construct_layer(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def construct_layer(
         self,
         input_layer: NeuralNetworkLayer,
         output_layer: NeuralNetworkLayer,

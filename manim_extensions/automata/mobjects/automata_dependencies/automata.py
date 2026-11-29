@@ -129,7 +129,9 @@ class FiniteStateAutomaton:
         self.construct_states(states)
         self.construct_transitions(transitions)
 
-    def construct_states(self, states: list[dict[str, object]]) -> None:
+    def construct_states(
+        self, states: list[dict[str, object]]
+    ) -> None:  # explicit-any-ok: heterogeneous parsed payload
         """Construct state objects from a list of state dictionaries.
 
         Parameters
@@ -144,7 +146,9 @@ class FiniteStateAutomaton:
             name = str(state_data.get("@name", str(state_id)))
             self.states.append(State(name, initial=initial, final=final, id=state_id))
 
-    def construct_transitions(self, transitions: list[dict[str, object]]) -> None:
+    def construct_transitions(
+        self, transitions: list[dict[str, object]]
+    ) -> None:  # explicit-any-ok: heterogeneous parsed payload
         """Construct transition objects from a list of transition dictionaries.
 
         Parameters

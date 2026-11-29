@@ -97,7 +97,7 @@ class CircumCircle(Circle):
                self.add(group)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         triangle_mesh: TriangleManim2DMesh,
         face_idx: int,

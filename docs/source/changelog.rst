@@ -32,9 +32,9 @@ Added (21)
   ``toctree``; inline ``autoclass`` blocks and ``autoall :types: class``
   blocks are gone, and ``validate-rst`` now rejects both, along with any page
   that documents more than one class. The FontAwesome
-  :class:`~manim_extensions.fontawesome.manim_fontawesome.BrandEnum`,
-  :class:`~manim_extensions.fontawesome.manim_fontawesome.RegularEnum` and
-  :class:`~manim_extensions.fontawesome.manim_fontawesome.SolidEnum` classes
+  :class:`~manim_extensions.fontawesome.BrandEnum`,
+  :class:`~manim_extensions.fontawesome.RegularEnum` and
+  :class:`~manim_extensions.fontawesome.SolidEnum` classes
   and :class:`~manim_extensions.qr_codes.qr.QRCode` gained their own pages.
 * Re-exported package constants keep a documented ``#:`` binding at the
   package root, so the landing page shows a readable description instead of
@@ -130,9 +130,9 @@ Changed (35)
   and the repository currently has none.
 
 * Font Awesome enum members whose names collide with Python builtins now use
-  a trailing underscore: :attr:`~manim_extensions.fontawesome.manim_fontawesome.SolidEnum.list_`,
+  a trailing underscore: :attr:`~manim_extensions.fontawesome.SolidEnum.list_`,
   ``map_``, ``filter_``, ``print_``, ``copyright_`` and
-  :attr:`~manim_extensions.fontawesome.manim_fontawesome.RegularEnum.map_`,
+  :attr:`~manim_extensions.fontawesome.RegularEnum.map_`,
   ``copyright_``.  The old names are not kept as compatibility aliases;
   use ``solid.list_``, ``regular.map_`` and the matching new member names.
   ``list_icons()`` also returns the new names.  This removes the ambiguous
@@ -387,7 +387,7 @@ Fixed (21)
 * Constant entries no longer render as empty blocks: re-exported constants
   carry a ``#:`` docstring, and ``autoall`` keeps short values as a normal
   ``= repr`` signature. Values longer than 1,000 characters, such as
-  :data:`~manim_extensions.nerdfont.SYMBOLS_UNICODE`, show
+  :data:`~manim_extensions.nerdfont.icons_dict.SYMBOLS_UNICODE`, show
   ``= dict with 10,083 entries`` with a ``Show`` button; the button
   replaces the summary with the exact value inline in the signature. Class
   and type names inside every constant value, whether it is folded or shown

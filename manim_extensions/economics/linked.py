@@ -62,7 +62,7 @@ class LinkedISLMADAS(VGroup):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         is_lm_kwargs: dict[str, float | int | bool | str] | None = None,
         ad_as_kwargs: dict[str, float | int | bool | str] | None = None,

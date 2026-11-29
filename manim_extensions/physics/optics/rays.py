@@ -69,7 +69,7 @@ class Ray(Line):
                self.add(content)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         start: Point3D,
         direction: Point3D,

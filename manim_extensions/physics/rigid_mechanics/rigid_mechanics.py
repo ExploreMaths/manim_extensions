@@ -84,29 +84,6 @@ class PhysicsAttributes(Protocol):
 
     Examples
     --------
-    .. manim:: PhysicsAttributesOverview
-       :save_last_frame:
-
-       from manim import *
-       from manim_extensions.physics.rigid_mechanics.rigid_mechanics import PhysicsAttributes
-
-       PhysicsAttributesTarget = PhysicsAttributes
-
-       class PhysicsAttributesOverview(Scene):
-           def construct(self):
-               public = [n for n in dir(PhysicsAttributesTarget) if not n.startswith("_")]
-               card = VGroup(
-                   Text('PhysicsAttributes', font_size=36),
-                   Text('module: manim_extensions.physics.rigid_mechanics.rigid_mechanics', font_size=18, color=GREY),
-                   Text('Structural type of a mobject augmented with pymunk body attributes', font_size=22),
-                   Text("API: " + ", ".join(public[:6]), font_size=18, color=BLUE),
-               ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-               card.scale_to_fit_width(11.5).move_to(ORIGIN)
-               frame = RoundedRectangle(
-                   width=12.1, height=card.height + 0.5, corner_radius=0.2, color=BLUE_D
-               ).move_to(card)
-               self.add(frame, card)
-
     .. code-block:: python
 
         def describe(body: PhysicsAttributes) -> float:
@@ -181,7 +158,7 @@ class Space(Mobject, metaclass=ConvertToOpenGL):
                self.wait(4)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         gravity: tuple[float, float] = (0, -9.81),
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary
@@ -252,7 +229,7 @@ class SpaceScene(Scene):
     #: Default gravity vector applied by the physics space.
     GRAVITY: tuple[float, float] = 0, -9.81
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         renderer: CairoRenderer | OpenGLRenderer | None = None,
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary

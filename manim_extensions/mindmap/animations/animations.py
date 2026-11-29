@@ -638,7 +638,7 @@ class AbstractLayoutAnimation(AnimationGroup):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         scene: Scene,
         root: Node,
@@ -811,7 +811,7 @@ class LayoutAnimation(AbstractLayoutAnimation):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         scene: Scene,
         root: Node,
@@ -885,7 +885,7 @@ class RemoveNode(LayoutAnimation):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         scene: Scene,
         nodes: Node | list[Node],
@@ -990,7 +990,7 @@ class InsertNode(LayoutAnimation):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         scene: Scene,
         father_children: dict[Node, list[Node]] | None = None,
@@ -1088,7 +1088,7 @@ class ScaleNode(LayoutAnimation):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         scene: Scene,
         node_scale: dict[Node, float] | None = None,
@@ -1149,7 +1149,7 @@ class AlterNode(LayoutAnimation):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         scene: Scene,
         node_vmobject: dict[Node, VMobject] | None = None,

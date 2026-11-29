@@ -78,7 +78,9 @@ class RadarData:
     transition: str | None = None
     note: str | None = None
     #: Arbitrary metadata carried with the snapshot.
-    meta: dict[str, object] = field(default_factory=dict)
+    meta: dict[str, object] = field(
+        default_factory=dict
+    )  # explicit-any-ok: heterogeneous parsed payload
 
     def __post_init__(self) -> None:
         """Validate the snapshot and freeze its sequences.

@@ -89,7 +89,7 @@ class MAtomObject(VGroup):
         """
         return f"MAtomObject of element {self.element}"
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         coords: Point3D = np.array([0, 0, 0]),
         element: str = "H",

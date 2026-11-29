@@ -72,7 +72,7 @@ class Convolutional2DToMaxPooling2D(ConnectiveLayer, ThreeDLayer):
     input_class = Convolutional2DLayer
     output_class = MaxPooling2DLayer
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         input_layer: Convolutional2DLayer,
         output_layer: MaxPooling2DLayer,
@@ -82,7 +82,7 @@ class Convolutional2DToMaxPooling2D(ConnectiveLayer, ThreeDLayer):
         super().__init__(input_layer, output_layer, **kwargs)
         self.active_color = active_color
 
-    def construct_layer(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def construct_layer(
         self,
         input_layer: NeuralNetworkLayer,
         output_layer: NeuralNetworkLayer,
@@ -104,7 +104,9 @@ class Convolutional2DToMaxPooling2D(ConnectiveLayer, ThreeDLayer):
 
     def make_forward_pass_animation(
         self,
-        layer_args: dict[str, object] = {},
+        layer_args: dict[
+            str, object
+        ] = {},  # explicit-any-ok: heterogeneous parsed payload
         run_time: float = 1.5,
         **kwargs: object,
     ) -> Succession:

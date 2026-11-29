@@ -253,7 +253,7 @@ from ..element import (
 from ..element.element import Element
 
 
-def mol_parser_string(
+def mol_parser_string(  # explicit-any-ok: heterogeneous parsed payload
     mol_string: list[str],
 ) -> tuple[dict[int, dict[str, object]], dict[int, list[dict[str, object]]]]:
     """Parse a MOL-format string (list of lines) into atoms and bonds dicts.
@@ -282,8 +282,12 @@ def mol_parser_string(
     number_of_atoms = int(mol_general_info_parts[0])
     number_of_bonds = int(mol_general_info_parts[1])
 
-    atoms: dict[int, dict[str, object]] = {}
-    bonds: dict[int, list[dict[str, object]]] = {}
+    atoms: dict[int, dict[str, object]] = (
+        {}
+    )  # explicit-any-ok: heterogeneous parsed payload
+    bonds: dict[int, list[dict[str, object]]] = (
+        {}
+    )  # explicit-any-ok: heterogeneous parsed payload
     for index, line in enumerate(mol_string[3 : 3 + number_of_atoms]):
         line_data = line.split()
         x_position = float(line_data[0])
@@ -358,7 +362,7 @@ def mol_parser_string(
     return atoms, bonds
 
 
-def mol_parser(
+def mol_parser(  # explicit-any-ok: heterogeneous parsed payload
     file: str,
 ) -> tuple[dict[int, dict[str, object]], dict[int, list[dict[str, object]]]]:
     """Read a .mol file from disk and return parsed ``(atoms, bonds)``.
@@ -377,7 +381,7 @@ def mol_parser(
     return mol_parser_string(mol_file)
 
 
-def sdf_parser_string(
+def sdf_parser_string(  # explicit-any-ok: heterogeneous parsed payload
     sdf_string: str,
 ) -> list[tuple[dict[int, dict[str, object]], dict[int, list[dict[str, object]]]]]:
     """Parse an SDF-format string into a list of ``(atoms, bonds)`` tuples.
@@ -403,7 +407,7 @@ def sdf_parser_string(
     return mol_list
 
 
-def sdf_parser(
+def sdf_parser(  # explicit-any-ok: heterogeneous parsed payload
     file: str,
 ) -> list[tuple[dict[int, dict[str, object]], dict[int, list[dict[str, object]]]]]:
     """Read an .sdf file from disk and return a list of ``(atoms, bonds)`` tuples.
@@ -441,7 +445,7 @@ def get_element(element: str, language: Literal["ENG", "ESP"] = "ENG") -> Elemen
     ValueError
         If ``language`` is neither ``"ENG"`` nor ``"ESP"``.
     """
-    element_dict: dict[str, object]
+    element_dict: dict[str, object]  # explicit-any-ok: heterogeneous parsed payload
     if language == "ENG":
         element_dict = cast(dict[str, object], ELEMENT_DICT)
     elif language == "ESP":
@@ -452,7 +456,7 @@ def get_element(element: str, language: Literal["ENG", "ESP"] = "ENG") -> Elemen
     return cast(Element, element_dict[element])
 
 
-def mol_to_graph(
+def mol_to_graph(  # explicit-any-ok: heterogeneous parsed payload
     file: str, language: Literal["ENG", "ESP"] = "ENG"
 ) -> tuple[dict[int, dict[str, object]], dict[tuple[int, int], dict[str, object]]]:
     """Parse a .mol file into a simple graph representation (atoms + bonds).
@@ -491,8 +495,12 @@ def mol_to_graph(
     number_of_atoms = int(mol_general_info[0])
     number_of_bonds = int(mol_general_info[1])
 
-    atoms: dict[int, dict[str, object]] = {}
-    bonds: dict[tuple[int, int], dict[str, object]] = {}
+    atoms: dict[int, dict[str, object]] = (
+        {}
+    )  # explicit-any-ok: heterogeneous parsed payload
+    bonds: dict[tuple[int, int], dict[str, object]] = (
+        {}
+    )  # explicit-any-ok: heterogeneous parsed payload
     for index, line in enumerate(mol_file[3 : 3 + number_of_atoms]):
         line_data = line.split()
         x_position = float(line_data[0])

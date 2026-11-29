@@ -489,7 +489,7 @@ class NeuralNetwork(Group):
             lag_ratio=1.0,
         )
 
-    def make_forward_pass_animation(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def make_forward_pass_animation(
         self,
         run_time: float | None = None,
         passing_flash: bool = True,
@@ -532,9 +532,15 @@ class NeuralNetwork(Group):
             if isinstance(layer, ConnectiveLayer):
                 # NOTE: By default a connective layer will get the combined
                 # layer_args of the layers it is connecting and itself.
-                before_layer_args: dict[str, object] = {}
-                current_layer_args: dict[str, object] = {}
-                after_layer_args: dict[str, object] = {}
+                before_layer_args: dict[str, object] = (
+                    {}
+                )  # explicit-any-ok: heterogeneous parsed payload
+                current_layer_args: dict[str, object] = (
+                    {}
+                )  # explicit-any-ok: heterogeneous parsed payload
+                after_layer_args: dict[str, object] = (
+                    {}
+                )  # explicit-any-ok: heterogeneous parsed payload
                 if layer.input_layer in layer_args:
                     before_layer_args = layer_args[layer.input_layer]
                 if layer in layer_args:
@@ -596,7 +602,11 @@ class NeuralNetwork(Group):
             return animation_group
 
     @override_animation(Create)
-    def _create_override(self, **kwargs: object) -> Animation:
+    def _create_override(
+        self, **kwargs: object
+    ) -> (
+        Animation
+    ):  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
         """Create the network with a single guarded pass.
 
         Parameters

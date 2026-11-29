@@ -53,7 +53,7 @@ class SingleRulerScene(MovingCameraScene):
         self.pen_pos = self.pencil.get_center()
         self.ruler.save_state()
 
-    def draw_line_with_pencil(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def draw_line_with_pencil(
         self,
         start: Point3D,
         end: Point3D,
@@ -97,7 +97,7 @@ class SingleRulerScene(MovingCameraScene):
         self.play(*anims, run_time=0.5 * run_time, **kwargs)
         return line
 
-    def put_ruler_back(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def put_ruler_back(
         self,
         added_anims: list[Any] | None = None,
         run_time: float = 0.5,

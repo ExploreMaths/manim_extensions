@@ -108,7 +108,7 @@ class EconDiagram(VGroup):
                self.add(diagram)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         x_label: str = "X",
         y_label: str = "Y",

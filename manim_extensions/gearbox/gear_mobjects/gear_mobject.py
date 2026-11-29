@@ -398,7 +398,7 @@ class Gear(VMobject):
                # first and last frames match and the animation loops seamlessly
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         num_of_teeth: int,
         module: float = 0.2,
@@ -1035,7 +1035,7 @@ class Gear(VMobject):
         *,
         about_point: Point3DLike | None = None,
         about_edge: Vector3DLike | None = None,
-        **kwargs: object,
+        **kwargs: object,  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
     ) -> "Gear":
         """Rotate the gear around its centre.
 
@@ -1113,7 +1113,7 @@ class Rack(VMobject):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         num_of_teeth: int,
         module: float = 0.2,
@@ -1214,7 +1214,7 @@ class Rack(VMobject):
         *,
         about_point: Point3DLike | None = None,
         about_edge: Vector3DLike | None = None,
-        **kwargs: object,
+        **kwargs: object,  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
     ) -> "Rack":
         """Rotate the rack around its centre.
 

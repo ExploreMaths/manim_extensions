@@ -1,8 +1,8 @@
 .. SPDX-FileCopyrightText: 2026 ExploreMaths
 .. SPDX-License-Identifier: MIT
 
-RegularEnum
-===========
+Regular
+=======
 
-.. autoclass:: manim_extensions.fontawesome.manim_fontawesome.RegularEnum
+.. autoclass:: manim_extensions.fontawesome.Regular
    :show-inheritance:

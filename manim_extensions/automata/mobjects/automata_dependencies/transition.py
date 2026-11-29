@@ -21,14 +21,10 @@ class ReadSymbol(Protocol):
 
     Examples
     --------
-    .. manim:: ReadSymbolScene
-       :save_last_frame:
+    .. code-block:: python
 
-       from manim import *
-
-       class ReadSymbolScene(Scene):
-           def construct(self):
-               self.add(MathTex(r"\rightarrow"))
+       class ArrowSymbol:
+           tex_string = r"\rightarrow"
     """
 
     tex_string: str
@@ -55,10 +51,21 @@ class Transition:
 
        class TransitionScene(Scene):
            def construct(self):
-               source = State("q0", Point())
-               target = State("q1", Point().shift(RIGHT * 3))
+               source = State("q0")
+               target = State("q1")
                transition = Transition(source, target)
-               self.add(Dot(), Arrow(ORIGIN, RIGHT * 3))
+               transition.read_symbols = ["a"]
+               source.add_transition_to_state(transition)
+               source_node = Circle(radius=1.2).shift(LEFT * 3)
+               target_node = Circle(radius=1.2).shift(RIGHT * 3)
+               self.add(
+                   source_node,
+                   target_node,
+                   Text(source.name).move_to(source_node),
+                   Text(target.name).move_to(target_node),
+                   Arrow(source_node, target_node, buff=0.8),
+                   MathTex("a").next_to(ORIGIN, UP, buff=0.4),
+               )
     """
 
     id_iter = itertools.count()

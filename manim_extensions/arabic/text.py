@@ -31,7 +31,7 @@ def _resolve_arabic_font(font_name: str | None) -> str:
     ----------
     font_name
         Font name to use, or ``None`` to resolve the first installed font
-        from `_FONT_CANDIDATES` via fontconfig.
+        from ``_FONT_CANDIDATES`` via fontconfig.
 
     Returns
     -------

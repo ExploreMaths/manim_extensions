@@ -82,7 +82,7 @@ class BaseMBondObject(VGroup):
         """
         return f"MBondObject bonding {self.from_atom} with {self.to_atom}"
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         from_atom: MAtomObject,
         to_atom: MAtomObject,
@@ -529,7 +529,7 @@ class DoubleBond(BaseMBondObject):
                self.add(content)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         from_atom: MAtomObject,
         to_atom: MAtomObject,
@@ -800,7 +800,7 @@ class TripleBond(BaseMBondObject):
                self.add(content)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         from_atom: MAtomObject,
         to_atom: MAtomObject,

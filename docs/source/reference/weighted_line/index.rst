@@ -14,7 +14,7 @@ Weighted Line
 
 **License:** MIT
 
-``manim-weighted-line`` provides a :class:`~manim_extensions.weighted_line.weighted_line.WeightedLine` mobject — a
+``manim-weighted-line`` provides a :class:`~manim_extensions.weighted_line.WeightedLine` mobject — a
 :class:`~manim.mobject.geometry.line.Line` subclass that displays a
 weight label at its midpoint with an optional background rectangle. Useful
 for graph-theory and network-flow visualisations. Manim has no easy way to
@@ -27,7 +27,7 @@ The code is bundled inside ``manim_extensions`` as the
 Features
 --------
 
-- :class:`~manim_extensions.weighted_line.weighted_line.WeightedLine` – a
+- :class:`~manim_extensions.weighted_line.WeightedLine` – a
   line with an attached weight label and background.
 - Drop-in edge type for both undirected
   :class:`~manim.mobject.graph.Graph` and directed
@@ -39,7 +39,7 @@ Features
 Usage
 -----
 
-After importing, construct a :class:`~manim_extensions.weighted_line.weighted_line.WeightedLine`
+After importing, construct a :class:`~manim_extensions.weighted_line.WeightedLine`
 between two points and pass it a ``weight`` to label:
 
 .. manim:: WeightedLineBasic
@@ -59,7 +59,7 @@ between two points and pass it a ``weight`` to label:
            self.add(weighted_line.scale(3))
 
 To use the line in a graph, pass the configuration to the edge object and
-use :class:`~manim_extensions.weighted_line.weighted_line.WeightedLine` as
+use :class:`~manim_extensions.weighted_line.WeightedLine` as
 the ``edge_type``. Per-edge options (including ``weight`` and
 ``stroke_color``) go in the ``edge_config`` dictionary keyed by edge:
 
@@ -85,7 +85,7 @@ the ``edge_type``. Per-edge options (including ``weight`` and
            self.add(g)
 
 If you build your graph with NetworkX, use
-:class:`~manim_extensions.weighted_line.weighted_line.WeightedLine` as the
+:class:`~manim_extensions.weighted_line.WeightedLine` as the
 ``edge_type`` and pass the edge data through the ``edge_config`` dictionary:
 
 .. manim:: NetworkXGraph
@@ -125,16 +125,3 @@ The upstream ``examples/`` folder contains more scenes using the plugin with
 different undirected and directed graphs, showing how to configure the weight
 label and its background.
 
-Modules
--------
-
-.. autosummary::
-   :nosignatures:
-
-   ~weighted_line
-
-.. toctree::
-   :hidden:
-   :maxdepth: 1
-
-   weighted_line

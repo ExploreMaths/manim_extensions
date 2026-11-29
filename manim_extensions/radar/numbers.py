@@ -66,7 +66,7 @@ class RollingNumber(VGroup):
                number.render(6.5, ORIGIN)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         *,
         font: str | None = None,

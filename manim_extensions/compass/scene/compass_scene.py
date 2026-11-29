@@ -100,7 +100,7 @@ class CompassScene(MovingCameraScene):
             run_time=run_time,
         )
 
-    def rotate_compass_about_niddle_tip(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def rotate_compass_about_niddle_tip(
         self,
         angle_or_arc: float | Arc,
         arc: Arc | None = None,
@@ -197,7 +197,7 @@ class CompassScene(MovingCameraScene):
             run_time=run_time,
         )
 
-    def draw_arc(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def draw_arc(
         self,
         niddle_point: Point3D = ORIGIN,
         pen_point: Point3D = RIGHT,
@@ -340,7 +340,7 @@ class CompassScene(MovingCameraScene):
             run_time=run_time,
         )
 
-    def draw_line(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def draw_line(
         self,
         start: Point3D | None = None,
         end: Point3D | None = None,

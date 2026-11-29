@@ -55,7 +55,7 @@ class FeedForwardToMathOperation(ConnectiveLayer):
     input_class = FeedForwardLayer
     output_class = MathOperationLayer
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         input_layer: FeedForwardLayer,
         output_layer: MathOperationLayer,
@@ -65,7 +65,7 @@ class FeedForwardToMathOperation(ConnectiveLayer):
         self.active_color = active_color
         super().__init__(input_layer, output_layer, **kwargs)
 
-    def construct_layer(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def construct_layer(
         self,
         input_layer: NeuralNetworkLayer,
         output_layer: NeuralNetworkLayer,
@@ -93,7 +93,9 @@ class FeedForwardToMathOperation(ConnectiveLayer):
         return None
 
     def make_forward_pass_animation(
-        self, layer_args: dict[str, object] = {}, **kwargs: object
+        self,
+        layer_args: dict[str, object] = {},
+        **kwargs: object,  # explicit-any-ok: heterogeneous parsed payload
     ) -> ShowPassingFlash:
         """Makes dots diverge from the given location and move to the feed forward nodes decoder.
 

@@ -22,7 +22,7 @@ class _TimelineInput(Protocol):
 
     x: float
     y: float
-    side: object
+    side: object  # explicit-any-ok: heterogeneous dynamic value
     level: int
 
 
@@ -132,7 +132,7 @@ class TimelineNode:
 def walk(
     node: TimelineNode,
     parent: TimelineNode | None,
-    before_callback: (
+    before_callback: (  # explicit-any-ok: provider-defined callback boundary
         Callable[[TimelineNode, TimelineNode | None, bool, int, int], object] | None
     ),
     after_callback: (
@@ -258,7 +258,7 @@ class TimeLineLayout(Layout):
         self.is_two_sides = len(sides) == 2
 
     # ==================== Public API ====================
-    def layout(self) -> object:
+    def layout(self) -> object:  # explicit-any-ok: heterogeneous dynamic value
         """Run the three-stage layout algorithm.
 
         Returns

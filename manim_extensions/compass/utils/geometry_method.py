@@ -57,7 +57,7 @@ class ArcFromCenter(Arc):
                )
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         niddle_pos: Point3D,
         pen_pos: Point3D,

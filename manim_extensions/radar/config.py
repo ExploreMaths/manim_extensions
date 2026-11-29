@@ -25,16 +25,13 @@ class TextKwargs(TypedDict, total=False):
 
     Examples
     --------
-    .. manim:: TextKwargsScene
-       :save_last_frame:
+    .. code-block:: python
 
-       from manim import *
+       from manim import BLUE, Text
        from manim_extensions.radar.config import TextKwargs
 
-       class TextKwargsScene(Scene):
-           def construct(self):
-               kwargs: TextKwargs = {"color": BLUE, "font_size": 36}
-               self.add(Text("radar", **kwargs))
+       kwargs: TextKwargs = {"color": BLUE, "font_size": 36}
+       label = Text("radar", **kwargs)
     """
 
     font: str
@@ -314,7 +311,9 @@ class RadarConfig:
     text_kwargs: TextKwargs = field(default_factory=lambda: cast(TextKwargs, {}))
 
     # ------------------------------------------------------------------
-    def evolved(self, **changes: object) -> "RadarConfig":
+    def evolved(
+        self, **changes: object
+    ) -> "RadarConfig":  # explicit-any-ok: heterogeneous dynamic value
         """Return a copy with selected fields replaced.
 
         Parameters

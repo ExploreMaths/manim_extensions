@@ -65,7 +65,6 @@ class Table(VGroup):
 
     Examples
     --------
-    Create a table from a data list (the first row is the header) and
     animate it with :class:`~manim.animation.creation.Write`.  Individual
     cells, rows and columns can be accessed for highlighting, and rows and
     columns can be added and deleted again with animations.  Styling can
@@ -171,7 +170,7 @@ class Table(VGroup):
                self.add(table)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         data: list[list[str]] | None = None,
         header: list[str] | None = None,
@@ -551,8 +550,6 @@ class Table(VGroup):
 
         Examples
         --------
-        ::
-
             new_row, anims = table.add_row(["Alice", "Smith", "30"])
             self.play(AnimationGroup(*anims, lag_ratio=0.05))
         """
@@ -700,8 +697,6 @@ class Table(VGroup):
 
         Examples
         --------
-        ::
-
             deleted, anims = table.delete_row(1)
             self.play(AnimationGroup(*anims, lag_ratio=0.05))
         """

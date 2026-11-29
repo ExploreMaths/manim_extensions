@@ -354,7 +354,11 @@ class Filters(VGroup):
         return connective_lines
 
     @override_animation(Create)
-    def _create_override(self, **kwargs: object) -> Animation:
+    def _create_override(
+        self, **kwargs: object
+    ) -> (
+        Animation
+    ):  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
         """NOTE This create override animation
                 is a workaround to make sure that the filter
                 does not show up in the scene before the create animation.
@@ -467,7 +471,7 @@ class Convolutional2DToConvolutional2D(ConnectiveLayer, ThreeDLayer):
     input_class: type[Convolutional2DLayer | MaxPooling2DLayer] = Convolutional2DLayer
     output_class: type[Convolutional2DLayer] = Convolutional2DLayer
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         input_layer: Convolutional2DLayer,
         output_layer: Convolutional2DLayer,
@@ -503,7 +507,7 @@ class Convolutional2DToConvolutional2D(ConnectiveLayer, ThreeDLayer):
         self.show_grid_lines = show_grid_lines
         self.highlight_color = highlight_color
 
-    def construct_layer(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def construct_layer(
         self,
         input_layer: NeuralNetworkLayer,
         output_layer: NeuralNetworkLayer,
@@ -700,7 +704,9 @@ class Convolutional2DToConvolutional2D(ConnectiveLayer, ThreeDLayer):
 
     def make_forward_pass_animation(
         self,
-        layer_args: dict[str, object] = {},
+        layer_args: dict[
+            str, object
+        ] = {},  # explicit-any-ok: heterogeneous parsed payload
         all_filters_at_once: bool = False,
         highlight_active_feature_map: bool = True,
         run_time: float = 10.5,
@@ -737,7 +743,7 @@ class Convolutional2DToConvolutional2D(ConnectiveLayer, ThreeDLayer):
                 highlight_active_feature_map=highlight_active_feature_map
             )
 
-    def scale(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def scale(
         self,
         scale_factor: float,
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary
@@ -760,7 +766,11 @@ class Convolutional2DToConvolutional2D(ConnectiveLayer, ThreeDLayer):
         return self
 
     @override_animation(Create)
-    def _create_override(self, **kwargs: object) -> Animation:
+    def _create_override(
+        self, **kwargs: object
+    ) -> (
+        Animation
+    ):  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
         """Return an empty succession for the connective layer.
 
         Parameters

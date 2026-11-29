@@ -47,7 +47,7 @@ class MovePencilAlongPath(MoveAlongPath):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         mobject: Pencil,
         path: VMobject | None = None,
@@ -90,7 +90,7 @@ class MovePencilTipTo(ApplyMethod):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         pencil: Pencil,
         point: Point3D | None = None,
@@ -126,7 +126,7 @@ class DrawPath(AnimationGroup):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         pencil: Pencil,
         path: VMobject | None = None,
@@ -164,7 +164,7 @@ class PutPencilAway(MovePencilTipTo):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         pencil: Pencil,
         point: Point3D | None = None,

@@ -151,29 +151,6 @@ class JSONParser(BaseParser):
 
     Examples
     --------
-    .. manim:: JSONParserOverview
-       :save_last_frame:
-
-       from manim import *
-       from manim_extensions.chemistry.utils.parsers.json_parser import JSONParser
-
-       JSONParserTarget = JSONParser
-
-       class JSONParserOverview(Scene):
-           def construct(self):
-               public = [n for n in dir(JSONParserTarget) if not n.startswith("_")]
-               card = VGroup(
-                   Text('JSONParser', font_size=36),
-                   Text('module: manim_extensions.chemistry.utils.parsers.json_parser', font_size=18, color=GREY),
-                   Text('Parses JSON files', font_size=22),
-                   Text("API: " + ", ".join(public[:6]), font_size=18, color=BLUE),
-               ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-               card.scale_to_fit_width(11.5).move_to(ORIGIN)
-               frame = RoundedRectangle(
-                   width=12.1, height=card.height + 0.5, corner_radius=0.2, color=BLUE_D
-               ).move_to(card)
-               self.add(frame, card)
-
     .. nbcell::
        :files: acetone_2d.json
 
@@ -242,9 +219,11 @@ class JSONParser(BaseParser):
         -------
             List of ``(atoms_data, bonds_data)`` tuples, one per molecule.
         """
-        molecules_data_dicts_list: list[dict[str, object]] = list(
-            json.loads(data).values()
-        )[0]
+        molecules_data_dicts_list: list[dict[str, object]] = (
+            list(  # explicit-any-ok: heterogeneous parsed payload
+                json.loads(data).values()
+            )[0]
+        )
         molecules_parsed_data: list[MoleculeData] = []
         for molecule_data in molecules_data_dicts_list:
             molecules_parsed_data.append(
@@ -254,7 +233,9 @@ class JSONParser(BaseParser):
         return molecules_parsed_data
 
     @staticmethod
-    def parse_single_molecule_data(molecule_data: dict[str, object]) -> MoleculeData:
+    def parse_single_molecule_data(
+        molecule_data: dict[str, object],
+    ) -> MoleculeData:  # explicit-any-ok: heterogeneous parsed payload
         """Parse a single molecule entry into atoms and bonds dicts.
 
         Parameters
@@ -272,7 +253,9 @@ class JSONParser(BaseParser):
         return atoms_data, bonds_data
 
     @staticmethod
-    def extract_atoms_data(molecule_data: dict[str, object]) -> AtomsDict:
+    def extract_atoms_data(
+        molecule_data: dict[str, object],
+    ) -> AtomsDict:  # explicit-any-ok: heterogeneous parsed payload
         """Extract the atoms data from a single molecule entry.
 
         Parameters
@@ -305,8 +288,10 @@ class JSONParser(BaseParser):
 
         atoms_elements = JSONParser.clean_elements_data(atoms_elements_raw)
 
-        coords_raw: list[dict[str, object]] = cast(
-            list[dict[str, object]], molecule_data.get("coords")
+        coords_raw: list[dict[str, object]] = (
+            cast(  # explicit-any-ok: heterogeneous parsed payload
+                list[dict[str, object]], molecule_data.get("coords")
+            )
         )
         atoms_coords_dict = coords_raw[0]
         if not isinstance(atoms_coords_dict, dict):
@@ -314,8 +299,10 @@ class JSONParser(BaseParser):
                 f"Atomic coords are not defined as a dictionary: {atoms_coords_dict}"
             )
 
-        conformers_raw: list[dict[str, object]] = cast(
-            list[dict[str, object]], atoms_coords_dict.get("conformers")
+        conformers_raw: list[dict[str, object]] = (
+            cast(  # explicit-any-ok: heterogeneous parsed payload
+                list[dict[str, object]], atoms_coords_dict.get("conformers")
+            )
         )
         conformers_coords = conformers_raw[0]
         if not isinstance(conformers_coords, dict):
@@ -344,7 +331,9 @@ class JSONParser(BaseParser):
         return atoms_data
 
     @staticmethod
-    def extract_bonds_data(molecule_data: dict[str, object]) -> BondsDict:
+    def extract_bonds_data(
+        molecule_data: dict[str, object],
+    ) -> BondsDict:  # explicit-any-ok: heterogeneous parsed payload
         """Extract the bonds data from a single molecule entry.
 
         Parameters

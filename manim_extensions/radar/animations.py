@@ -171,7 +171,7 @@ class Ring(Polygon):
                ring.restyle(2.0, 1.0, 0.5)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         center: Point3D,
         color: ParsableManimColor,
@@ -269,7 +269,7 @@ class Shockwave(Animation):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         center: Point3D | None = None,
         *,
@@ -395,7 +395,7 @@ class RadarMorph(Animation):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         chart: RadarChart,
         target: Sequence[RadarData],
@@ -820,7 +820,7 @@ class RadarReveal(Animation):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         chart: RadarChart,
         *,
@@ -940,7 +940,7 @@ class RadarBurstIn(Animation):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         chart: RadarChart,
         *,
@@ -1054,7 +1054,7 @@ class RadarFade(Animation):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         chart: RadarChart,
         to: float = 0.0,
@@ -1129,7 +1129,7 @@ class GlitchFlash(Animation):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         chart: RadarChart,
         *,

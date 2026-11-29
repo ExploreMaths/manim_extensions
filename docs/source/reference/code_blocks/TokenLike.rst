@@ -1,8 +1,8 @@
 .. SPDX-FileCopyrightText: 2026 ExploreMaths
 .. SPDX-License-Identifier: MIT
 
-Regular
-=======
+TokenLike
+=========
 
-.. autoclass:: manim_extensions.fontawesome.manim_fontawesome.Regular
+.. autoclass:: manim_extensions.code_blocks.TokenLike
    :show-inheritance:

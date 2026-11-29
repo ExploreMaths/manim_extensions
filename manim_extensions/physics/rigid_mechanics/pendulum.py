@@ -31,7 +31,7 @@ class MultiPendulum(VGroup):
     """A multi-segment pendulum driven by pymunk physics.
 
     The pendulum is constructed from one or more bobs connected by rigid
-    rods to a fixed pivot point.  When `start_swinging()` is called the
+    rods to a fixed pivot point.  When ``start_swinging()`` is called the
     bobs are turned into pymunk rigid bodies and the scene's simulation
     updater drives the motion.
 
@@ -74,7 +74,7 @@ class MultiPendulum(VGroup):
                self.wait(5)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         *bobs: Point3D,
         pivot_point: Point3D = UP * 2,
@@ -214,7 +214,7 @@ class Pendulum(MultiPendulum):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         length: float = 3.5,
         initial_theta: float = 0.3,

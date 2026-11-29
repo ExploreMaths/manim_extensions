@@ -63,7 +63,7 @@ class GaussianDistribution(VGroup):
                self.add(axes, gaussian)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         axes: Axes,
         mean: Point2D | None = None,

@@ -96,7 +96,7 @@ class SolowDiagram(EconDiagram):
     _shares_group: VGroup | None = None
     _golden_group: VGroup | None = None
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         s: float = 0.3,
         alpha: float = 0.5,

@@ -89,7 +89,7 @@ class MElementObject(VGroup):
                self.add(carbon)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         atomic_number: int = 1,
         atomic_mass: int = 1,
@@ -218,7 +218,9 @@ class MElementObject(VGroup):
 
     @staticmethod
     def from_csv_file_data(
-        filename: str, atomic_number: int, **kwargs: object
+        filename: str,
+        atomic_number: int,
+        **kwargs: object,  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
     ) -> "MElementObject":
         """Load an :class:`~manim_extensions.chemistry.periodic_table.table_objects.MElementObject` from a CSV file by looking up the given atomic number.
 

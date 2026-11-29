@@ -31,7 +31,7 @@ print(f"Tests root path: {_tests_root_dir_path}")
 PATH_CONTROL_DATA = _tests_root_dir_path / Path("control_data", "graphical_units_data")
 
 
-def frames_comparison(  # explicit-any-ok: *args forwarded to a dynamic callable
+def frames_comparison(
     func: Callable[..., Any] | None = None,
     *,
     last_frame: bool = True,
@@ -69,7 +69,7 @@ def frames_comparison(  # explicit-any-ok: *args forwarded to a dynamic callable
         The pytest wrapper around the test function.
     """
 
-    def decorator_maker(  # explicit-any-ok: wraps pytest callables with injected fixtures, so argument shapes are not expressible
+    def decorator_maker(
         tested_scene_construct: Callable[
             ..., Any
         ],  # explicit-any-ok: pytest test signatures vary by parametrization
@@ -99,7 +99,7 @@ def frames_comparison(  # explicit-any-ok: *args forwarded to a dynamic callable
 
         @functools.wraps(tested_scene_construct)
         # The "request" parameter is meant to be used as a fixture by pytest. See below.
-        def wrapper(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary; *args forwarded to a dynamic callable
+        def wrapper(
             *args: Any,
             request: FixtureRequest,
             tmp_path: str,

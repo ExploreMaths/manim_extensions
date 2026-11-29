@@ -73,7 +73,7 @@ class TripletLayer(NeuralNetworkLayer):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         anchor: ImageMobject | GrayscaleImageMobject,
         positive: ImageMobject | GrayscaleImageMobject,
@@ -92,7 +92,7 @@ class TripletLayer(NeuralNetworkLayer):
         self.stroke_width = stroke_width
         self.font_size = font_size
 
-    def construct_layer(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def construct_layer(
         self,
         input_layer: NeuralNetworkLayer,
         output_layer: NeuralNetworkLayer,
@@ -213,7 +213,9 @@ class TripletLayer(NeuralNetworkLayer):
         return FadeIn(self.assets)
 
     def make_forward_pass_animation(
-        self, layer_args: dict[str, object] = {}, **kwargs: object
+        self,
+        layer_args: dict[str, object] = {},
+        **kwargs: object,  # explicit-any-ok: heterogeneous parsed payload
     ) -> AnimationGroup:
         """Forward pass for triplet.
 

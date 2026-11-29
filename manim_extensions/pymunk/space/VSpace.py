@@ -123,7 +123,7 @@ class VSpace(Mobject, metaclass=ConvertToOpenGL):
                self.wait(4)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         gravity: tuple[float, float] = (0, -9.81),
         sub_step: int = 8,
@@ -173,7 +173,7 @@ class VSpace(Mobject, metaclass=ConvertToOpenGL):
         Parameters
         ----------
         mob
-            The Manim Mobject to be synchronized. It must have a `.body`
+            The Manim Mobject to be synchronized. It must have a ``.body``
             attribute linked to a Pymunk body.
         """
         pymunk_mob = cast(PymunkMobject, mob)
@@ -211,7 +211,7 @@ class VSpace(Mobject, metaclass=ConvertToOpenGL):
         Parameters
         ----------
         mob
-            The :class:`~manim.mobject.mobject.Mobject` containing `.body` and `.shapes` attributes to be integrated
+            The :class:`~manim.mobject.mobject.Mobject` containing ``.body`` and ``.shapes`` attributes to be integrated
             into the physical world.
         """
         if mob.body is self.space.static_body:
@@ -357,7 +357,7 @@ class VSpace(Mobject, metaclass=ConvertToOpenGL):
     def _wildcard_collision_handler(
         self,
         collision_type_a: int,
-        begin: (
+        begin: (  # explicit-any-ok: heterogeneous parsed payload
             Callable[[pymunk.Arbiter, pymunk.Space, dict[str, object]], bool] | None
         ) = None,
         pre_solve: (
@@ -431,7 +431,7 @@ class VSpace(Mobject, metaclass=ConvertToOpenGL):
         self,
         collision_type_a: int,
         collision_type_b: int,
-        begin: (
+        begin: (  # explicit-any-ok: heterogeneous parsed payload
             Callable[[pymunk.Arbiter, pymunk.Space, dict[str, object]], bool] | None
         ) = None,
         pre_solve: (
@@ -771,7 +771,7 @@ class VSpace(Mobject, metaclass=ConvertToOpenGL):
         Parameters
         ----------
         mob
-            The :class:`~manim.mobject.mobject.Mobject` to assign physical shapes to. Must already have a `.body`.
+            The :class:`~manim.mobject.mobject.Mobject` to assign physical shapes to. Must already have a ``.body``.
         is_solid
             If True, the shape is treated as a solid object. If False, it may be
             treated as a hollow boundary (depending on the geometry type).
@@ -1085,7 +1085,7 @@ class VSpace(Mobject, metaclass=ConvertToOpenGL):
             shape.filter = shape_filter
 
     @staticmethod
-    def get_point_query_info(
+    def get_point_query_info(  # explicit-any-ok: heterogeneous parsed payload
         mob: PymunkMobject, point: tuple[float, float, float] = (0, 0, 0)
     ) -> list[tuple[float, list[float], list[float], object]]:
         """Performs a spatial query to find the relationship between a point and a :class:`~manim.mobject.mobject.Mobject`'s shapes.
@@ -1123,7 +1123,9 @@ class VSpace(Mobject, metaclass=ConvertToOpenGL):
                  - The specific :class:`~pymunk.Shape` object that was queried.
         """
 
-        query_info_list: list[tuple[float, list[float], list[float], object]] = []
+        query_info_list: list[tuple[float, list[float], list[float], object]] = (
+            []
+        )  # explicit-any-ok: heterogeneous parsed payload
         for shape in mob.shapes:
             point_query_info = shape.point_query(point[:2])
             query_info_list.append(
@@ -1137,7 +1139,7 @@ class VSpace(Mobject, metaclass=ConvertToOpenGL):
         return query_info_list
 
     @staticmethod
-    def get_line_query(
+    def get_line_query(  # explicit-any-ok: heterogeneous parsed payload
         mob: PymunkMobject,
         start: tuple[float, float, float],
         end: tuple[float, float, float],
@@ -1178,7 +1180,9 @@ class VSpace(Mobject, metaclass=ConvertToOpenGL):
                * - ``shape``
                  - The specific :class:`~pymunk.Shape` that was hit.
         """
-        query_info_list: list[tuple[float, list[float], list[float], object]] = []
+        query_info_list: list[tuple[float, list[float], list[float], object]] = (
+            []
+        )  # explicit-any-ok: heterogeneous parsed payload
         for shape in mob.shapes:
             line_query_info = shape.segment_query(
                 start=start[:2], end=end[:2], radius=stroke_width
@@ -1195,7 +1199,7 @@ class VSpace(Mobject, metaclass=ConvertToOpenGL):
         return query_info_list
 
     @staticmethod
-    def get_shapea_shapeb_info(
+    def get_shapea_shapeb_info(  # explicit-any-ok: heterogeneous parsed payload
         shape_a: pymunk.Shape, shape_b: pymunk.Shape
     ) -> list[object]:
         """Retrieves detailed contact information between two specific physical shapes.

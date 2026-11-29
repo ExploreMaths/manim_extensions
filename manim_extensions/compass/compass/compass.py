@@ -78,7 +78,7 @@ class Compass(VGroup):
                self.add(narrow, wide)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         span: float = 1.5,
         head_color: ParsableManimColor = WHITE,

@@ -583,7 +583,7 @@ class DecisionTreeDiagram(Group):
         node_expand_order
             Node indices in the order they should be expanded, as returned
             by the traversal helpers in
-            `helpers` module.
+            ``helpers`` module.
 
         Returns
         -------

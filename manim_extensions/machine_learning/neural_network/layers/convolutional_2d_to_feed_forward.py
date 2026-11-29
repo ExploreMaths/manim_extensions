@@ -57,7 +57,7 @@ class Convolutional2DToFeedForward(ConnectiveLayer, ThreeDLayer):
     input_class: type[Convolutional2DLayer | MaxPooling2DLayer] = Convolutional2DLayer
     output_class: type[FeedForwardLayer] = FeedForwardLayer
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         input_layer: Convolutional2DLayer,
         output_layer: FeedForwardLayer,
@@ -67,7 +67,7 @@ class Convolutional2DToFeedForward(ConnectiveLayer, ThreeDLayer):
         super().__init__(input_layer, output_layer, **kwargs)
         self.passing_flash_color = passing_flash_color
 
-    def construct_layer(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def construct_layer(
         self,
         input_layer: NeuralNetworkLayer,
         output_layer: NeuralNetworkLayer,
@@ -89,7 +89,9 @@ class Convolutional2DToFeedForward(ConnectiveLayer, ThreeDLayer):
 
     def make_forward_pass_animation(
         self,
-        layer_args: dict[str, object] = {},
+        layer_args: dict[
+            str, object
+        ] = {},  # explicit-any-ok: heterogeneous parsed payload
         run_time: float = 1.5,
         **kwargs: object,
     ) -> AnimationGroup:

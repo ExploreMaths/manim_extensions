@@ -183,7 +183,9 @@ class Mesh:
             return self
         return NotImplemented
 
-    def __eq__(self, other: object) -> bool:
+    def __eq__(
+        self, other: object
+    ) -> bool:  # explicit-any-ok: heterogeneous dynamic value
         """Check whether two meshes are equal.
 
         Two meshes are considered equal when their vertex coordinates
@@ -276,7 +278,9 @@ class Mesh:
             return False
         return NotImplemented
 
-    def __ne__(self, other: object) -> bool:
+    def __ne__(
+        self, other: object
+    ) -> bool:  # explicit-any-ok: heterogeneous dynamic value
         """Check whether two meshes are not equal.
 
         Parameters
@@ -1179,7 +1183,7 @@ class Mesh:
 
     @staticmethod
     def _rotation_plane_4d(
-        axis: object,
+        axis: object,  # explicit-any-ok: heterogeneous dynamic value
     ) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
         """Return an orthonormal basis of the 4-D rotation plane.
 
@@ -1216,7 +1220,9 @@ class Mesh:
             )
         return np.asarray(first), np.asarray(second / norm_second)
 
-    def _apply_rotation_4d(self, angle: float, axis: object) -> None:
+    def _apply_rotation_4d(
+        self, angle: float, axis: object
+    ) -> None:  # explicit-any-ok: heterogeneous dynamic value
         """Rotate the 4-D vertices inside the plane spanned by ``axis``.
 
         Parameters
@@ -1311,15 +1317,15 @@ class Mesh:
         ----------
         grid_sizes
             Grid resolution in every axis direction (length must equal
-            `dim`).
+            ``dim``).
         threshold
             Maximum allowed movement per axis to snap into the next grid
-            position (length must equal `dim`).
+            position (length must equal ``dim``).
         steps
             Number of intermediate steps to the grid position (useful for
             animations).  Must be positive.
         update_verts
-            If ``True``, `_vertices` is updated in-place and
+            If ``True``, ``_vertices`` is updated in-place and
             duplicates are removed.
         precision
             Decimal places used for rounding the result.

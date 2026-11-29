@@ -65,7 +65,6 @@ class ConstantStrokeWidthScene(MovingCameraScene):
 
     Examples
     --------
-    The camera zooms in by a factor of three and back out again.  The upper
     line keeps its on-screen width, the lower one opts out with
     ``fixed_stroke_width=True`` and is drawn three times as thick:
 

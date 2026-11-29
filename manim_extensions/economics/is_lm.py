@@ -72,7 +72,7 @@ class ISLMDiagram(EconDiagram):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         a: float = 9.5,
         b: float = 1.5,

@@ -42,19 +42,18 @@ class PathMapper(VMobject):
     .. manim:: PathMapperScene
        :save_last_frame:
 
-        from manim import *
-        from manim import Scene, Circle
-        from manim_extensions.cad_drawing_utils.path_mapper import PathMapper
+       from manim import *
+       from manim_extensions.cad_drawing_utils.path_mapper import PathMapper
 
-        class PathMapperScene(Scene):
-            def construct(self):
-                path = Circle(radius=2)
-                mapper = PathMapper(path)
-                dot = Dot(mapper.point_from_proportion(0.25))
-                self.add(path, dot)
+       class PathMapperScene(Scene):
+           def construct(self):
+               path = Circle(radius=2)
+               mapper = PathMapper(path)
+               dot = Dot(mapper.point_from_proportion(0.25))
+               self.add(path, dot)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         path_source: VMobject,
         num_of_path_points: int = 100,
@@ -535,7 +534,7 @@ class DashedLineMobject(VDict):
                self.add(dashed)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         target_mobject: VMobject,
         num_dashes: int = 15,
@@ -674,20 +673,19 @@ class DashDotMobject(DashedLineMobject):
     .. manim:: DashDotMobjectScene
        :save_last_frame:
 
-        from manim import *
-        from manim import Scene, VMobject, LEFT, UP, RIGHT, DOWN, BLUE
-        from manim_extensions.cad_drawing_utils.path_mapper import DashDotMobject
+       from manim import *
+       from manim_extensions.cad_drawing_utils.path_mapper import DashDotMobject
 
-        class DashDotMobjectScene(Scene):
-            def construct(self):
-                path = VMobject().set_points_smoothly(
-                    [LEFT * 3, UP * 2, RIGHT * 3, DOWN * 2]
-                )
-                path.set_stroke(BLUE, 4)
-                self.add(DashDotMobject(path, num_dashes=8, dashed_ratio=0.45))
+       class DashDotMobjectScene(Scene):
+           def construct(self):
+               path = VMobject().set_points_smoothly(
+                   [LEFT * 3, UP * 2, RIGHT * 3, DOWN * 2]
+               )
+               path.set_stroke(BLUE, 4)
+               self.add(DashDotMobject(path, num_dashes=8, dashed_ratio=0.45))
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         target_mobject: VMobject,
         num_dashes: int = 15,
@@ -765,18 +763,17 @@ class PathOffsetMobject(VMobject):
     .. manim:: PathOffsetScene
        :save_last_frame:
 
-        from manim import *
-        from manim import Scene, Circle
-        from manim_extensions.cad_drawing_utils.path_mapper import PathOffsetMobject
+       from manim import *
+       from manim_extensions.cad_drawing_utils.path_mapper import PathOffsetMobject
 
-        class PathOffsetScene(Scene):
-            def construct(self):
-                base = Circle(radius=2)
-                offset = PathOffsetMobject(base, lambda t: 0.3)
-                self.add(base, offset)
+       class PathOffsetScene(Scene):
+           def construct(self):
+               base = Circle(radius=2)
+               offset = PathOffsetMobject(base, lambda t: 0.3)
+               self.add(base, offset)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         target_mobject: VMobject,
         ofs_func: Callable[..., float],
@@ -807,7 +804,9 @@ class PathOffsetMobject(VMobject):
         self.points = self.generate_offset_paths()
 
     # this can be useful in lambdas for updaters
-    def set_ofs_function_kwargs(self, ofs_func_kwargs: dict[str, object]) -> None:
+    def set_ofs_function_kwargs(
+        self, ofs_func_kwargs: dict[str, object]
+    ) -> None:  # explicit-any-ok: heterogeneous parsed payload
         """Replace the keyword arguments passed to the offset function.
 
         Parameters
@@ -985,19 +984,18 @@ class CurveWarp(VMobject):
     .. manim:: CurveWarpScene
        :save_last_frame:
 
-        from manim import *
-        from manim import Scene, Circle, Line
-        from manim_extensions.cad_drawing_utils.path_mapper import CurveWarp
+       from manim import *
+       from manim_extensions.cad_drawing_utils.path_mapper import CurveWarp
 
-        class CurveWarpScene(Scene):
-            def construct(self):
-                source = Line(LEFT, RIGHT)
-                guide = Circle(radius=2)
-                warped = CurveWarp(source, guide)
-                self.add(guide, warped)
+       class CurveWarpScene(Scene):
+           def construct(self):
+               source = Line(LEFT, RIGHT)
+               guide = Circle(radius=2)
+               warped = CurveWarp(source, guide)
+               self.add(guide, warped)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         warp_source: VMobject,
         warp_curve: VMobject,

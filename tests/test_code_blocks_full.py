@@ -25,7 +25,7 @@ from manim_extensions.code_blocks import (
     Theme,
     TypeScript,
 )
-from manim_extensions.code_blocks.manim_code_blocks import language_colors
+from manim_extensions.code_blocks import language_colors
 
 PRESETS = (
     C,

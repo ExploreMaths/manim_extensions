@@ -40,8 +40,6 @@ def set_scene_background(theme: str | RadarTheme | None = "midnight") -> str:
 
     Examples
     --------
-    Handy at the top of a scene file::
-
         from manim_extensions.radar import set_scene_background
         set_scene_background("midnight")
     """
@@ -122,7 +120,7 @@ class DeepSpace(VGroup):
                Group(*self.mobjects).scale(0.3).move_to(ORIGIN)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         theme: str | RadarTheme | None = "midnight",
         *,

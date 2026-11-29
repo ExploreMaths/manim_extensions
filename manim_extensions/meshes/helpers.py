@@ -97,7 +97,9 @@ def is_vararray_equal(array1: VarArray, array2: VarArray, rolling: bool = True) 
     )
 
 
-def is_twice_nested_iterable(obj: object, min_lens: tuple[int, int] = (1, 3)) -> bool:
+def is_twice_nested_iterable(
+    obj: object, min_lens: tuple[int, int] = (1, 3)
+) -> bool:  # explicit-any-ok: heterogeneous dynamic value
     """Check whether ``obj`` is a 2-D array-like structure.
 
     Examples of valid structures include 2-D NumPy arrays,
@@ -199,7 +201,9 @@ def fix_references(original: VarArray, indices: VectorND | list[int]) -> list[in
     return sorted(sub_removed)
 
 
-def remove_keys_from_dict(d: dict[str, object], keys: list[str]) -> dict[str, object]:
+def remove_keys_from_dict(
+    d: dict[str, object], keys: list[str]
+) -> dict[str, object]:  # explicit-any-ok: heterogeneous parsed payload
     """Remove ``keys`` from dictionary ``d`` without raising ``KeyError``.
 
     Parameters

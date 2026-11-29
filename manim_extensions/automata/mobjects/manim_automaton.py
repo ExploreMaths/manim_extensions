@@ -159,7 +159,7 @@ class ManimAutomaton(FiniteStateAutomaton, VGroup, abc.ABC):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         json_template: dict[str, Any] | None = None,
         xml_file: str | None = None,
@@ -254,7 +254,9 @@ class ManimAutomaton(FiniteStateAutomaton, VGroup, abc.ABC):
             )
         )
 
-    def construct_states(self, states: list[dict[str, object]]) -> None:
+    def construct_states(
+        self, states: list[dict[str, object]]
+    ) -> None:  # explicit-any-ok: heterogeneous parsed payload
         """Build all :class:`~manim_extensions.automata.mobjects.manim_state.ManimState` objects from a list of state dicts with auto-scaling.
 
         Parameters
@@ -297,7 +299,9 @@ class ManimAutomaton(FiniteStateAutomaton, VGroup, abc.ABC):
             for state_obj in self.states:
                 cast(ManimState, state_obj).scale(size_factor)
 
-    def construct_transitions(self, transitions: list[dict[str, object]]) -> None:
+    def construct_transitions(
+        self, transitions: list[dict[str, object]]
+    ) -> None:  # explicit-any-ok: heterogeneous parsed payload
         """Build :class:`~manim_extensions.automata.mobjects.manim_transition.ManimTransition` objects from transition dicts, grouping read symbols by state pair.
 
         Parameters
@@ -510,7 +514,7 @@ class ManimAutomaton(FiniteStateAutomaton, VGroup, abc.ABC):
 
         return next_states, sequence_result
 
-    def run_input_through_automaton(  # explicit-any-ok: run history mixes token steps and information
+    def run_input_through_automaton(
         self, input: str | ManimAutomataInput, automaton_path_name: str | None = None
     ) -> (
         dict[int | str, Any] | list[Any]
@@ -687,7 +691,7 @@ class ManimAutomaton(FiniteStateAutomaton, VGroup, abc.ABC):
         # can uniformly do ``self.play(*entry)`` for each entry
         return list_of_animations
 
-    def generate_history_animations(  # explicit-any-ok: run history alternates token steps and information
+    def generate_history_animations(
         self,
         history: dict[  # explicit-any-ok: run history alternates token steps and information
             int | str, Any

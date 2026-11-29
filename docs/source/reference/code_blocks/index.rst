@@ -26,12 +26,12 @@ programming-language tokenizer is used.
 Features
 --------
 
-- :class:`~manim_extensions.code_blocks.manim_code_blocks.CodeBlock` with create and
+- :class:`~manim_extensions.code_blocks.CodeBlock` with create and
   uncreate animations.
-- :class:`~manim_extensions.code_blocks.manim_code_blocks.ProgrammingLanguage` presets
+- :class:`~manim_extensions.code_blocks.ProgrammingLanguage` presets
   for C, C++, C#, Fortran, Go, Haskell, Java, JavaScript, Lua, Python, Ruby,
   Rust, SQL, and TypeScript.
-- :class:`~manim_extensions.code_blocks.manim_code_blocks.OneDark` and custom themes.
+- :data:`~manim_extensions.code_blocks.OneDark` and custom themes.
 - offline language colours and lazy tokenizer imports.
 
 Usage
@@ -51,22 +51,30 @@ Render a Python code block:
            self.play(*block.create())
            self.wait()
 
-Modules
+Classes
 -------
 
 .. autosummary::
    :nosignatures:
 
-   ~manim_code_blocks
-
-.. toctree::
-   :hidden:
-   :maxdepth: 1
-
-   manim_code_blocks
+   ~TokenLike
+   ~TokenizerLike
+   ~Theme
+   ~ProgrammingLanguage
+   ~CodeBlock
 
 Constants
 ---------
 
 .. autoall:: manim_extensions.code_blocks
    :types: data
+
+.. toctree::
+   :hidden:
+   :maxdepth: 1
+
+   TokenLike
+   TokenizerLike
+   Theme
+   ProgrammingLanguage
+   CodeBlock

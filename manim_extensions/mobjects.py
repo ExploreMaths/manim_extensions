@@ -116,7 +116,7 @@ class ChineseMathTex(MathTex):
                self.add(formula)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         *texts: str,
         font: str = DEFAULT_CJK_FONT,
@@ -229,7 +229,7 @@ class LabelDot(VGroup):
                VGroup(a, b, link).scale(1.9).move_to(ORIGIN)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         dot_label: str,
         dot_pos: Point3D,
@@ -300,7 +300,7 @@ class MathTexLine(VGroup):
                self.add(line)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         formula: MathTex,
         direction: Vector3D = UP,
@@ -348,7 +348,7 @@ class MathTexBrace(VGroup):
                self.add(expr, brace)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         target: Mobject,
         formula: MathTex,
@@ -396,7 +396,7 @@ class MathTexDoublearrow(VGroup):
                self.add(lhs, link, rhs)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         formula: MathTex,
         direction: Vector3D = UP,
@@ -452,7 +452,7 @@ class PerpendicularLine(Line):
                self.add(Dot(perp.foot, color=YELLOW))
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         point: Point3DLike | Mobject,
         line: Line,
@@ -626,7 +626,7 @@ class PerpendicularSign(VGroup):
                self.add(base, perp, sign, Dot(sign.intersection, color=RED))
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         line1: Line,
         line2: Line,
@@ -835,7 +835,7 @@ class FileTree(Code):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         tree_dict: FileTreeData,
         font_size: float = DEFAULT_FONT_SIZE,
@@ -982,7 +982,7 @@ class CropImageMobject(ImageMobject):
                self.add(content)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         filename_or_array: str | PixelArray | Image.Image,
         corner_radius: int | float = 0.1,
@@ -1070,7 +1070,7 @@ class VideoMobject(ImageMobject):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         filename: str,
         loop: bool = False,
@@ -1332,7 +1332,7 @@ class ColorText(Text):
                self.add(VGroup(rgb, named).arrange(DOWN, buff=0.6))
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         color: ManimColor | Iterable[float],
         name: str | None = None,
@@ -1387,7 +1387,7 @@ class Trail(VGroup):
 
 
     Wraps ``mob``; once :meth:`~manim_extensions.mobjects.Trail.start_trace` is called, line segments are appended following
-    the mobject's centre and older segments fade out according to `rate_func`.
+    the mobject's centre and older segments fade out according to ``rate_func``.
 
     .. note::
 
@@ -1431,7 +1431,7 @@ class Trail(VGroup):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         mob: Mobject,
         max_width: float = 5,
@@ -1575,7 +1575,7 @@ class ShadowAround(VGroup):
                )
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         mob_or_points: Mobject,
         shadow_color: ManimColor = DARK_GRAY,
@@ -1669,7 +1669,7 @@ class ObjectBorder(VGroup):
                self.play(t.animate.shift(LEFT * 2).scale(1 / 1.5))
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         obj: Mobject,
         buff: float = 0.08,
@@ -1766,7 +1766,7 @@ class ThreeDVector(VGroup):
                self.add(axes, u, v)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         vector: Vector3DLike = RIGHT,
         position: Point3D = ORIGIN,
@@ -1862,7 +1862,7 @@ class TreeDiagram(VGroup):
                self.add(diagram)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         tree: TreeStructure,
         branch_color: ManimColor = GREY,

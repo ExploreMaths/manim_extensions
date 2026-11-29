@@ -71,7 +71,7 @@ class RadialWave(Surface, metaclass=ConvertToOpenGL):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         *sources: Point3D,
         wavelength: float = 1,
@@ -185,7 +185,7 @@ class LinearWave(RadialWave):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         wavelength: float = 1,
         period: float = 1,
@@ -263,7 +263,7 @@ class StandingWave(ParametricFunction):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         n: int = 2,
         length: float = 4,

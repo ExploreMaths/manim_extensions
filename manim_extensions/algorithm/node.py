@@ -205,7 +205,7 @@ class Node(VMobject):
                self.add(group)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         value: NodeValue = None,
         width: float = NodeConfig.WIDTH,
@@ -448,7 +448,7 @@ class Node(VMobject):
                    self.wait()
         """
 
-        def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+        def __init__(
             self,
             *nodes: Node,
             color: ManimColor = NodeConfig.SELECT_COLOR,
@@ -583,7 +583,7 @@ class Node(VMobject):
                    self.wait()
         """
 
-        def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+        def __init__(
             self,
             node: Node,
             target: Node,
@@ -643,7 +643,7 @@ class Node(VMobject):
                    self.wait()
         """
 
-        def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+        def __init__(
             self,
             node: Node,
             target: Node,
@@ -698,7 +698,7 @@ class Node(VMobject):
                    self.wait()
         """
 
-        def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+        def __init__(
             self,
             node1: Node,
             node2: Node,

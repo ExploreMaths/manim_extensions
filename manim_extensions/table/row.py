@@ -53,7 +53,7 @@ class Row(VGroup):
                self.add(row)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         values: list[str],
         cell_widths: float | list[float] = 1.5,

@@ -60,29 +60,6 @@ class OrbitalBase(OpenGLSurface):
 
     Examples
     --------
-    .. manim:: OrbitalBaseOverview
-       :save_last_frame:
-
-       from manim import *
-       from manim_extensions.chemistry.orbitals.orbitals import OrbitalBase
-
-       OrbitalBaseTarget = OrbitalBase
-
-       class OrbitalBaseOverview(Scene):
-           def construct(self):
-               public = [n for n in dir(OrbitalBaseTarget) if not n.startswith("_")]
-               card = VGroup(
-                   Text('OrbitalBase', font_size=36),
-                   Text('module: manim_extensions.chemistry.orbitals.orbitals', font_size=18, color=GREY),
-                   Text('Base class for implementing atomic orbitals. Not meant to be used directly even when you can', font_size=22),
-                   Text("API: " + ", ".join(public[:6]), font_size=18, color=BLUE),
-               ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-               card.scale_to_fit_width(11.5).move_to(ORIGIN)
-               frame = RoundedRectangle(
-                   width=12.1, height=card.height + 0.5, corner_radius=0.2, color=BLUE_D
-               ).move_to(card)
-               self.add(frame, card)
-
     .. code-block:: python
 
         from manim_extensions.chemistry.orbitals.orbitals import OrbitalBase
@@ -91,7 +68,8 @@ class OrbitalBase(OpenGLSurface):
     """
 
     def add_background_rectangle_to_family_members_with_points(
-        self, **kwargs: object
+        self,
+        **kwargs: object,  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
     ) -> "OrbitalBase":
         """No-op override to prevent background rectangle addition on orbital surfaces.
 
@@ -106,7 +84,7 @@ class OrbitalBase(OpenGLSurface):
         """
         return self
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         center: Point3D = ORIGIN,
         resolution: tuple[int, int] = (100, 50),
@@ -206,29 +184,6 @@ class OrbitalPositive(OrbitalBase):
 
     Examples
     --------
-    .. manim:: OrbitalPositiveOverview
-       :save_last_frame:
-
-       from manim import *
-       from manim_extensions.chemistry.orbitals.orbitals import OrbitalPositive
-
-       OrbitalPositiveTarget = OrbitalPositive
-
-       class OrbitalPositiveOverview(Scene):
-           def construct(self):
-               public = [n for n in dir(OrbitalPositiveTarget) if not n.startswith("_")]
-               card = VGroup(
-                   Text('OrbitalPositive', font_size=36),
-                   Text('module: manim_extensions.chemistry.orbitals.orbitals', font_size=18, color=GREY),
-                   Text('Calculates the positive values of the orbital', font_size=22),
-                   Text("API: " + ", ".join(public[:6]), font_size=18, color=BLUE),
-               ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-               card.scale_to_fit_width(11.5).move_to(ORIGIN)
-               frame = RoundedRectangle(
-                   width=12.1, height=card.height + 0.5, corner_radius=0.2, color=BLUE_D
-               ).move_to(card)
-               self.add(frame, card)
-
     .. code-block:: python
 
         from manim_extensions.chemistry.orbitals.orbitals import OrbitalPositive
@@ -262,29 +217,6 @@ class OrbitalNegative(OrbitalBase):
 
     Examples
     --------
-    .. manim:: OrbitalNegativeOverview
-       :save_last_frame:
-
-       from manim import *
-       from manim_extensions.chemistry.orbitals.orbitals import OrbitalNegative
-
-       OrbitalNegativeTarget = OrbitalNegative
-
-       class OrbitalNegativeOverview(Scene):
-           def construct(self):
-               public = [n for n in dir(OrbitalNegativeTarget) if not n.startswith("_")]
-               card = VGroup(
-                   Text('OrbitalNegative', font_size=36),
-                   Text('module: manim_extensions.chemistry.orbitals.orbitals', font_size=18, color=GREY),
-                   Text('Calculates the negative values of the orbital', font_size=22),
-                   Text("API: " + ", ".join(public[:6]), font_size=18, color=BLUE),
-               ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-               card.scale_to_fit_width(11.5).move_to(ORIGIN)
-               frame = RoundedRectangle(
-                   width=12.1, height=card.height + 0.5, corner_radius=0.2, color=BLUE_D
-               ).move_to(card)
-               self.add(frame, card)
-
     .. code-block:: python
 
         from manim_extensions.chemistry.orbitals.orbitals import OrbitalNegative
@@ -339,29 +271,6 @@ class Orbital(OpenGLSurface):
 
     Examples
     --------
-    .. manim:: OrbitalOverview
-       :save_last_frame:
-
-       from manim import *
-       from manim_extensions.chemistry.orbitals.orbitals import Orbital
-
-       OrbitalTarget = Orbital
-
-       class OrbitalOverview(Scene):
-           def construct(self):
-               public = [n for n in dir(OrbitalTarget) if not n.startswith("_")]
-               card = VGroup(
-                   Text('Orbital', font_size=36),
-                   Text('module: manim_extensions.chemistry.orbitals.orbitals', font_size=18, color=GREY),
-                   Text('Uses positive and negative orbitals to create an orbital. n value is still not implemented TODO', font_size=22),
-                   Text("API: " + ", ".join(public[:6]), font_size=18, color=BLUE),
-               ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-               card.scale_to_fit_width(11.5).move_to(ORIGIN)
-               frame = RoundedRectangle(
-                   width=12.1, height=card.height + 0.5, corner_radius=0.2, color=BLUE_D
-               ).move_to(card)
-               self.add(frame, card)
-
     .. code-block:: python
 
         from manim_extensions.chemistry.orbitals.orbitals import Orbital
@@ -369,7 +278,7 @@ class Orbital(OpenGLSurface):
         orbital = Orbital(n=2, l=1, m=0, size=2)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         n: int | None = None,
         l: int = 0,

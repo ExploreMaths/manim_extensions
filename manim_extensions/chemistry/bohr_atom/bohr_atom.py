@@ -53,7 +53,7 @@ class BohrAtom(VGroup):
                self.add(atom.get_electrons())
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         e: int = 14,  # Electrons
         p: int = 14,  # Protons

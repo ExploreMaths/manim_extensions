@@ -157,6 +157,8 @@ NON_RENDERABLE_BASES = {
     "Flag",
     "IntFlag",
     "ABC",
+    "Protocol",
+    "TypedDict",
     "OpenGLMobject",
     "OpenGLVMobject",
     "OpenGLVGroup",
@@ -419,6 +421,21 @@ def is_mobject_class(node: ast.ClassDef, local_bases: dict) -> bool:
         if name in NON_RENDERABLE_BASES:
             return False
         if name in MOBJECT_BASE_NAMES or name.endswith(("Mobject", "Group")):
+            return True
+        stack.extend(local_bases.get(name, ()))
+    return False
+
+
+def structural_class(node: ast.ClassDef, local_bases: dict) -> bool:
+    """Return true for Protocol, TypedDict, Enum, and abstract types."""
+    seen = set()
+    stack = [base_root_name(b) for b in node.bases]
+    while stack:
+        name = stack.pop()
+        if not name or name in seen:
+            continue
+        seen.add(name)
+        if name in NON_RENDERABLE_BASES:
             return True
         stack.extend(local_bases.get(name, ()))
     return False
@@ -1382,6 +1399,41 @@ def check_file(filepath: Path) -> list:
                     }
                 )
 
+    def check_markdown_syntax(doc, qualname, lineno):
+        """Reject Markdown fences and bare Markdown inline-code backticks."""
+        link_pair = re.compile(r"`[^`]*<https?://[^`]*`_?")
+        role_pair = re.compile(r":[\w-]+:`[^`]+`")
+        code_pair = re.compile(r"``[^`]+``")
+        bare_pair = re.compile(r"`([^`]+)`")
+        for offset, line in enumerate(doc.splitlines()):
+            stripped = line.strip()
+            if stripped.startswith("```"):
+                violations.append(
+                    {
+                        "line": lineno + offset,
+                        "qualname": qualname,
+                        "type": "MARKDOWN_FENCE",
+                        "message": "Markdown triple-backtick fence must be "
+                        "replaced by a reST code or manim directive",
+                    }
+                )
+                continue
+            if "`" not in line:
+                continue
+            cleaned = role_pair.sub("", line)
+            cleaned = link_pair.sub("", cleaned)
+            cleaned = code_pair.sub("", cleaned)
+            if bare_pair.search(cleaned):
+                violations.append(
+                    {
+                        "line": lineno + offset,
+                        "qualname": qualname,
+                        "type": "MARKDOWN_INLINE_CODE",
+                        "message": "bare single-backtick inline code must use "
+                        "double backticks ``like this``",
+                    }
+                )
+
     def check_closing_quote(node, qualname):
         """The docstring closing triple-quote must match the opening indent.
 
@@ -1539,6 +1591,7 @@ def check_file(filepath: Path) -> list:
         if doc is None:
             return  # missing docstrings are enforced by validate_docstrings.py
         qualname = f"{prefix}{name}"
+        check_markdown_syntax(doc, qualname, node.lineno)
         check_inline_sections(doc, qualname, node.lineno)
         check_description_style(doc, qualname, node.lineno, violations)
         check_description_indent(doc, qualname, node.lineno, violations)
@@ -1711,6 +1764,7 @@ def check_file(filepath: Path) -> list:
     def check_class(node, prefix):
         doc = ast.get_docstring(node) or ""
         qualname = f"{prefix}{node.name}"
+        check_markdown_syntax(doc, qualname, node.lineno)
         check_manim_examples_in_examples(doc, qualname, node.lineno)
         check_section_order(doc, qualname, node.lineno)
         check_advisory_sections(doc, qualname, node.lineno)
@@ -1728,7 +1782,12 @@ def check_file(filepath: Path) -> list:
         check_no_manual_types(doc, qualname, node.lineno, violations)
         check_return_type_lines(doc, qualname, node.lineno, violations)
         check_closing_quote(node, qualname)
-        if not node.name.startswith("_") and "Examples" not in section_names(doc):
+        structural = structural_class(node, local_bases)
+        if (
+            not node.name.startswith("_")
+            and not structural
+            and "Examples" not in section_names(doc)
+        ):
             violations.append(
                 {
                     "line": node.lineno,
@@ -1739,6 +1798,8 @@ def check_file(filepath: Path) -> list:
             )
         if (
             node.name.startswith("_")
+            or structural
+            or not is_mobject_class(node, local_bases)
             or MANIM_DIRECTIVE_RE.search(doc)
             or "Examples" not in section_names(doc)
         ):

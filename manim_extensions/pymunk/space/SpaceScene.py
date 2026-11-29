@@ -69,7 +69,7 @@ class SpaceScene(ZoomedScene):
                self.wait(6)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         gravity: tuple[float, float] = (0, -9.81),
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary
@@ -515,7 +515,7 @@ class SpaceScene(ZoomedScene):
     def set_wildcard_collision_handler(
         self,
         collision_type_a: int,
-        begin: (
+        begin: (  # explicit-any-ok: heterogeneous parsed payload
             Callable[[pymunk.Arbiter, pymunk.Space, dict[str, object]], bool] | None
         ) = None,
         pre_solve: (
@@ -555,7 +555,7 @@ class SpaceScene(ZoomedScene):
         self,
         collision_type_a: int,
         collision_type_b: int,
-        begin: (
+        begin: (  # explicit-any-ok: heterogeneous parsed payload
             Callable[[pymunk.Arbiter, pymunk.Space, dict[str, object]], bool] | None
         ) = None,
         pre_solve: (
@@ -816,7 +816,7 @@ class SpaceScene(ZoomedScene):
         return self.vspace.velocity_at_world_point(cast(PymunkMobject, mob), point)
 
     # get point info
-    def get_point_query_info(
+    def get_point_query_info(  # explicit-any-ok: heterogeneous parsed payload
         self, mob: Mobject, point: tuple[float, float, float] = (0, 0, 0)
     ) -> list[tuple[float, list[float], list[float], object]]:
         """Query which shapes of the :class:`~manim.mobject.mobject.Mobject` contain or are closest to a
@@ -838,7 +838,7 @@ class SpaceScene(ZoomedScene):
             point,
         )
 
-    def get_line_query(
+    def get_line_query(  # explicit-any-ok: heterogeneous parsed payload
         self,
         mob: Mobject,
         start: tuple[float, float, float],
@@ -867,7 +867,7 @@ class SpaceScene(ZoomedScene):
             cast(PymunkMobject, mob), start, end, stroke_width
         )
 
-    def get_shapea_shapeb_info(
+    def get_shapea_shapeb_info(  # explicit-any-ok: heterogeneous parsed payload
         self, shape_a: pymunk.Shape, shape_b: pymunk.Shape
     ) -> list[object]:
         """Return collision information between two specific Pymunk shapes,

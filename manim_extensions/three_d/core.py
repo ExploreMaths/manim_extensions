@@ -701,7 +701,7 @@ class GraphSurfaceScene(ThreeDScene):
     #: Whether this surface scene uses a flat parameterisation.
     uses_flat = True
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         config: SurfaceConfig | dict[str, Any] | None = None,
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary

@@ -383,7 +383,9 @@ def make_forward_pass_with_dropout_animation(
     -------
         The forward pass animation with dropout.
     """
-    layer_args: dict[Mobject, dict[str, object]] = {}
+    layer_args: dict[Mobject, dict[str, object]] = (
+        {}
+    )  # explicit-any-ok: heterogeneous parsed payload
     # Go through the network and get the FeedForwardLayer instances
     feed_forward_layers = cast(
         list[FeedForwardLayer],

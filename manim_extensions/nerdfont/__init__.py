@@ -9,9 +9,8 @@ though the package works with current manim.
 """
 
 from .icons import _install_font_linux, NerdFontIcon
-from .icons_dict import SYMBOLS_UNICODE as _SYMBOLS_UNICODE
 
-#: Mapping from Nerd Font icon name to its Unicode codepoint.
-SYMBOLS_UNICODE = _SYMBOLS_UNICODE
+# The icon-name table lives in :mod:`manim_extensions.nerdfont.icons_dict`
+# and is imported from there, so it is documented exactly once.
 
-__all__ = ["NerdFontIcon", "SYMBOLS_UNICODE", "_install_font_linux"]
+__all__ = ["NerdFontIcon", "_install_font_linux"]

@@ -13,7 +13,9 @@ from typing import cast
 from ....utils.deps import require
 
 
-def parse_xml_file(file_name: str) -> dict[str, object]:
+def parse_xml_file(
+    file_name: str,
+) -> dict[str, object]:  # explicit-any-ok: heterogeneous parsed payload
     """Converts parses the xml from given file,
     then jsonify into a dictionary.
 

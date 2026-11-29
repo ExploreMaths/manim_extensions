@@ -24,29 +24,6 @@ class MolParser(BaseParser):
 
     Examples
     --------
-    .. manim:: MolParserOverview
-       :save_last_frame:
-
-       from manim import *
-       from manim_extensions.chemistry.utils.parsers.mol_parser import MolParser
-
-       MolParserTarget = MolParser
-
-       class MolParserOverview(Scene):
-           def construct(self):
-               public = [n for n in dir(MolParserTarget) if not n.startswith("_")]
-               card = VGroup(
-                   Text('MolParser', font_size=36),
-                   Text('module: manim_extensions.chemistry.utils.parsers.mol_parser', font_size=18, color=GREY),
-                   Text('Parses mol files', font_size=22),
-                   Text("API: " + ", ".join(public[:6]), font_size=18, color=BLUE),
-               ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-               card.scale_to_fit_width(11.5).move_to(ORIGIN)
-               frame = RoundedRectangle(
-                   width=12.1, height=card.height + 0.5, corner_radius=0.2, color=BLUE_D
-               ).move_to(card)
-               self.add(frame, card)
-
     .. nbcell::
        :files: acetone_2d.mol
 
@@ -125,8 +102,12 @@ class MolParser(BaseParser):
         number_of_atoms = int(mol_general_info[0])
         number_of_bonds = int(mol_general_info[1])
 
-        atoms: dict[int, dict[str, object]] = {}
-        bonds: dict[int, list[dict[str, object]]] = {}
+        atoms: dict[int, dict[str, object]] = (
+            {}
+        )  # explicit-any-ok: heterogeneous parsed payload
+        bonds: dict[int, list[dict[str, object]]] = (
+            {}
+        )  # explicit-any-ok: heterogeneous parsed payload
         for index, line in enumerate(lines[3 : 3 + number_of_atoms]):
             line_data = line.split()
             x_position = float(line_data[0])
@@ -143,15 +124,17 @@ class MolParser(BaseParser):
             first_atom_index = int(float(line_data[0]))
             second_atom_index = int(float(line_data[1]))
             bond_type = line_data[2]
-            bond_data: dict[str, object] = {
-                "to_atom_index": first_atom_index,
-                "from_atom_index": second_atom_index,
-                "bond_type": bond_type,
-                "bond_index": bond_index,
-                "stereo": None,
-                "topology": None,
-                "reacting_center_status": None,
-            }
+            bond_data: dict[str, object] = (
+                {  # explicit-any-ok: heterogeneous parsed payload
+                    "to_atom_index": first_atom_index,
+                    "from_atom_index": second_atom_index,
+                    "bond_type": bond_type,
+                    "bond_index": bond_index,
+                    "stereo": None,
+                    "topology": None,
+                    "reacting_center_status": None,
+                }
+            )
             bond_index += 1
 
             try:

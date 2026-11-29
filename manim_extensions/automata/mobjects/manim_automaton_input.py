@@ -55,7 +55,7 @@ class ManimAutomataInput(VGroup):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         input_string: str,
         animation_style: dict[str, object],
@@ -79,7 +79,10 @@ class ManimAutomataInput(VGroup):
 
     @staticmethod
     def highlight_token(
-        token: MathTex, animation_style: dict[str, object]
+        token: MathTex,
+        animation_style: dict[
+            str, object
+        ],  # explicit-any-ok: heterogeneous parsed payload
     ) -> Animation:
         """Highlight a token using the configured animation style.
 
@@ -141,7 +144,7 @@ class Token(MathTex):
 
     id_iter = itertools.count()
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         token_symbol: str,
         spacing: int,

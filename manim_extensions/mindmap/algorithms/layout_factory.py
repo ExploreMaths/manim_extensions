@@ -59,7 +59,9 @@ class LayoutFactory:
 
     @staticmethod
     def create_layout(
-        layout_type: LayoutType, root: object, layout_config: LayoutConfig
+        layout_type: LayoutType,
+        root: object,
+        layout_config: LayoutConfig,  # explicit-any-ok: heterogeneous dynamic value
     ) -> Layout:
         """Create the appropriate layout algorithm instance.
 

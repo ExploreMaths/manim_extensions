@@ -53,7 +53,7 @@ class Gear(VMobject):
                self.add(gears)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         num_teeth: int = 12,
         radius: float = 1.0,

@@ -56,29 +56,6 @@ class UpdateIndices(Protocol):
 
     Examples
     --------
-    .. manim:: UpdateIndicesOverview
-       :save_last_frame:
-
-       from manim import *
-       from manim_extensions.data_structures.m_array import UpdateIndices
-
-       UpdateIndicesTarget = UpdateIndices
-
-       class UpdateIndicesOverview(Scene):
-           def construct(self):
-               public = [n for n in dir(UpdateIndicesTarget) if not n.startswith("_")]
-               card = VGroup(
-                   Text('UpdateIndices', font_size=36),
-                   Text('module: manim_extensions.data_structures.m_array', font_size=18, color=GREY),
-                   Text('Callable protocol for the index-updating function returned by element removal', font_size=22),
-                   Text("API: " + ", ".join(public[:6]), font_size=18, color=BLUE),
-               ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-               card.scale_to_fit_width(11.5).move_to(ORIGIN)
-               frame = RoundedRectangle(
-                   width=12.1, height=card.height + 0.5, corner_radius=0.2, color=BLUE_D
-               ).move_to(card)
-               self.add(frame, card)
-
     .. code-block:: python
 
         from manim_extensions.data_structures.m_array import UpdateIndices
@@ -354,7 +331,7 @@ class MArrayElement(VGroup):
                 setattr(result, k, deepcopy(v, memo))
         return result
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         scene: Scene,
         mob_square_args: MobProps = {},
@@ -893,7 +870,7 @@ class MArray(VGroup):
 
     def __append_elem(
         self,
-        value: object,
+        value: object,  # explicit-any-ok: heterogeneous dynamic value
         shift_label: bool = True,
         append_anim: type[Animation] = Write,
         append_anim_args: MobProps = {},
@@ -1077,7 +1054,7 @@ class MArray(VGroup):
     def __init_props(
         self,
         scene: Scene,
-        arr: list[object],
+        arr: list[object],  # explicit-any-ok: heterogeneous parsed payload
         label: str,
         index_offset: int,
         index_start: int,
@@ -1122,7 +1099,7 @@ class MArray(VGroup):
             "font_size": 38,
         }
         self.__scene: Scene = scene
-        self.__arr: list[object] = arr
+        self.__arr: list[object] = arr  # explicit-any-ok: heterogeneous parsed payload
         self.__label: str = label
         self.__mob_arr = []
         self.__index_offset: int = index_offset
@@ -1201,7 +1178,7 @@ class MArray(VGroup):
                 setattr(result, k, deepcopy(v, memo))
         return result
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         scene: Scene,
         arr: list[object] = [],
@@ -1250,7 +1227,9 @@ class MArray(VGroup):
 
         self.__init_mobs(True)
 
-    def fetch_arr(self) -> list[object]:
+    def fetch_arr(
+        self,
+    ) -> list[object]:  # explicit-any-ok: heterogeneous parsed payload
         """Fetches the original array.
 
         Returns
@@ -1293,7 +1272,7 @@ class MArray(VGroup):
     def update_elem_value(
         self,
         index: int,
-        value: object,
+        value: object,  # explicit-any-ok: heterogeneous dynamic value
         mob_value_args: MobProps = {},
         update_anim: type[Animation] = Write,
         update_anim_args: MobProps = {},
@@ -1341,7 +1320,7 @@ class MArray(VGroup):
     def update_elem_index(
         self,
         index: int,
-        value: object,
+        value: object,  # explicit-any-ok: heterogeneous dynamic value
         mob_index_args: MobProps = {},
         update_anim: type[Animation] = Write,
         update_anim_args: MobProps = {},
@@ -1527,7 +1506,7 @@ class MArray(VGroup):
 
     def append_elem(
         self,
-        value: object,
+        value: object,  # explicit-any-ok: heterogeneous dynamic value
         append_anim: type[Animation] = Write,
         append_anim_args: MobProps = {},
         append_anim_target: MArrayElementComp | None = None,
@@ -1747,29 +1726,6 @@ class MArrayPointer(VGroup):
 
         Examples
         --------
-        .. manim:: MArrayPointerDirEntryOverview
-           :save_last_frame:
-
-           from manim import *
-           from manim_extensions.data_structures.m_array import MArrayPointer
-
-           MArrayPointerTarget = MArrayPointer.DirEntry
-
-           class MArrayPointerDirEntryOverview(Scene):
-               def construct(self):
-                   public = [n for n in dir(MArrayPointerTarget) if not n.startswith("_")]
-                   card = VGroup(
-                       Text('DirEntry', font_size=36),
-                       Text('module: manim_extensions.data_structures.m_array', font_size=18, color=GREY),
-                       Text('Vector and animation direction used when placing an array element', font_size=22),
-                       Text("API: " + ", ".join(public[:6]), font_size=18, color=BLUE),
-                   ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-                   card.scale_to_fit_width(11.5).move_to(ORIGIN)
-                   frame = RoundedRectangle(
-                       width=12.1, height=card.height + 0.5, corner_radius=0.2, color=BLUE_D
-                   ).move_to(card)
-                   self.add(frame, card)
-
         .. code-block:: python
 
             entry = {"np": UP, "dir": MArrayDirection.UP}
@@ -2002,7 +1958,7 @@ class MArrayPointer(VGroup):
                 setattr(result, k, deepcopy(v, memo))
         return result
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         scene: Scene,
         arr: MArray,
@@ -2274,29 +2230,6 @@ class MArraySlidingWindow(VGroup):
 
         Examples
         --------
-        .. manim:: MArraySlidingWindowDirEntryOverview
-           :save_last_frame:
-
-           from manim import *
-           from manim_extensions.data_structures.m_array import MArraySlidingWindow
-
-           MArraySlidingWindowTarget = MArraySlidingWindow.DirEntry
-
-           class MArraySlidingWindowDirEntryOverview(Scene):
-               def construct(self):
-                   public = [n for n in dir(MArraySlidingWindowTarget) if not n.startswith("_")]
-                   card = VGroup(
-                       Text('DirEntry', font_size=36),
-                       Text('module: manim_extensions.data_structures.m_array', font_size=18, color=GREY),
-                       Text('Vector and animation direction used when placing an array element', font_size=22),
-                       Text("API: " + ", ".join(public[:6]), font_size=18, color=BLUE),
-                   ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-                   card.scale_to_fit_width(11.5).move_to(ORIGIN)
-                   frame = RoundedRectangle(
-                       width=12.1, height=card.height + 0.5, corner_radius=0.2, color=BLUE_D
-                   ).move_to(card)
-                   self.add(frame, card)
-
         .. code-block:: python
 
             entry = {"np": DOWN, "dir": MArrayDirection.DOWN}
@@ -2556,7 +2489,7 @@ class MArraySlidingWindow(VGroup):
                 setattr(result, k, deepcopy(v, memo))
         return result
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         scene: Scene,
         arr: MArray,

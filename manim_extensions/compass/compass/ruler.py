@@ -54,7 +54,7 @@ class Ruler(VGroup):
                self.add(ruler, Dot(start, color=RED), Dot(end, color=RED))
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         length: float = 12,
         width: float = 0.8,

@@ -109,7 +109,7 @@ class DoubleLine(ArcBetweenPoints):
                self.add(line)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         start: Point3D | tuple[float, float, float] = (-1.0, 0.0, 0.0),
         end: Point3D | tuple[float, float, float] = (1.0, 0.0, 0.0),
@@ -152,7 +152,11 @@ class DoubleLine(ArcBetweenPoints):
         return self._get_unit_vector()
 
     def set_points_by_ends(
-        self, start: Point3D, end: Point3D, *args: object, **kwargs: object
+        self,
+        start: Point3D,
+        end: Point3D,
+        *args: object,
+        **kwargs: object,  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
     ) -> None:
         """Reposition both arcs of the double bond to span from start to end.
 
@@ -199,12 +203,12 @@ class TripleLine(DoubleLine):
                self.add(line)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary; *args forwarded to a dynamic callable
+    def __init__(
         self,
         start: Point3D | tuple[float, float, float] = (-1.0, 0.0, 0.0),
         end: Point3D | tuple[float, float, float] = (1.0, 0.0, 0.0),
         angle: float = PI / 4,
-        *args: Any,  # explicit-any-ok: forwarded unchanged to a dynamically dispatched callable
+        *args: Any,
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary
     ) -> None:
         super().__init__(
@@ -318,14 +322,14 @@ class GraphMolecule(Graph, AbstractMolecule):
         3: TripleLine,
     }
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary; *args forwarded to a dynamic callable
+    def __init__(
         self,
         vertices_dict: dict[int, MCAtom],
         edges_dict: dict[tuple[int, int], MCBond],
         label: bool = False,
         numeric_label: bool = False,
         label_color: ManimColor = BLACK,
-        *args: Any,  # explicit-any-ok: forwarded unchanged to a dynamically dispatched callable
+        *args: Any,
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary
     ) -> None:
         self.edges_dict = edges_dict
@@ -431,7 +435,7 @@ class GraphMolecule(Graph, AbstractMolecule):
         """
         return {index: vertex.coords for index, vertex in vertices_dict.items()}
 
-    def make_vertex_config(
+    def make_vertex_config(  # explicit-any-ok: heterogeneous parsed payload
         self, vertices_dict: dict[int, MCAtom]
     ) -> dict[int, dict[str, object]]:
         """Build a vertex config dict with element colors and dot radius.
@@ -445,7 +449,9 @@ class GraphMolecule(Graph, AbstractMolecule):
         -------
             A dictionary of the results.
         """
-        v_dict: dict[int, dict[str, object]] = {}
+        v_dict: dict[int, dict[str, object]] = (
+            {}
+        )  # explicit-any-ok: heterogeneous parsed payload
         for vertex_index, mc_atom in vertices_dict.items():
             v_dict[vertex_index] = {
                 "color": mc_atom.element.color,
@@ -454,7 +460,7 @@ class GraphMolecule(Graph, AbstractMolecule):
 
         return v_dict
 
-    def make_edge_config(
+    def make_edge_config(  # explicit-any-ok: heterogeneous parsed payload
         self, edges: dict[tuple[int, int], MCBond]
     ) -> dict[tuple[int, int], dict[str, object]]:
         """Build an edge config dict with gradient colors derived from bonded atom colors.
@@ -468,7 +474,9 @@ class GraphMolecule(Graph, AbstractMolecule):
         -------
             A dictionary of the results.
         """
-        edge_config: dict[tuple[int, int], dict[str, object]] = {}
+        edge_config: dict[tuple[int, int], dict[str, object]] = (
+            {}
+        )  # explicit-any-ok: heterogeneous parsed payload
         for edge_key, edge in edges.items():
             from_atom = edge.from_atom
             to_atom = edge.to_atom
@@ -588,8 +596,6 @@ class GraphMolecule(Graph, AbstractMolecule):
 
         Examples
         --------
-        Index: ``0 1 2 3 4 5``
-
         Atoms: ``C-O-C-N-C-H``
 
         This function applied to atoms ``2`` (C) and ``3`` (N), would return

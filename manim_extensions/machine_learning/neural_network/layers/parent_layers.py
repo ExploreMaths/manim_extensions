@@ -62,7 +62,10 @@ class NeuralNetworkLayer(ABC, Group):
     """
 
     def __init__(
-        self, text: str | None = None, *args: object, **kwargs: object
+        self,
+        text: str | None = None,
+        *args: object,
+        **kwargs: object,  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
     ) -> None:
         super(Group, self).__init__()
         self.title_text = cast(str, kwargs["title"]) if "title" in kwargs else " "
@@ -86,7 +89,7 @@ class NeuralNetworkLayer(ABC, Group):
         self,
         input_layer: "NeuralNetworkLayer",
         output_layer: "NeuralNetworkLayer",
-        **kwargs: object,
+        **kwargs: object,  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
     ) -> None:
         """Constructs the layer at network construction time.
 
@@ -104,7 +107,7 @@ class NeuralNetworkLayer(ABC, Group):
             self.add(SurroundingRectangle(self))
 
     @abstractmethod
-    def make_forward_pass_animation(  # explicit-any-ok: heterogeneous subclass overrides refine this API
+    def make_forward_pass_animation(
         self,
         *args: Any,
         **kwargs: Any,  # explicit-any-ok: concrete layers refine these signatures
@@ -185,7 +188,7 @@ class VGroupNeuralNetworkLayer(NeuralNetworkLayer):
         # self.camera = camera
 
     @abstractmethod
-    def make_forward_pass_animation(  # explicit-any-ok: heterogeneous subclass overrides refine this API
+    def make_forward_pass_animation(
         self,
         *args: Any,
         **kwargs: Any,  # explicit-any-ok: concrete layers refine these signatures
@@ -219,29 +222,6 @@ class ThreeDLayer(ABC):
 
     Examples
     --------
-    .. manim:: ThreeDLayerOverview
-       :save_last_frame:
-
-       from manim import *
-       from manim_extensions.machine_learning.neural_network.layers.parent_layers import ThreeDLayer
-
-       ThreeDLayerTarget = ThreeDLayer
-
-       class ThreeDLayerOverview(Scene):
-           def construct(self):
-               public = [n for n in dir(ThreeDLayerTarget) if not n.startswith("_")]
-               card = VGroup(
-                   Text('ThreeDLayer', font_size=36),
-                   Text('module: manim_extensions.machine_learning.neural_network.layers.parent_layers', font_size=18, color=GREY),
-                   Text('Abstract class for 3D layers', font_size=22),
-                   Text("API: " + ", ".join(public[:6]), font_size=18, color=BLUE),
-               ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-               card.scale_to_fit_width(11.5).move_to(ORIGIN)
-               frame = RoundedRectangle(
-                   width=12.1, height=card.height + 0.5, corner_radius=0.2, color=BLUE_D
-               ).move_to(card)
-               self.add(frame, card)
-
     .. code-block:: python
 
         from manim_extensions.machine_learning.neural_network.layers.convolutional_2d import Convolutional2DLayer
@@ -301,7 +281,7 @@ class ConnectiveLayer(VGroupNeuralNetworkLayer):
     output_layer: NeuralNetworkLayer
 
     @abstractmethod
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         input_layer: NeuralNetworkLayer,
         output_layer: NeuralNetworkLayer,
@@ -315,7 +295,7 @@ class ConnectiveLayer(VGroupNeuralNetworkLayer):
         # assert isinstance(output_layer, self.output_class), f"{output_layer}, {self.output_class}"
 
     @abstractmethod
-    def make_forward_pass_animation(  # explicit-any-ok: heterogeneous subclass overrides refine this API
+    def make_forward_pass_animation(
         self,
         *args: Any,
         **kwargs: Any,  # explicit-any-ok: concrete layers refine these signatures
@@ -403,7 +383,7 @@ class BlankConnective(ConnectiveLayer):
                self.add(content)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         input_layer: NeuralNetworkLayer,
         output_layer: NeuralNetworkLayer,
@@ -414,7 +394,9 @@ class BlankConnective(ConnectiveLayer):
     def make_forward_pass_animation(
         self,
         run_time: float = 1.5,
-        layer_args: dict[str, object] = {},
+        layer_args: dict[
+            str, object
+        ] = {},  # explicit-any-ok: heterogeneous parsed payload
         **kwargs: object,
     ) -> Animation:
         """Makes an empty forward pass animation for the blank connection.
@@ -439,7 +421,7 @@ class BlankConnective(ConnectiveLayer):
         self,
         input_layer: NeuralNetworkLayer,
         output_layer: NeuralNetworkLayer,
-        **kwargs: object,
+        **kwargs: object,  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
     ) -> None:
         """Construct nothing: a blank connective has no geometry of its own.
 

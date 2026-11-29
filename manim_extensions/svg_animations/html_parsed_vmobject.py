@@ -145,7 +145,6 @@ class HTMLParsedVMobject:
 
     Examples
     --------
-    Render the scene with the ``--disable_caching`` flag. Besides the MP4,
     an HTML and a JS file are written next to the scene file; open the HTML
     file in a browser and call ``renderHTMLParsedVMobjectScene()`` from
     the developer console to see the SVG animation.

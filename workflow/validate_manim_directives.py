@@ -162,6 +162,97 @@ def check_final_wait(block) -> list[dict]:
 CODE_DIRECTIVE_RE = re.compile(r"^(\s*)\.\.\s*(code-block|sourcecode|code)::")
 OPTION_LIKE_RE = re.compile(r"^\s*:[\w-]+:")
 
+FROM_IMPORT_RE = re.compile(r"^\s*from\s+([\w.]+)\s+import\s+(.*)$")
+PLAIN_IMPORT_RE = re.compile(r"^\s*import\s+([\w.]+)(?:\s+as\s+(\w+))?\s*$")
+
+
+def imported_name(entry: str) -> str | None:
+    """Return the local name bound by one entry of a ``from ... import`` list."""
+    entry = entry.strip().rstrip(",").strip()
+    if not entry:
+        return None
+    if " as " in entry:
+        return entry.split(" as ", 1)[1].strip()
+    return entry
+
+
+def check_duplicate_imports(block) -> list[dict]:
+    """Reject imports that the example already has from the same module.
+
+    A ``from manim import *`` line already binds every public Manim name, so
+    a second ``from manim import Scene`` (or any other explicit name) is
+    dead code that drifts from the star import.  The same rule catches a
+    name imported twice from one module.
+    """
+    issues: list[dict] = []
+    star_line: dict[str, int] = {}
+    names: dict[tuple[str, str], int] = {}
+    offset = block["code_start_line"] - 1
+    for index, line in enumerate(block["code"].splitlines()):
+        lineno = offset + index + 1
+        from_match = FROM_IMPORT_RE.match(line)
+        if from_match:
+            module, rest = from_match.group(1), from_match.group(2)
+            entries = [entry for entry in rest.split(",") if entry.strip()]
+            for entry in entries:
+                if entry.strip() == "*":
+                    star_line.setdefault(module, lineno)
+                    continue
+                local = imported_name(entry)
+                if not local:
+                    continue
+                key = (module, local)
+                if key in names:
+                    issues.append(
+                        {
+                            "type": "DUPLICATE_IMPORT",
+                            "line": lineno,
+                            "class_name": block["class_name"],
+                            "message": f"`{local}` is imported from `{module}` twice "
+                            f"(first on line {names[key]})",
+                        }
+                    )
+                else:
+                    names[key] = lineno
+            continue
+        plain_match = PLAIN_IMPORT_RE.match(line)
+        if plain_match:
+            module = plain_match.group(1)
+            local = plain_match.group(2) or module.split(".")[0]
+            key = ("import", local)
+            if key in names:
+                issues.append(
+                    {
+                        "type": "DUPLICATE_IMPORT",
+                        "line": lineno,
+                        "class_name": block["class_name"],
+                        "message": f"`{local}` is imported twice "
+                        f"(first on line {names[key]})",
+                    }
+                )
+            else:
+                names[key] = lineno
+
+    for module, line_no in star_line.items():
+        redundant = {
+            local: imported for (mod, local), imported in names.items() if mod == module
+        }
+        if not redundant:
+            continue
+        listed = ", ".join(
+            f"`{local}` (line {imported})" for local, imported in redundant.items()
+        )
+        issues.append(
+            {
+                "type": "REDUNDANT_STAR_IMPORT",
+                "line": line_no,
+                "class_name": block["class_name"],
+                "message": f"`from {module} import *` already binds {listed}; "
+                f"drop the explicit import(s)",
+            }
+        )
+    return issues
+
 
 def mask_code_directive_bodies(lines):
     """Blank out literal code inside ``code-block``/``sourcecode``/``code``.
@@ -206,6 +297,7 @@ def extract_manim_blocks(file_path: Path):
         m = re.match(r"\s*\.\.\s+manim::\s+(\S+)", line)
         if m:
             class_name = m.group(1)
+            directive_indent = len(line) - len(line.lstrip())
             has_save_last_frame = False
             has_save_as_gif = False
             j = i + 1
@@ -227,13 +319,15 @@ def extract_manim_blocks(file_path: Path):
                 if re.match(r"\s*\.\.\s+manim::", current):
                     break
                 stripped = current.strip()
-                if stripped == '"""' or stripped == "'''":
-                    break
                 if stripped == "":
                     if j + 1 < len(lines) and not re.match(r"\s{3,}", lines[j + 1]):
                         break
                     if j == len(lines) - 1:
                         break
+                elif len(current) - len(current.lstrip()) <= directive_indent:
+                    # Back at the directive's own indent (another RST block or
+                    # prose), so the example body has ended.
+                    break
                 code_lines.append(lines[j])
                 j += 1
 
@@ -246,6 +340,7 @@ def extract_manim_blocks(file_path: Path):
                     "code": code,
                     "start_line": i + 1,
                     "code_start_line": code_start_line,
+                    "directive_indent": directive_indent,
                 }
             )
             i = j
@@ -255,10 +350,39 @@ def extract_manim_blocks(file_path: Path):
     return blocks
 
 
+def check_block_indent(block) -> list[dict]:
+    """Require every example body line to sit three spaces under the directive.
+
+    reST turns a deeper (or inconsistent) body indent into a block quote or a
+    nested literal block, which renders the example as indented prose instead
+    of a code sample.  The project convention is one fixed step:
+    ``.. manim::`` at column *n*, example source at column *n + 3*.
+    """
+    expected = block["directive_indent"] + 3
+    first = next((line for line in block["code"].splitlines() if line.strip()), "")
+    if not first:
+        return []
+    actual = len(first) - len(first.lstrip())
+    if actual == expected:
+        return []
+    return [
+        {
+            "type": "EXAMPLE_INDENT",
+            "line": block["start_line"],
+            "class_name": block["class_name"],
+            "message": f"example body is indented {actual} spaces but the "
+            f"directive sits at column {block['directive_indent']}; "
+            f"use {expected} spaces (directive + 3)",
+        }
+    ]
+
+
 def check_file(file_path: Path):
     blocks = extract_manim_blocks(file_path)
     issues = []
     for block in blocks:
+        issues.extend(check_block_indent(block))
+        issues.extend(check_duplicate_imports(block))
         if "from manim import *" not in {
             line.strip() for line in block["code"].splitlines()
         }:

@@ -132,8 +132,8 @@ exclude = ["tests*"]
 "manim_extensions.nerdfont" = ["*.ttf"]
 # Font Awesome SVG assets and license (see REUSE.toml)
 "manim_extensions.fontawesome" = [
-    "manim_fontawesome/font-awesome/LICENSE.txt",
-    "manim_fontawesome/font-awesome/svgs/*/*.svg",
+    "font-awesome/LICENSE.txt",
+    "font-awesome/svgs/*/*.svg",
 ]
 # Compass pencil asset
 "manim_extensions.compass" = ["compass/assets/*.svg"]

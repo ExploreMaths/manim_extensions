@@ -132,7 +132,9 @@ class GrayscaleImageMobject(Group):
         return FadeIn(self)
 
     def scale(  # intentionally returns None instead of the group
-        self, scale_factor: float, **kwargs: object
+        self,
+        scale_factor: float,
+        **kwargs: object,  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
     ) -> "GrayscaleImageMobject":
         """Scales the image mobject.
 

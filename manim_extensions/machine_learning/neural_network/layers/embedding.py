@@ -86,7 +86,7 @@ class EmbeddingLayer(VGroupNeuralNetworkLayer):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         point_radius: float = 0.02,
         mean: Point2D = np.array([0, 0]),
@@ -104,7 +104,7 @@ class EmbeddingLayer(VGroupNeuralNetworkLayer):
         self.dist_theme = dist_theme
         self.paired_query_mode = paired_query_mode
 
-    def construct_layer(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def construct_layer(
         self,
         input_layer: NeuralNetworkLayer,
         output_layer: NeuralNetworkLayer,
@@ -242,11 +242,9 @@ class EmbeddingLayer(VGroupNeuralNetworkLayer):
 
         return point_dots
 
-    def make_forward_pass_animation(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def make_forward_pass_animation(
         self,
-        layer_args: dict[
-            str, Any
-        ] = {},  # explicit-any-ok: heterogeneous per-layer configuration payload
+        layer_args: dict[str, Any] = {},
         **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary
     ) -> AnimationGroup:
         """Forward pass animation.
@@ -338,7 +336,11 @@ class EmbeddingLayer(VGroupNeuralNetworkLayer):
         return animation_group
 
     @override_animation(Create)
-    def _create_override(self, **kwargs: object) -> Animation:
+    def _create_override(
+        self, **kwargs: object
+    ) -> (
+        Animation
+    ):  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
         """Reveal the point cloud point by point.
 
         Parameters

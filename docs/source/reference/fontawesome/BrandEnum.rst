@@ -1,8 +1,8 @@
 .. SPDX-FileCopyrightText: 2026 ExploreMaths
 .. SPDX-License-Identifier: MIT
 
-Solid
-=====
+BrandEnum
+=========
 
-.. autoclass:: manim_extensions.fontawesome.manim_fontawesome.Solid
+.. autoclass:: manim_extensions.fontawesome.BrandEnum
    :show-inheritance:

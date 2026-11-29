@@ -53,7 +53,7 @@ class Wire(VMobject, metaclass=ConvertToOpenGL):
                self.add(loop, label)
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         stroke: VMobject,
         current: float = 1,

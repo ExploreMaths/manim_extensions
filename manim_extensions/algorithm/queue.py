@@ -66,7 +66,7 @@ class Queue(VMobject):
                self.wait()
     """
 
-    def __init__(  # explicit-any-ok: **kwargs forwarded through Manim's untyped boundary
+    def __init__(
         self,
         capacity: int,
         init_data: list[Node] | None = None,
@@ -136,7 +136,11 @@ class Queue(VMobject):
                    self.wait()
         """
 
-        def __init__(self, queue: Queue, item: Node, **kwargs: object) -> None:
+        def __init__(
+            self, queue: Queue, item: Node, **kwargs: object
+        ) -> (
+            None
+        ):  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
             path = [
                 item.get_center(),
                 queue.get_right() + queue.item_width / 2 * RIGHT,
@@ -187,7 +191,10 @@ class Queue(VMobject):
         """
 
         def __init__(
-            self, queue: Queue, target_pos: Point3D | None = None, **kwargs: object
+            self,
+            queue: Queue,
+            target_pos: Point3D | None = None,
+            **kwargs: object,  # explicit-any-ok: forwarded unchanged through Manim's untyped *args/**kwargs boundary
         ) -> None:
             if not queue.data:
                 return

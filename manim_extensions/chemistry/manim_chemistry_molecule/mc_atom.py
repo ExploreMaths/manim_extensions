@@ -39,29 +39,6 @@ class MCAtom:
 
     Examples
     --------
-    .. manim:: MCAtomOverview
-       :save_last_frame:
-
-       from manim import *
-       from manim_extensions.chemistry.manim_chemistry_molecule.mc_atom import MCAtom
-
-       MCAtomTarget = MCAtom
-
-       class MCAtomOverview(Scene):
-           def construct(self):
-               public = [n for n in dir(MCAtomTarget) if not n.startswith("_")]
-               card = VGroup(
-                   Text('MCAtom', font_size=36),
-                   Text('module: manim_extensions.chemistry.manim_chemistry_molecule.mc_atom', font_size=18, color=GREY),
-                   Text('Abstraction of an atom in a molecule', font_size=22),
-                   Text("API: " + ", ".join(public[:6]), font_size=18, color=BLUE),
-               ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-               card.scale_to_fit_width(11.5).move_to(ORIGIN)
-               frame = RoundedRectangle(
-                   width=12.1, height=card.height + 0.5, corner_radius=0.2, color=BLUE_D
-               ).move_to(card)
-               self.add(frame, card)
-
     .. code-block:: python
 
         import numpy as np
@@ -229,7 +206,9 @@ class MCAtom:
     @staticmethod
     def construct_from_atom_dict(
         atom_index: int,
-        atom_data_dict: dict[str, object],
+        atom_data_dict: dict[
+            str, object
+        ],  # explicit-any-ok: heterogeneous parsed payload
         elements_data_dict: dict[str, MCElement] | None,
     ) -> "MCAtom":
         """Given an atom data dict from a parser, returns an :class:`~manim_extensions.chemistry.manim_chemistry_molecule.mc_atom.MCAtom`.
