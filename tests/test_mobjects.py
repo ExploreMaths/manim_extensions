@@ -25,15 +25,11 @@ import numpy as np
 import pytest
 from PIL import Image
 
+from manim_extensions.geometry import PerpendicularLine, PerpendicularSign
 from manim_extensions.mobjects import (
     ChineseMathTex,
     LabelDot,
-    MathTexLine,
-    MathTexBrace,
-    MathTexDoublearrow,
     ExtendedLine,
-    PerpendicularLine,
-    PerpendicularSign,
     FileTree,
     CropImageMobject,
     VideoMobject,
@@ -69,31 +65,6 @@ class TestLabelDot:
     def test_direction_and_buff(self):
         dot = LabelDot("B", [0, 0, 0], label_pos=UP, buff=0.2)
         assert isinstance(dot, VGroup)
-
-
-class TestMathTexLine:
-    def test_creation(self):
-        formula = MathTex("y = x")
-        obj = MathTexLine(formula, direction=UP, buff=0.5)
-        assert isinstance(obj, VGroup)
-        assert len(obj.submobjects) == 2
-
-
-class TestMathTexBrace:
-    def test_creation(self):
-        formula = MathTex(r"\Delta x")
-        target = Line(LEFT, RIGHT)
-        obj = MathTexBrace(target, formula, direction=UP, buff=0.3)
-        assert isinstance(obj, VGroup)
-        assert len(obj.submobjects) == 2
-
-
-class TestMathTexDoublearrow:
-    def test_creation(self):
-        formula = MathTex(r"\Leftrightarrow")
-        obj = MathTexDoublearrow(formula, direction=DOWN, buff=0.4)
-        assert isinstance(obj, VGroup)
-        assert len(obj.submobjects) == 2
 
 
 class TestExtendedLine:

@@ -32,7 +32,6 @@ from manim import (
     DEFAULT_FONT_SIZE,
     DOWN,
     Dot,
-    DoubleArrow,
     GREEN,
     GREY,
     ImageMobject,
@@ -52,13 +51,12 @@ from manim import (
     Scene,
     TexTemplate,
     Text,
-    UP,
     VGroup,
     WHITE,
     Wait,
     rgb_to_color,
 )
-from manim.typing import Point3D, Vector3DLike, Point3DLike, Vector3D, PixelArray
+from manim.typing import Point3D, Vector3DLike, Vector3D, PixelArray
 import numpy as np
 import platform
 
@@ -268,82 +266,6 @@ class LabelDot(VGroup):
         return self.dot.get_boundary_point(direction)
 
 
-class PerpendicularLine(Line):
-    """A perpendicular line segment from a point to a given line.
-
-    Computes the foot of the perpendicular from ``point`` onto ``line`` and
-    creates a :class:`~manim.mobject.geometry.line.Line` from ``point`` to that foot.
-
-    Parameters
-    ----------
-    point
-        The point from which the perpendicular is dropped.  If an
-        :class:`~manim.mobject.mobject.Mobject` is given, its centre is used.
-    line
-        The target line.
-    **kwargs
-        Additional keyword arguments forwarded to :class:`~manim.mobject.geometry.line.Line`.
-
-    Attributes
-    ----------
-    point : numpy.ndarray
-        The 3‑D point from which the perpendicular is drawn.
-    target_line : :class:`~manim.mobject.geometry.line.Line`
-        The line onto which the perpendicular is dropped.
-    foot : numpy.ndarray
-        The foot of the perpendicular on ``target_line``.
-
-    Examples
-    --------
-    .. manim:: PerpendicularLineScene
-       :save_last_frame:
-
-       from manim import *
-       from manim_extensions import PerpendicularLine
-
-       class PerpendicularLineScene(Scene):
-           def construct(self):
-               base = Line(LEFT * 3, RIGHT * 3)
-               point = Dot(UP * 1.5, color=RED)
-               perp = PerpendicularLine(UP * 1.5, base, color=YELLOW)
-               self.add(base, point)
-               self.add(perp)
-               self.add(Dot(perp.foot, color=YELLOW))
-    """
-
-    def __init__(
-        self,
-        point: Point3DLike | Mobject,
-        line: Line,
-        **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary
-    ) -> None:
-        if isinstance(point, Mobject):
-            self.point = point.get_center()
-        else:
-            self.point = np.array(point)
-        self.target_line = line
-        self.foot = self._compute_foot()
-        super().__init__(self.point, self.foot, **kwargs)
-
-    def _compute_foot(self) -> Point3D:
-        """Compute the foot of the perpendicular from ``point`` onto ``target_line``.
-
-        Returns
-        -------
-            The 3-D coordinates of the perpendicular foot.  If the target line
-            is degenerate (start and end coincide), the start point is returned.
-        """
-        a = self.target_line.get_start()
-        b = self.target_line.get_end()
-        ab = b - a
-        ap = self.point - a
-        ab_dot_ab = np.dot(ab, ab)
-        if ab_dot_ab < 1e-12:
-            return a
-        t = float(np.dot(ap, ab) / ab_dot_ab)
-        return a + t * ab
-
-
 class ExtendedLine(Line):
     """A line segment extended at both ends.
 
@@ -438,204 +360,6 @@ class ShortenedLine(Line):
             new_end_point = end_point - shorten_distance * unit_direction_vector
             super().__init__(new_start_point, new_end_point)
         self.match_style(line)
-
-
-class PerpendicularSign(VGroup):
-    """A right‑angle (perpendicular) sign.
-
-    Draws a small L‑shaped corner at the intersection of two lines to
-    indicate that they are perpendicular.  The sign consists of two short
-    line segments.
-
-    Parameters
-    ----------
-    line1
-        The first line.
-    line2
-        The second line.
-    length
-        Length of each leg of the corner.
-    corner_direction
-        A direction vector that selects on which side of the intersection
-        the corner is drawn.  If ``None``, the side that
-        points toward the nearer endpoints of the two lines is chosen
-        automatically.
-    **kwargs
-        Additional keyword arguments forwarded to :class:`~manim.mobject.types.vectorized_mobject.VGroup`.
-
-    Attributes
-    ----------
-    intersection : numpy.ndarray
-        The 3‑D intersection point of the two lines.  If the lines are
-        parallel this attribute is not set.
-
-    Examples
-    --------
-    .. manim:: PerpendicularSignScene
-       :save_last_frame:
-
-       from manim import *
-       from manim_extensions import PerpendicularLine, PerpendicularSign
-
-       class PerpendicularSignScene(Scene):
-           def construct(self):
-               base = Line(LEFT * 3, RIGHT * 3)
-               perp = PerpendicularLine(UP * 1.5, base, color=YELLOW)
-               sign = PerpendicularSign(base, perp, length=0.25, color=WHITE)
-               self.add(base, perp, sign, Dot(sign.intersection, color=RED))
-    """
-
-    def __init__(
-        self,
-        line1: Line,
-        line2: Line,
-        length: float = 0.25,
-        corner_direction: Vector3DLike | None = None,
-        **kwargs: Any,  # explicit-any-ok: forwarded unchanged through Manim's untyped **kwargs boundary
-    ) -> None:
-        super().__init__(**kwargs)
-
-        # Compute the intersection of the two lines
-        intersection = self._compute_intersection(line1, line2)
-        if intersection is None:
-            return
-
-        # Get unit direction vectors on both sides of each line
-        dirs1 = self._get_both_directions(line1, intersection)
-        dirs2 = self._get_both_directions(line2, intersection)
-
-        # Select the best pair of directions
-        d1, d2 = self._select_directions(dirs1, dirs2, corner_direction)
-
-        # Three vertices of the corner
-        corner1 = intersection + length * d1
-        corner2 = intersection + length * d2
-        # Inner vertex: move along the sum of the two directions
-        inner = intersection + length * d1 + length * d2
-
-        # Two line segments that form the corner
-        leg1 = Line(corner1, inner, **kwargs)
-        leg2 = Line(corner2, inner, **kwargs)
-
-        self.add(leg1, leg2)
-        self.intersection = intersection
-
-    def _compute_intersection(self, line1: Line, line2: Line) -> Point3D | None:
-        """Compute the intersection point of two lines.
-
-        Parameters
-        ----------
-        line1
-            First line.
-        line2
-            Second line.
-
-        Returns
-        -------
-            The 3-D coordinates of the intersection, or ``None`` if the lines
-            are parallel.
-        """
-        a1 = line1.get_start()
-        b1 = line1.get_end()
-        a2 = line2.get_start()
-        b2 = line2.get_end()
-
-        d1 = b1 - a1
-        d2 = b2 - a2
-
-        # Use full 3D vectors for cross product to avoid NumPy 2.0 deprecation
-        cross = np.cross(d1, d2)
-        if abs(cross[2]) < 1e-12:
-            return None
-
-        t = float(np.cross(a2 - a1, d2)[2] / cross[2])
-        return a1 + t * d1
-
-    def _get_both_directions(
-        self, line: Line, point: Point3D
-    ) -> tuple[Vector3D, Vector3D]:
-        """Return the two unit direction vectors from ``point`` toward the line's endpoints.
-
-        Parameters
-        ----------
-        line
-            The geometric object involved in the operation.
-        point
-            The point used by the operation.
-
-        Returns
-        -------
-            The two unit direction vectors toward the line endpoints.
-        """
-        start = line.get_start()
-        end = line.get_end()
-        d1 = start - point
-        d2 = end - point
-        d1_len = np.linalg.norm(d1)
-        d2_len = np.linalg.norm(d2)
-
-        if d1_len > 1e-12:
-            d1 = d1 / d1_len
-        else:
-            d1 = np.array([0.0, 0.0, 0.0])
-
-        if d2_len > 1e-12:
-            d2 = d2 / d2_len
-        else:
-            d2 = np.array([0.0, 0.0, 0.0])
-
-        return d1, d2
-
-    def _select_directions(
-        self,
-        dirs1: tuple[Vector3D, Vector3D],
-        dirs2: tuple[Vector3D, Vector3D],
-        corner_direction: Vector3DLike | None,
-    ) -> tuple[Vector3D, Vector3D]:
-        """Select the best pair of directions based on ``corner_direction``.
-
-        Parameters
-        ----------
-        dirs1
-            First pair of candidate directions.
-        dirs2
-            Second pair of candidate directions.
-        corner_direction
-            Desired corner direction; pairs pointing toward it are favoured.
-            When ``None`` the pair pointing toward the nearer endpoints is
-            selected.
-
-        Returns
-        -------
-            The chosen direction from each pair.
-        """
-        candidates = []
-        for d1 in dirs1:
-            for d2 in dirs2:
-                inner_dir = d1 + d2
-                norm = np.linalg.norm(inner_dir)
-                if norm < 1e-12:
-                    continue
-                candidates.append((d1, d2, inner_dir / norm))
-
-        if not candidates:
-            return dirs1[0], dirs2[0]
-
-        if corner_direction is None:
-            # Default: choose the pair pointing toward the nearer endpoints
-            # (the pair with the largest norm of inner_dir)
-            best = max(candidates, key=lambda c: np.linalg.norm(c[0] + c[1]))
-            return best[0], best[1]
-
-        corner_direction = np.array(corner_direction)
-        corner_direction = corner_direction / np.linalg.norm(corner_direction)
-
-        # Select the pair with the largest dot product with corner_direction
-        best = max(
-            candidates,
-            key=lambda c: np.dot(c[2], corner_direction),
-        )
-        return best[0], best[1]
 
 
 FileTreeData = dict[str, "FileTreeData | None"]

@@ -9,10 +9,9 @@ Mobjects
 
 This module provides custom :class:`~manim.mobject.mobject.Mobject` subclasses
 that extend Manim's built-in primitives with additional convenience features
-such as Chinese formula support, labelled dots and geometric construction
-helpers.
+such as Chinese formula support and labelled dots.
 
-.. inheritance-diagram:: manim_extensions.mobjects.ChineseMathTex manim_extensions.mobjects.ColorText manim_extensions.mobjects.CropImageMobject manim_extensions.mobjects.ExtendedLine manim_extensions.mobjects.FileTree manim_extensions.mobjects.LabelDot manim_extensions.mobjects.ObjectBorder manim_extensions.mobjects.PerpendicularLine manim_extensions.mobjects.PerpendicularSign manim_extensions.mobjects.ShadowAround manim_extensions.mobjects.ShortenedLine manim_extensions.mobjects.ThreeDVector manim_extensions.mobjects.Trail manim_extensions.mobjects.TreeDiagram manim_extensions.mobjects.VideoMobject
+.. inheritance-diagram:: manim_extensions.mobjects.ChineseMathTex manim_extensions.mobjects.ColorText manim_extensions.mobjects.CropImageMobject manim_extensions.mobjects.ExtendedLine manim_extensions.mobjects.FileTree manim_extensions.mobjects.LabelDot manim_extensions.mobjects.ObjectBorder manim_extensions.mobjects.ShadowAround manim_extensions.mobjects.ShortenedLine manim_extensions.mobjects.ThreeDVector manim_extensions.mobjects.Trail manim_extensions.mobjects.TreeDiagram manim_extensions.mobjects.VideoMobject
    :parts: 1
    :private-bases:
 
@@ -30,8 +29,6 @@ Classes
    FileTree
    LabelDot
    ObjectBorder
-   PerpendicularLine
-   PerpendicularSign
    ShadowAround
    ShortenedLine
    ThreeDVector
@@ -62,8 +59,6 @@ Constants
    mobjects.FileTree
    mobjects.LabelDot
    mobjects.ObjectBorder
-   mobjects.PerpendicularLine
-   mobjects.PerpendicularSign
    mobjects.ShadowAround
    mobjects.ShortenedLine
    mobjects.ThreeDVector

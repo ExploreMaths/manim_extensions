@@ -112,8 +112,12 @@ Added (21)
   ``Classes`` index pages instead of two sibling sections in one document.
   ``Classes`` keeps its own ``_AnimationBuilder`` entry and hidden toctree.
 
-Changed (35)
+Changed (36)
 ~~~~~~~~~~~~
+* :class:`~manim_extensions.geometry.PerpendicularLine` and
+  :class:`~manim_extensions.geometry.PerpendicularSign` moved from
+  ``mobjects`` to the ``geometry`` module; the sign's two legs are chained
+  end to start so a stroke animation draws them continuously.
 
 * Docstring formatting is stricter. The summary and every numpydoc section
   now need exactly one blank line before the next section, and a

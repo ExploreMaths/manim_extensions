@@ -6,11 +6,8 @@
 import pytest
 from manim import AnimationGroup, DOWN, LEFT, RIGHT, UP, Line
 
-from manim_extensions.mobjects import (
-    PerpendicularLine,
-    PerpendicularSign,
-    ShortenedLine,
-)
+from manim_extensions.geometry import PerpendicularLine, PerpendicularSign
+from manim_extensions.mobjects import ShortenedLine
 
 
 @pytest.fixture()

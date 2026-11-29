@@ -5,5 +5,5 @@
 PerpendicularLine
 =================
 
-.. autoclass:: manim_extensions.mobjects.PerpendicularLine
+.. autoclass:: manim_extensions.geometry.PerpendicularLine
    :show-inheritance:

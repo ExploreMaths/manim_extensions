@@ -35,9 +35,6 @@ Import the public API directly from ``manim_extensions``:
    from manim_extensions import (
        ChineseMathTex,
        LabelDot,
-       MathTexLine,
-       MathTexBrace,
-       MathTexDoublearrow,
        ExtendedLine,
        PerpendicularLine,
        PerpendicularSign,

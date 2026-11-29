@@ -117,8 +117,6 @@ CASES = [
     ("manim_extensions.mindmap.algorithms.alg_time_line:TimeLineLayout", (1,)),
     ("manim_extensions.mobjects:ColorText", (np.array([0.0, 0.0, 0.0]),)),
     ("manim_extensions.mobjects:CropImageMobject", (np.array([0.0, 0.0, 0.0]),)),
-    ("manim_extensions.mobjects:MathTexDoublearrow", (Circle,)),
-    ("manim_extensions.mobjects:MathTexLine", (Circle,)),
     ("manim_extensions.mobjects:TreeDiagram", ([0, 1],)),
     ("manim_extensions.nerdfont.icons:NerdFontIcon", (1,)),
     ("manim_extensions.physics.optics.lenses:Lens", (1, 1)),

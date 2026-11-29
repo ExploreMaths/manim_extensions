@@ -4,12 +4,8 @@
 import numpy as np
 from manim import Text
 
-from manim_extensions.mobjects import (
-    CropImageMobject,
-    FileTree,
-    ObjectBorder,
-    PerpendicularSign,
-)
+from manim_extensions.geometry import PerpendicularSign
+from manim_extensions.mobjects import CropImageMobject, FileTree, ObjectBorder
 
 
 def test_file_tree_build_tree_rejects_non_dict():
