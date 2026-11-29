@@ -1054,8 +1054,6 @@ class GeoLine(Line):
     Extends Manim's line with a midpoint, equal-division points and a
     perpendicular construction, without changing the original constructor.
 
-    .. doc-example-covers: perpendicular_at
-
     Examples
     --------
     .. manim:: GeoLineScene
@@ -1079,6 +1077,19 @@ class GeoLine(Line):
         Returns
         -------
             The midpoint of the segment as a 3-D array.
+
+        Examples
+        --------
+        .. manim:: GeoLineMidpointScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoLine
+
+           class GeoLineMidpointScene(Scene):
+               def construct(self):
+                   line = GeoLine(LEFT * 2, RIGHT * 2, color=BLUE)
+                   self.add(line, Dot(line.midpoint, color=YELLOW))
         """
         return _point3((self.get_start() + self.get_end()) / 2.0)
 
@@ -1093,6 +1104,19 @@ class GeoLine(Line):
         Returns
         -------
             The ``n - 1`` interior division points, in order from start to end.
+
+        Examples
+        --------
+        .. manim:: GeoLineDivisionPointsScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoLine
+
+           class GeoLineDivisionPointsScene(Scene):
+               def construct(self):
+                   line = GeoLine(LEFT * 2, RIGHT * 2, color=BLUE)
+                   self.add(line, VGroup(*[Dot(p, color=YELLOW) for p in line.division_points(4)]))
         """
         if n < 2:
             return []
@@ -1112,6 +1136,19 @@ class GeoLine(Line):
         -------
             A :class:`~manim.mobject.geometry.line.Line` centred on ``point``,
             with the same length as this segment.
+
+        Examples
+        --------
+        .. manim:: GeoLinePerpendicularAtScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoLine
+
+           class GeoLinePerpendicularAtScene(Scene):
+               def construct(self):
+                   line = GeoLine(LEFT * 2, RIGHT * 2, color=BLUE)
+                   self.add(line, line.perpendicular_at(line.midpoint))
         """
         anchor = _point3(point)
         direction = _unit(self.get_end() - self.get_start())
@@ -1127,8 +1164,6 @@ class GeoLine(Line):
 
 class GeoCircle(Circle):
     """A :class:`~manim.mobject.geometry.arc.Circle` with measurements and constructions.
-
-    .. doc-example-covers: tangent_at
 
     Examples
     --------
@@ -1152,6 +1187,19 @@ class GeoCircle(Circle):
         Returns
         -------
             The circle's diameter.
+
+        Examples
+        --------
+        .. manim:: GeoCircleDiameterScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoCircle
+
+           class GeoCircleDiameterScene(Scene):
+               def construct(self):
+                   circle = GeoCircle(radius=1.5, color=BLUE)
+                   self.add(circle, Line(circle.get_left(), circle.get_right(), color=YELLOW))
         """
         return 2.0 * float(self.radius)
 
@@ -1162,6 +1210,19 @@ class GeoCircle(Circle):
         Returns
         -------
             The circle's circumference.
+
+        Examples
+        --------
+        .. manim:: GeoCircleCircumferenceScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoCircle
+
+           class GeoCircleCircumferenceScene(Scene):
+               def construct(self):
+                   circle = GeoCircle(radius=1.5, color=BLUE)
+                   self.add(circle)
         """
         return 2.0 * math.pi * float(self.radius)
 
@@ -1172,6 +1233,19 @@ class GeoCircle(Circle):
         Returns
         -------
             The circle's area.
+
+        Examples
+        --------
+        .. manim:: GeoCircleAreaScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoCircle
+
+           class GeoCircleAreaScene(Scene):
+               def construct(self):
+                   circle = GeoCircle(radius=1.5, color=BLUE)
+                   self.add(circle)
         """
         return math.pi * float(self.radius) ** 2
 
@@ -1188,6 +1262,23 @@ class GeoCircle(Circle):
         Returns
         -------
             The straight chord length between the two points.
+
+        Examples
+        --------
+        .. manim:: GeoCircleChordLengthScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoCircle
+
+           class GeoCircleChordLengthScene(Scene):
+               def construct(self):
+                   circle = GeoCircle(radius=1.5, color=BLUE)
+                   center = circle.get_center()
+                   p1 = center + circle.radius * RIGHT
+                   p2 = center + circle.radius * UP
+                   chord = Line(p1, p2, color=YELLOW)
+                   self.add(circle, chord)
         """
         delta = abs(angle_2 - angle_1)
         return 2.0 * float(self.radius) * abs(math.sin(delta / 2.0))
@@ -1204,6 +1295,23 @@ class GeoCircle(Circle):
         -------
             The chord's distance from the centre.  When ``chord_len`` exceeds
             the diameter the distance is clamped to zero.
+
+        Examples
+        --------
+        .. manim:: GeoCircleChordDistanceScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoCircle
+
+           class GeoCircleChordDistanceScene(Scene):
+               def construct(self):
+                   circle = GeoCircle(radius=1.5, color=BLUE)
+                   center = circle.get_center()
+                   p1 = center + circle.radius * RIGHT
+                   p2 = center + circle.radius * UP
+                   chord = Line(p1, p2, color=YELLOW)
+                   self.add(circle, chord)
         """
         squared = max(0.0, float(self.radius) ** 2 - (chord_len / 2.0) ** 2)
         return math.sqrt(squared)
@@ -1219,6 +1327,19 @@ class GeoCircle(Circle):
         Returns
         -------
             A :class:`~manim.mobject.geometry.line.Line` tangent to the circle.
+
+        Examples
+        --------
+        .. manim:: GeoCircleTangentAtScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoCircle
+
+           class GeoCircleTangentAtScene(Scene):
+               def construct(self):
+                   circle = GeoCircle(radius=1.5, color=BLUE)
+                   self.add(circle, circle.tangent_at(PI / 4))
         """
         center = self.get_center()
         radial = np.array([math.cos(angle), math.sin(angle), 0.0])
@@ -1257,6 +1378,19 @@ class GeoEllipse(Ellipse):
         Returns
         -------
             The semi-major axis length ``a``.
+
+        Examples
+        --------
+        .. manim:: GeoEllipseSemiMajorScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoEllipse
+
+           class GeoEllipseSemiMajorScene(Scene):
+               def construct(self):
+                   ellipse = GeoEllipse(width=4, height=2, color=BLUE)
+                   self.add(ellipse, Line(ellipse.get_left(), ellipse.get_right(), color=YELLOW))
         """
         return max(float(self.width), float(self.height)) / 2.0
 
@@ -1267,6 +1401,19 @@ class GeoEllipse(Ellipse):
         Returns
         -------
             The semi-minor axis length ``b``.
+
+        Examples
+        --------
+        .. manim:: GeoEllipseSemiMinorScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoEllipse
+
+           class GeoEllipseSemiMinorScene(Scene):
+               def construct(self):
+                   ellipse = GeoEllipse(width=4, height=2, color=BLUE)
+                   self.add(ellipse, Line(ellipse.get_top(), ellipse.get_bottom(), color=YELLOW))
         """
         return min(float(self.width), float(self.height)) / 2.0
 
@@ -1277,6 +1424,19 @@ class GeoEllipse(Ellipse):
         Returns
         -------
             The centre-to-focus distance :math:`c = \sqrt{a^2-b^2}`.
+
+        Examples
+        --------
+        .. manim:: GeoEllipseFocalDistanceScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoEllipse
+
+           class GeoEllipseFocalDistanceScene(Scene):
+               def construct(self):
+                   ellipse = GeoEllipse(width=4, height=2, color=BLUE)
+                   self.add(ellipse, VGroup(*[Dot(f, color=YELLOW) for f in ellipse.foci]))
         """
         return math.sqrt(max(0.0, self.semi_major**2 - self.semi_minor**2))
 
@@ -1287,6 +1447,19 @@ class GeoEllipse(Ellipse):
         Returns
         -------
             The eccentricity :math:`e = c/a`.
+
+        Examples
+        --------
+        .. manim:: GeoEllipseEccentricityScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoEllipse
+
+           class GeoEllipseEccentricityScene(Scene):
+               def construct(self):
+                   ellipse = GeoEllipse(width=4, height=2, color=BLUE)
+                   self.add(ellipse)
         """
         major = self.semi_major
         return self.focal_distance / major if major > _EPS else 0.0
@@ -1298,6 +1471,19 @@ class GeoEllipse(Ellipse):
         Returns
         -------
             The two focus points as 3-D arrays.
+
+        Examples
+        --------
+        .. manim:: GeoEllipseFociScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoEllipse
+
+           class GeoEllipseFociScene(Scene):
+               def construct(self):
+                   ellipse = GeoEllipse(width=4, height=2, color=BLUE)
+                   self.add(ellipse, VGroup(*[Dot(f, color=YELLOW) for f in ellipse.foci]))
         """
         center = self.get_center()
         focal = self.focal_distance
@@ -1318,6 +1504,19 @@ class GeoEllipse(Ellipse):
         Returns
         -------
             The ellipse area :math:`\pi a b`.
+
+        Examples
+        --------
+        .. manim:: GeoEllipseAreaScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoEllipse
+
+           class GeoEllipseAreaScene(Scene):
+               def construct(self):
+                   ellipse = GeoEllipse(width=4, height=2, color=BLUE)
+                   self.add(ellipse)
         """
         return math.pi * self.semi_major * self.semi_minor
 
@@ -1328,6 +1527,19 @@ class GeoEllipse(Ellipse):
         Returns
         -------
             The ellipse perimeter using Ramanujan's approximation.
+
+        Examples
+        --------
+        .. manim:: GeoEllipseCircumferenceApproxScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoEllipse
+
+           class GeoEllipseCircumferenceApproxScene(Scene):
+               def construct(self):
+                   ellipse = GeoEllipse(width=4, height=2, color=BLUE)
+                   self.add(ellipse)
         """
         a = self.semi_major
         b = self.semi_minor
@@ -1358,6 +1570,19 @@ class GeoArc(Arc):
         Returns
         -------
             The arc length :math:`r\theta`.
+
+        Examples
+        --------
+        .. manim:: GeoArcArcLengthScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoArc
+
+           class GeoArcArcLengthScene(Scene):
+               def construct(self):
+                   arc = GeoArc(radius=1.2, angle=1.0, color=BLUE)
+                   self.add(arc)
         """
         return float(self.radius) * float(self.angle)
 
@@ -1368,6 +1593,19 @@ class GeoArc(Arc):
         Returns
         -------
             The area of the full sector swept by the arc, :math:`\tfrac{1}{2} r^2 \theta`.
+
+        Examples
+        --------
+        .. manim:: GeoArcSectorAreaScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoArc
+
+           class GeoArcSectorAreaScene(Scene):
+               def construct(self):
+                   arc = GeoArc(radius=1.2, angle=1.0, color=BLUE)
+                   self.add(arc)
         """
         return 0.5 * float(self.radius) ** 2 * float(self.angle)
 
@@ -1378,6 +1616,19 @@ class GeoArc(Arc):
         Returns
         -------
             The circular segment area (sector minus triangle).
+
+        Examples
+        --------
+        .. manim:: GeoArcSegmentAreaScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoArc
+
+           class GeoArcSegmentAreaScene(Scene):
+               def construct(self):
+                   arc = GeoArc(radius=1.2, angle=1.0, color=BLUE)
+                   self.add(arc)
         """
         return self.sector_area - 0.5 * float(self.radius) ** 2 * math.sin(
             float(self.angle)
@@ -1408,6 +1659,19 @@ class GeoSector(Sector):
         Returns
         -------
             The outer arc length :math:`R\theta`.
+
+        Examples
+        --------
+        .. manim:: GeoSectorArcLengthScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoSector
+
+           class GeoSectorArcLengthScene(Scene):
+               def construct(self):
+                   sector = GeoSector(radius=1.3, angle=1.1, color=BLUE)
+                   self.add(sector)
         """
         return float(self.outer_radius) * float(self.angle)
 
@@ -1418,6 +1682,19 @@ class GeoSector(Sector):
         Returns
         -------
             The sector area :math:`\tfrac{1}{2} R^2 \theta`.
+
+        Examples
+        --------
+        .. manim:: GeoSectorAreaScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoSector
+
+           class GeoSectorAreaScene(Scene):
+               def construct(self):
+                   sector = GeoSector(radius=1.3, angle=1.1, color=BLUE)
+                   self.add(sector)
         """
         return 0.5 * float(self.outer_radius) ** 2 * float(self.angle)
 
@@ -1446,6 +1723,19 @@ class GeoAnnulus(Annulus):
         Returns
         -------
             The annulus area :math:`\pi(R^2-r^2)`.
+
+        Examples
+        --------
+        .. manim:: GeoAnnulusAreaScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoAnnulus
+
+           class GeoAnnulusAreaScene(Scene):
+               def construct(self):
+                   ring = GeoAnnulus(inner_radius=0.6, outer_radius=1.2, color=BLUE)
+                   self.add(ring)
         """
         return math.pi * (float(self.outer_radius) ** 2 - float(self.inner_radius) ** 2)
 
@@ -1474,6 +1764,19 @@ class GeoAnnularSector(AnnularSector):
         Returns
         -------
             The swept central angle in radians.
+
+        Examples
+        --------
+        .. manim:: GeoAnnularSectorCentralAngleScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoAnnularSector
+
+           class GeoAnnularSectorCentralAngleScene(Scene):
+               def construct(self):
+                   sector = GeoAnnularSector(inner_radius=0.6, outer_radius=1.2, angle=0.9, color=BLUE)
+                   self.add(sector)
         """
         return float(self.angle)
 
@@ -1484,6 +1787,19 @@ class GeoAnnularSector(AnnularSector):
         Returns
         -------
             The inner arc length :math:`r\theta`.
+
+        Examples
+        --------
+        .. manim:: GeoAnnularSectorInnerArcLengthScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoAnnularSector
+
+           class GeoAnnularSectorInnerArcLengthScene(Scene):
+               def construct(self):
+                   sector = GeoAnnularSector(inner_radius=0.6, outer_radius=1.2, angle=0.9, color=BLUE)
+                   self.add(sector)
         """
         return float(self.inner_radius) * float(self.angle)
 
@@ -1494,6 +1810,19 @@ class GeoAnnularSector(AnnularSector):
         Returns
         -------
             The outer arc length :math:`R\theta`.
+
+        Examples
+        --------
+        .. manim:: GeoAnnularSectorOuterArcLengthScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoAnnularSector
+
+           class GeoAnnularSectorOuterArcLengthScene(Scene):
+               def construct(self):
+                   sector = GeoAnnularSector(inner_radius=0.6, outer_radius=1.2, angle=0.9, color=BLUE)
+                   self.add(sector)
         """
         return float(self.outer_radius) * float(self.angle)
 
@@ -1504,6 +1833,19 @@ class GeoAnnularSector(AnnularSector):
         Returns
         -------
             The annular sector area :math:`\tfrac{1}{2}(R^2-r^2)\theta`.
+
+        Examples
+        --------
+        .. manim:: GeoAnnularSectorAreaScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoAnnularSector
+
+           class GeoAnnularSectorAreaScene(Scene):
+               def construct(self):
+                   sector = GeoAnnularSector(inner_radius=0.6, outer_radius=1.2, angle=0.9, color=BLUE)
+                   self.add(sector)
         """
         return (
             0.5
@@ -1598,6 +1940,19 @@ class GeoPolygon(Polygon):
         Returns
         -------
             The polygon vertices as an ``(N, 3)`` array.
+
+        Examples
+        --------
+        .. manim:: GeoPolygonVerticesScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoPolygon
+
+           class GeoPolygonVerticesScene(Scene):
+               def construct(self):
+                   polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0], color=BLUE)
+                   self.add(polygon, VGroup(*[Dot(v, color=YELLOW) for v in polygon.vertices]))
         """
         return np.asarray(self.get_vertices(), dtype=float)
 
@@ -1608,6 +1963,19 @@ class GeoPolygon(Polygon):
         Returns
         -------
             Length of every side, listed around the polygon.
+
+        Examples
+        --------
+        .. manim:: GeoPolygonSideLengthsScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoPolygon
+
+           class GeoPolygonSideLengthsScene(Scene):
+               def construct(self):
+                   polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0], color=BLUE)
+                   self.add(polygon)
         """
         return _side_lengths(self.vertices)
 
@@ -1618,6 +1986,19 @@ class GeoPolygon(Polygon):
         Returns
         -------
             The total perimeter.
+
+        Examples
+        --------
+        .. manim:: GeoPolygonPerimeterScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoPolygon
+
+           class GeoPolygonPerimeterScene(Scene):
+               def construct(self):
+                   polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0], color=BLUE)
+                   self.add(polygon)
         """
         return sum(self.side_lengths)
 
@@ -1628,6 +2009,19 @@ class GeoPolygon(Polygon):
         Returns
         -------
             The interior angles in radians, listed per vertex.
+
+        Examples
+        --------
+        .. manim:: GeoPolygonInteriorAnglesScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoPolygon
+
+           class GeoPolygonInteriorAnglesScene(Scene):
+               def construct(self):
+                   polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0], color=BLUE)
+                   self.add(polygon)
         """
         return _interior_angles(self.vertices)
 
@@ -1638,6 +2032,19 @@ class GeoPolygon(Polygon):
         Returns
         -------
             The shoelace polygon area.
+
+        Examples
+        --------
+        .. manim:: GeoPolygonAreaScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoPolygon
+
+           class GeoPolygonAreaScene(Scene):
+               def construct(self):
+                   polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0], color=BLUE)
+                   self.add(polygon)
         """
         return _polygon_area(self.vertices)
 
@@ -1648,14 +2055,25 @@ class GeoPolygon(Polygon):
         Returns
         -------
             Whether every turn has the same orientation (convex polygon).
+
+        Examples
+        --------
+        .. manim:: GeoPolygonIsConvexScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoPolygon
+
+           class GeoPolygonIsConvexScene(Scene):
+               def construct(self):
+                   polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0], color=BLUE)
+                   self.add(polygon)
         """
         return _is_convex(self.vertices)
 
 
 class GeoTriangle(Triangle):
     """A :class:`~manim.mobject.geometry.polygram.Triangle` with triangle centres and constructions.
-
-    .. doc-example-covers: medians, angle_bisectors, altitudes, perpendicular_bisectors, midsegment, circumcircle, incircle
 
     Examples
     --------
@@ -1678,6 +2096,19 @@ class GeoTriangle(Triangle):
         Returns
         -------
             The three vertices as a ``(3, 3)`` array.
+
+        Examples
+        --------
+        .. manim:: GeoTriangleVerticesScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoTriangle
+
+           class GeoTriangleVerticesScene(Scene):
+               def construct(self):
+                   triangle = GeoTriangle().scale(1.6)
+                   self.add(triangle, VGroup(*[Dot(v, color=YELLOW) for v in triangle.vertices]))
         """
         return np.asarray(self.get_vertices()[:3], dtype=float)
 
@@ -1688,6 +2119,19 @@ class GeoTriangle(Triangle):
         Returns
         -------
             Side lengths ``[|BC|, |CA|, |AB|]`` opposite vertices ``A, B, C``.
+
+        Examples
+        --------
+        .. manim:: GeoTriangleSideLengthsScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoTriangle
+
+           class GeoTriangleSideLengthsScene(Scene):
+               def construct(self):
+                   triangle = GeoTriangle().scale(1.6)
+                   self.add(triangle)
         """
         a, b, c = self.vertices
         return [_distance(b, c), _distance(c, a), _distance(a, b)]
@@ -1699,6 +2143,19 @@ class GeoTriangle(Triangle):
         Returns
         -------
             The triangle perimeter.
+
+        Examples
+        --------
+        .. manim:: GeoTrianglePerimeterScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoTriangle
+
+           class GeoTrianglePerimeterScene(Scene):
+               def construct(self):
+                   triangle = GeoTriangle().scale(1.6)
+                   self.add(triangle)
         """
         return sum(self.side_lengths)
 
@@ -1709,6 +2166,19 @@ class GeoTriangle(Triangle):
         Returns
         -------
             Interior angles ``[∠A, ∠B, ∠C]`` in radians.
+
+        Examples
+        --------
+        .. manim:: GeoTriangleAnglesScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoTriangle
+
+           class GeoTriangleAnglesScene(Scene):
+               def construct(self):
+                   triangle = GeoTriangle().scale(1.6)
+                   self.add(triangle)
         """
         side_bc, side_ca, side_ab = self.side_lengths
 
@@ -1733,6 +2203,19 @@ class GeoTriangle(Triangle):
         Returns
         -------
             The triangle area.
+
+        Examples
+        --------
+        .. manim:: GeoTriangleAreaScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoTriangle
+
+           class GeoTriangleAreaScene(Scene):
+               def construct(self):
+                   triangle = GeoTriangle().scale(1.6)
+                   self.add(triangle)
         """
         return _polygon_area(self.vertices)
 
@@ -1743,6 +2226,19 @@ class GeoTriangle(Triangle):
         Returns
         -------
             The centroid (intersection of the medians).
+
+        Examples
+        --------
+        .. manim:: GeoTriangleCentroidPointScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoTriangle
+
+           class GeoTriangleCentroidPointScene(Scene):
+               def construct(self):
+                   triangle = GeoTriangle().scale(1.6)
+                   self.add(triangle, Dot(triangle.centroid_point, color=YELLOW))
         """
         return _point3(self.vertices.mean(axis=0))
 
@@ -1753,6 +2249,19 @@ class GeoTriangle(Triangle):
         Returns
         -------
             The circumcentre (centre of the circumcircle).
+
+        Examples
+        --------
+        .. manim:: GeoTriangleCircumcenterScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoTriangle
+
+           class GeoTriangleCircumcenterScene(Scene):
+               def construct(self):
+                   triangle = GeoTriangle().scale(1.6)
+                   self.add(triangle, Dot(triangle.circumcenter, color=YELLOW))
         """
         a, b, c = self.vertices
         return _circumcenter(a, b, c)
@@ -1764,6 +2273,19 @@ class GeoTriangle(Triangle):
         Returns
         -------
             The incentre (centre of the incircle).
+
+        Examples
+        --------
+        .. manim:: GeoTriangleIncenterScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoTriangle
+
+           class GeoTriangleIncenterScene(Scene):
+               def construct(self):
+                   triangle = GeoTriangle().scale(1.6)
+                   self.add(triangle, Dot(triangle.incenter, color=YELLOW))
         """
         a, b, c = self.vertices
         side_bc, side_ca, side_ab = self.side_lengths
@@ -1777,6 +2299,19 @@ class GeoTriangle(Triangle):
         Returns
         -------
             The orthocentre (intersection of the altitudes).
+
+        Examples
+        --------
+        .. manim:: GeoTriangleOrthocenterScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoTriangle
+
+           class GeoTriangleOrthocenterScene(Scene):
+               def construct(self):
+                   triangle = GeoTriangle().scale(1.6)
+                   self.add(triangle, Dot(triangle.orthocenter, color=YELLOW))
         """
         return _point3(self.vertices.sum(axis=0) - 2.0 * self.circumcenter)
 
@@ -1832,6 +2367,19 @@ class GeoTriangle(Triangle):
         Returns
         -------
             The three medians joining each vertex to the opposite midpoint.
+
+        Examples
+        --------
+        .. manim:: GeoTriangleMediansScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoTriangle
+
+           class GeoTriangleMediansScene(Scene):
+               def construct(self):
+                   triangle = GeoTriangle().scale(1.6)
+                   self.add(triangle, triangle.medians)
         """
         return self._cevians("median")
 
@@ -1842,6 +2390,19 @@ class GeoTriangle(Triangle):
         Returns
         -------
             The three internal angle bisectors.
+
+        Examples
+        --------
+        .. manim:: GeoTriangleAngleBisectorsScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoTriangle
+
+           class GeoTriangleAngleBisectorsScene(Scene):
+               def construct(self):
+                   triangle = GeoTriangle().scale(1.6)
+                   self.add(triangle, triangle.angle_bisectors)
         """
         return self._cevians("bisector")
 
@@ -1852,6 +2413,19 @@ class GeoTriangle(Triangle):
         Returns
         -------
             The three altitudes from each vertex to the opposite side.
+
+        Examples
+        --------
+        .. manim:: GeoTriangleAltitudesScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoTriangle
+
+           class GeoTriangleAltitudesScene(Scene):
+               def construct(self):
+                   triangle = GeoTriangle().scale(1.6)
+                   self.add(triangle, triangle.altitudes)
         """
         return self._cevians("altitude")
 
@@ -1862,6 +2436,19 @@ class GeoTriangle(Triangle):
         Returns
         -------
             The three perpendicular bisectors of the sides.
+
+        Examples
+        --------
+        .. manim:: GeoTrianglePerpendicularBisectorsScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoTriangle
+
+           class GeoTrianglePerpendicularBisectorsScene(Scene):
+               def construct(self):
+                   triangle = GeoTriangle().scale(1.6)
+                   self.add(triangle, triangle.perpendicular_bisectors)
         """
         vertices = self.vertices
         group = VGroup()
@@ -1889,6 +2476,19 @@ class GeoTriangle(Triangle):
         Returns
         -------
             The three midsegments joining pairs of side midpoints.
+
+        Examples
+        --------
+        .. manim:: GeoTriangleMidsegmentScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoTriangle
+
+           class GeoTriangleMidsegmentScene(Scene):
+               def construct(self):
+                   triangle = GeoTriangle().scale(1.6)
+                   self.add(triangle, triangle.midsegment)
         """
         vertices = self.vertices
         midpoints = [
@@ -1914,6 +2514,19 @@ class GeoTriangle(Triangle):
         Returns
         -------
             The circumradius :math:`abc / (4\,\text{area})`.
+
+        Examples
+        --------
+        .. manim:: GeoTriangleCircumradiusScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoTriangle
+
+           class GeoTriangleCircumradiusScene(Scene):
+               def construct(self):
+                   triangle = GeoTriangle().scale(1.6)
+                   self.add(triangle, Dot(triangle.circumcenter, color=YELLOW))
         """
         side_bc, side_ca, side_ab = self.side_lengths
         area = self.area
@@ -1926,6 +2539,19 @@ class GeoTriangle(Triangle):
         Returns
         -------
             The circle through all three vertices.
+
+        Examples
+        --------
+        .. manim:: GeoTriangleCircumcircleScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoTriangle
+
+           class GeoTriangleCircumcircleScene(Scene):
+               def construct(self):
+                   triangle = GeoTriangle().scale(1.6)
+                   self.add(triangle, triangle.circumcircle)
         """
         circle = Circle(
             radius=self.circumradius,
@@ -1941,6 +2567,19 @@ class GeoTriangle(Triangle):
         Returns
         -------
             The inradius :math:`2\,\text{area} / \text{perimeter}`.
+
+        Examples
+        --------
+        .. manim:: GeoTriangleInradiusScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoTriangle
+
+           class GeoTriangleInradiusScene(Scene):
+               def construct(self):
+                   triangle = GeoTriangle().scale(1.6)
+                   self.add(triangle, Dot(triangle.incenter, color=YELLOW))
         """
         return 2.0 * self.area / self.perimeter if self.perimeter > _EPS else 0.0
 
@@ -1951,6 +2590,19 @@ class GeoTriangle(Triangle):
         Returns
         -------
             The circle tangent to all three sides.
+
+        Examples
+        --------
+        .. manim:: GeoTriangleIncircleScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoTriangle
+
+           class GeoTriangleIncircleScene(Scene):
+               def construct(self):
+                   triangle = GeoTriangle().scale(1.6)
+                   self.add(triangle, triangle.incircle)
         """
         circle = Circle(
             radius=self.inradius,
@@ -1966,6 +2618,19 @@ class GeoTriangle(Triangle):
         Returns
         -------
             Classification such as ``acute scalene`` or ``right isosceles``.
+
+        Examples
+        --------
+        .. manim:: GeoTriangleShapeKindScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoTriangle
+
+           class GeoTriangleShapeKindScene(Scene):
+               def construct(self):
+                   triangle = GeoTriangle().scale(1.6)
+                   self.add(triangle)
         """
         largest_angle = max(self.angles)
         if largest_angle > math.pi / 2.0 + _EPS:
@@ -2009,6 +2674,19 @@ class GeoRegularPolygon(RegularPolygon):
         Returns
         -------
             The polygon vertices as an ``(N, 3)`` array.
+
+        Examples
+        --------
+        .. manim:: GeoRegularPolygonVerticesScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoRegularPolygon
+
+           class GeoRegularPolygonVerticesScene(Scene):
+               def construct(self):
+                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)
+                   self.add(polygon, VGroup(*[Dot(v, color=YELLOW) for v in polygon.vertices]))
         """
         return np.asarray(self.get_vertices(), dtype=float)
 
@@ -2019,6 +2697,19 @@ class GeoRegularPolygon(RegularPolygon):
         Returns
         -------
             Distance from the centre to a vertex.
+
+        Examples
+        --------
+        .. manim:: GeoRegularPolygonCircumradiusScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoRegularPolygon
+
+           class GeoRegularPolygonCircumradiusScene(Scene):
+               def construct(self):
+                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)
+                   self.add(polygon, Line(polygon.get_center(), polygon.vertices[0], color=YELLOW))
         """
         center = self.get_center()
         return float(np.linalg.norm(self.vertices[0] - center))
@@ -2030,6 +2721,19 @@ class GeoRegularPolygon(RegularPolygon):
         Returns
         -------
             The apothem (distance from the centre to a side).
+
+        Examples
+        --------
+        .. manim:: GeoRegularPolygonInradiusScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoRegularPolygon
+
+           class GeoRegularPolygonInradiusScene(Scene):
+               def construct(self):
+                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)
+                   self.add(polygon, Line(polygon.get_center(), (polygon.vertices[0] + polygon.vertices[1]) / 2, color=YELLOW))
         """
         count = len(self.vertices)
         return self.circumradius * math.cos(math.pi / count)
@@ -2041,6 +2745,19 @@ class GeoRegularPolygon(RegularPolygon):
         Returns
         -------
             Length of one side.
+
+        Examples
+        --------
+        .. manim:: GeoRegularPolygonSideLengthScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoRegularPolygon
+
+           class GeoRegularPolygonSideLengthScene(Scene):
+               def construct(self):
+                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)
+                   self.add(polygon, Line(polygon.vertices[0], polygon.vertices[1], color=YELLOW))
         """
         count = len(self.vertices)
         return 2.0 * self.circumradius * math.sin(math.pi / count)
@@ -2052,6 +2769,19 @@ class GeoRegularPolygon(RegularPolygon):
         Returns
         -------
             The interior angle in radians, :math:`(n-2)\pi/n`.
+
+        Examples
+        --------
+        .. manim:: GeoRegularPolygonInteriorAngleScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoRegularPolygon
+
+           class GeoRegularPolygonInteriorAngleScene(Scene):
+               def construct(self):
+                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)
+                   self.add(polygon)
         """
         count = len(self.vertices)
         return (count - 2.0) * math.pi / count
@@ -2063,6 +2793,19 @@ class GeoRegularPolygon(RegularPolygon):
         Returns
         -------
             The exterior angle in radians, :math:`2\pi/n`.
+
+        Examples
+        --------
+        .. manim:: GeoRegularPolygonExteriorAngleScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoRegularPolygon
+
+           class GeoRegularPolygonExteriorAngleScene(Scene):
+               def construct(self):
+                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)
+                   self.add(polygon)
         """
         return 2.0 * math.pi / len(self.vertices)
 
@@ -2073,6 +2816,19 @@ class GeoRegularPolygon(RegularPolygon):
         Returns
         -------
             The angle subtended by one side at the centre, :math:`2\pi/n`.
+
+        Examples
+        --------
+        .. manim:: GeoRegularPolygonCentralAngleScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoRegularPolygon
+
+           class GeoRegularPolygonCentralAngleScene(Scene):
+               def construct(self):
+                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)
+                   self.add(polygon, VGroup(Line(polygon.get_center(), polygon.vertices[0], color=YELLOW), Line(polygon.get_center(), polygon.vertices[1], color=YELLOW)))
         """
         return self.exterior_angle
 
@@ -2083,6 +2839,19 @@ class GeoRegularPolygon(RegularPolygon):
         Returns
         -------
             Number of diagonals ``n(n - 3) / 2``.
+
+        Examples
+        --------
+        .. manim:: GeoRegularPolygonDiagonalCountScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoRegularPolygon
+
+           class GeoRegularPolygonDiagonalCountScene(Scene):
+               def construct(self):
+                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)
+                   self.add(polygon)
         """
         count = len(self.vertices)
         return count * (count - 3) // 2
@@ -2094,6 +2863,19 @@ class GeoRegularPolygon(RegularPolygon):
         Returns
         -------
             Distinct diagonal lengths, ordered by their skip count.
+
+        Examples
+        --------
+        .. manim:: GeoRegularPolygonDiagonalLengthsScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoRegularPolygon
+
+           class GeoRegularPolygonDiagonalLengthsScene(Scene):
+               def construct(self):
+                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)
+                   self.add(polygon)
         """
         count = len(self.vertices)
         radius = self.circumradius
@@ -2109,6 +2891,19 @@ class GeoRegularPolygon(RegularPolygon):
         Returns
         -------
             The regular-polygon area, :math:`\tfrac{1}{2} n R^2 \sin(2\pi/n)`.
+
+        Examples
+        --------
+        .. manim:: GeoRegularPolygonAreaScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoRegularPolygon
+
+           class GeoRegularPolygonAreaScene(Scene):
+               def construct(self):
+                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)
+                   self.add(polygon)
         """
         count = len(self.vertices)
         return 0.5 * count * self.circumradius**2 * math.sin(2.0 * math.pi / count)
@@ -2138,6 +2933,19 @@ class GeoRectangle(Rectangle):
         Returns
         -------
             Length of a diagonal.
+
+        Examples
+        --------
+        .. manim:: GeoRectangleDiagonalLengthScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoRectangle
+
+           class GeoRectangleDiagonalLengthScene(Scene):
+               def construct(self):
+                   rectangle = GeoRectangle(width=3, height=1.5, color=BLUE)
+                   self.add(rectangle, Line(rectangle.get_corner(UL), rectangle.get_corner(DR), color=YELLOW))
         """
         return math.sqrt(float(self.width) ** 2 + float(self.height) ** 2)
 
@@ -2148,6 +2956,19 @@ class GeoRectangle(Rectangle):
         Returns
         -------
             The acute angle between the two diagonals, in radians.
+
+        Examples
+        --------
+        .. manim:: GeoRectangleDiagonalAngleScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoRectangle
+
+           class GeoRectangleDiagonalAngleScene(Scene):
+               def construct(self):
+                   rectangle = GeoRectangle(width=3, height=1.5, color=BLUE)
+                   self.add(rectangle, VGroup(Line(rectangle.get_corner(UL), rectangle.get_corner(DR), color=YELLOW), Line(rectangle.get_corner(UR), rectangle.get_corner(DL), color=YELLOW)))
         """
         long_side = max(float(self.width), float(self.height))
         short_side = min(float(self.width), float(self.height))
@@ -2160,6 +2981,19 @@ class GeoRectangle(Rectangle):
         Returns
         -------
             The rectangle area.
+
+        Examples
+        --------
+        .. manim:: GeoRectangleAreaScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoRectangle
+
+           class GeoRectangleAreaScene(Scene):
+               def construct(self):
+                   rectangle = GeoRectangle(width=3, height=1.5, color=BLUE)
+                   self.add(rectangle)
         """
         return float(self.width) * float(self.height)
 
@@ -2206,6 +3040,19 @@ class GeoAngle(Angle):
         Returns
         -------
             The actual angle measure in radians.
+
+        Examples
+        --------
+        .. manim:: GeoAngleMeasureScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoAngle
+
+           class GeoAngleMeasureScene(Scene):
+               def construct(self):
+                   angle = GeoAngle(Line(ORIGIN, RIGHT), Line(ORIGIN, UP), color=BLUE)
+                   self.add(angle)
         """
         return float(self.get_value())
 
@@ -2216,6 +3063,19 @@ class GeoAngle(Angle):
         Returns
         -------
             The supplementary angle :math:`\pi - \text{measure}`.
+
+        Examples
+        --------
+        .. manim:: GeoAngleSupplementScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoAngle
+
+           class GeoAngleSupplementScene(Scene):
+               def construct(self):
+                   angle = GeoAngle(Line(ORIGIN, RIGHT), Line(ORIGIN, UP), color=BLUE)
+                   self.add(angle)
         """
         return math.pi - self.measure
 
@@ -2226,5 +3086,18 @@ class GeoAngle(Angle):
         Returns
         -------
             The complementary angle :math:`\pi/2 - \text{measure}`.
+
+        Examples
+        --------
+        .. manim:: GeoAngleComplementScene
+           :save_last_frame:
+
+           from manim import *
+           from manim_extensions import GeoAngle
+
+           class GeoAngleComplementScene(Scene):
+               def construct(self):
+                   angle = GeoAngle(Line(ORIGIN, RIGHT), Line(ORIGIN, UP), color=BLUE)
+                   self.add(angle)
         """
         return math.pi / 2.0 - self.measure
