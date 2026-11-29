@@ -1088,8 +1088,9 @@ class GeoLine(Line):
 
            class GeoLineMidpointScene(Scene):
                def construct(self):
-                   line = GeoLine(LEFT * 2, RIGHT * 2, color=BLUE)
-                   self.add(line, Dot(line.midpoint, color=YELLOW))
+                   line = GeoLine(LEFT * 2.5, RIGHT * 2.5, color=BLUE)
+                   tick = Line(line.midpoint + UP * 1.2, line.midpoint + DOWN * 1.2, color=YELLOW)
+                   self.add(line, tick, Dot(line.midpoint, color=YELLOW))
         """
         return _point3((self.get_start() + self.get_end()) / 2.0)
 
@@ -1115,8 +1116,9 @@ class GeoLine(Line):
 
            class GeoLineDivisionPointsScene(Scene):
                def construct(self):
-                   line = GeoLine(LEFT * 2, RIGHT * 2, color=BLUE)
-                   self.add(line, VGroup(*[Dot(p, color=YELLOW) for p in line.division_points(4)]))
+                   line = GeoLine(LEFT * 2.5, RIGHT * 2.5, color=BLUE)
+                   tick = Line(line.midpoint + UP * 1.2, line.midpoint + DOWN * 1.2, color=YELLOW)
+                   self.add(line, tick, VGroup(*[Dot(p, color=YELLOW) for p in line.division_points(4)]))
         """
         if n < 2:
             return []
@@ -1147,7 +1149,7 @@ class GeoLine(Line):
 
            class GeoLinePerpendicularAtScene(Scene):
                def construct(self):
-                   line = GeoLine(LEFT * 2, RIGHT * 2, color=BLUE)
+                   line = GeoLine(LEFT * 2.5, RIGHT * 2.5, color=BLUE)
                    self.add(line, line.perpendicular_at(line.midpoint))
         """
         anchor = _point3(point)
@@ -1559,7 +1561,8 @@ class GeoArc(Arc):
 
        class GeoArcScene(Scene):
            def construct(self):
-               arc = GeoArc(radius=1.2, angle=1.0, color=BLUE)
+               arc = GeoArc(radius=2.0, angle=1.4, color=BLUE)
+               arc.scale(2.6)
                self.add(arc)
     """
 
@@ -1581,7 +1584,8 @@ class GeoArc(Arc):
 
            class GeoArcArcLengthScene(Scene):
                def construct(self):
-                   arc = GeoArc(radius=1.2, angle=1.0, color=BLUE)
+                   arc = GeoArc(radius=2.0, angle=1.4, color=BLUE)
+                   arc.scale(2.6)
                    self.add(arc)
         """
         return float(self.radius) * float(self.angle)
@@ -1604,7 +1608,8 @@ class GeoArc(Arc):
 
            class GeoArcSectorAreaScene(Scene):
                def construct(self):
-                   arc = GeoArc(radius=1.2, angle=1.0, color=BLUE)
+                   arc = GeoArc(radius=2.0, angle=1.4, color=BLUE)
+                   arc.scale(2.6)
                    self.add(arc)
         """
         return 0.5 * float(self.radius) ** 2 * float(self.angle)
@@ -1627,7 +1632,8 @@ class GeoArc(Arc):
 
            class GeoArcSegmentAreaScene(Scene):
                def construct(self):
-                   arc = GeoArc(radius=1.2, angle=1.0, color=BLUE)
+                   arc = GeoArc(radius=2.0, angle=1.4, color=BLUE)
+                   arc.scale(2.6)
                    self.add(arc)
         """
         return self.sector_area - 0.5 * float(self.radius) ** 2 * math.sin(
@@ -1648,7 +1654,8 @@ class GeoSector(Sector):
 
        class GeoSectorScene(Scene):
            def construct(self):
-               sector = GeoSector(radius=1.3, angle=1.1, color=BLUE)
+               sector = GeoSector(radius=1.4, angle=1.2, color=BLUE)
+               sector.scale(1.9)
                self.add(sector)
     """
 
@@ -1670,7 +1677,8 @@ class GeoSector(Sector):
 
            class GeoSectorArcLengthScene(Scene):
                def construct(self):
-                   sector = GeoSector(radius=1.3, angle=1.1, color=BLUE)
+                   sector = GeoSector(radius=1.4, angle=1.2, color=BLUE)
+                   sector.scale(1.9)
                    self.add(sector)
         """
         return float(self.outer_radius) * float(self.angle)
@@ -1693,7 +1701,8 @@ class GeoSector(Sector):
 
            class GeoSectorAreaScene(Scene):
                def construct(self):
-                   sector = GeoSector(radius=1.3, angle=1.1, color=BLUE)
+                   sector = GeoSector(radius=1.4, angle=1.2, color=BLUE)
+                   sector.scale(1.9)
                    self.add(sector)
         """
         return 0.5 * float(self.outer_radius) ** 2 * float(self.angle)
@@ -1753,7 +1762,8 @@ class GeoAnnularSector(AnnularSector):
 
        class GeoAnnularSectorScene(Scene):
            def construct(self):
-               sector = GeoAnnularSector(inner_radius=0.6, outer_radius=1.2, angle=0.9, color=BLUE)
+               sector = GeoAnnularSector(inner_radius=0.7, outer_radius=1.4, angle=1.0, color=BLUE)
+               sector.scale(2.4)
                self.add(sector)
     """
 
@@ -1775,7 +1785,8 @@ class GeoAnnularSector(AnnularSector):
 
            class GeoAnnularSectorCentralAngleScene(Scene):
                def construct(self):
-                   sector = GeoAnnularSector(inner_radius=0.6, outer_radius=1.2, angle=0.9, color=BLUE)
+                   sector = GeoAnnularSector(inner_radius=0.7, outer_radius=1.4, angle=1.0, color=BLUE)
+                   sector.scale(2.4)
                    self.add(sector)
         """
         return float(self.angle)
@@ -1798,7 +1809,8 @@ class GeoAnnularSector(AnnularSector):
 
            class GeoAnnularSectorInnerArcLengthScene(Scene):
                def construct(self):
-                   sector = GeoAnnularSector(inner_radius=0.6, outer_radius=1.2, angle=0.9, color=BLUE)
+                   sector = GeoAnnularSector(inner_radius=0.7, outer_radius=1.4, angle=1.0, color=BLUE)
+                   sector.scale(2.4)
                    self.add(sector)
         """
         return float(self.inner_radius) * float(self.angle)
@@ -1821,7 +1833,8 @@ class GeoAnnularSector(AnnularSector):
 
            class GeoAnnularSectorOuterArcLengthScene(Scene):
                def construct(self):
-                   sector = GeoAnnularSector(inner_radius=0.6, outer_radius=1.2, angle=0.9, color=BLUE)
+                   sector = GeoAnnularSector(inner_radius=0.7, outer_radius=1.4, angle=1.0, color=BLUE)
+                   sector.scale(2.4)
                    self.add(sector)
         """
         return float(self.outer_radius) * float(self.angle)
@@ -1844,7 +1857,8 @@ class GeoAnnularSector(AnnularSector):
 
            class GeoAnnularSectorAreaScene(Scene):
                def construct(self):
-                   sector = GeoAnnularSector(inner_radius=0.6, outer_radius=1.2, angle=0.9, color=BLUE)
+                   sector = GeoAnnularSector(inner_radius=0.7, outer_radius=1.4, angle=1.0, color=BLUE)
+                   sector.scale(2.4)
                    self.add(sector)
         """
         return (
@@ -2922,7 +2936,8 @@ class GeoRectangle(Rectangle):
 
        class GeoRectangleScene(Scene):
            def construct(self):
-               rectangle = GeoRectangle(width=3, height=1.5, color=BLUE)
+               rectangle = GeoRectangle(width=3.4, height=1.8, color=BLUE)
+               rectangle.scale(1.25)
                self.add(rectangle)
     """
 
@@ -2944,7 +2959,8 @@ class GeoRectangle(Rectangle):
 
            class GeoRectangleDiagonalLengthScene(Scene):
                def construct(self):
-                   rectangle = GeoRectangle(width=3, height=1.5, color=BLUE)
+                   rectangle = GeoRectangle(width=3.4, height=1.8, color=BLUE)
+                   rectangle.scale(1.25)
                    self.add(rectangle, Line(rectangle.get_corner(UL), rectangle.get_corner(DR), color=YELLOW))
         """
         return math.sqrt(float(self.width) ** 2 + float(self.height) ** 2)
@@ -2967,7 +2983,8 @@ class GeoRectangle(Rectangle):
 
            class GeoRectangleDiagonalAngleScene(Scene):
                def construct(self):
-                   rectangle = GeoRectangle(width=3, height=1.5, color=BLUE)
+                   rectangle = GeoRectangle(width=3.4, height=1.8, color=BLUE)
+                   rectangle.scale(1.25)
                    self.add(rectangle, VGroup(Line(rectangle.get_corner(UL), rectangle.get_corner(DR), color=YELLOW), Line(rectangle.get_corner(UR), rectangle.get_corner(DL), color=YELLOW)))
         """
         long_side = max(float(self.width), float(self.height))
@@ -2992,7 +3009,8 @@ class GeoRectangle(Rectangle):
 
            class GeoRectangleAreaScene(Scene):
                def construct(self):
-                   rectangle = GeoRectangle(width=3, height=1.5, color=BLUE)
+                   rectangle = GeoRectangle(width=3.4, height=1.8, color=BLUE)
+                   rectangle.scale(1.25)
                    self.add(rectangle)
         """
         return float(self.width) * float(self.height)
@@ -3011,7 +3029,8 @@ class GeoSquare(Square, GeoRectangle):
 
        class GeoSquareScene(Scene):
            def construct(self):
-               square = GeoSquare(side_length=1.8, color=BLUE)
+               square = GeoSquare(side_length=2.0, color=BLUE)
+               square.scale(1.6)
                self.add(square)
     """
 
@@ -3029,7 +3048,8 @@ class GeoAngle(Angle):
 
        class GeoAngleScene(Scene):
            def construct(self):
-               angle = GeoAngle(Line(ORIGIN, RIGHT), Line(ORIGIN, UP), color=BLUE)
+               angle = GeoAngle(Line(ORIGIN, RIGHT * 2), Line(ORIGIN, UP * 2), color=BLUE)
+               angle.scale(5.0)
                self.add(angle)
     """
 
@@ -3051,7 +3071,8 @@ class GeoAngle(Angle):
 
            class GeoAngleMeasureScene(Scene):
                def construct(self):
-                   angle = GeoAngle(Line(ORIGIN, RIGHT), Line(ORIGIN, UP), color=BLUE)
+                   angle = GeoAngle(Line(ORIGIN, RIGHT * 2), Line(ORIGIN, UP * 2), color=BLUE)
+                   angle.scale(5.0)
                    self.add(angle)
         """
         return float(self.get_value())
@@ -3074,7 +3095,8 @@ class GeoAngle(Angle):
 
            class GeoAngleSupplementScene(Scene):
                def construct(self):
-                   angle = GeoAngle(Line(ORIGIN, RIGHT), Line(ORIGIN, UP), color=BLUE)
+                   angle = GeoAngle(Line(ORIGIN, RIGHT * 2), Line(ORIGIN, UP * 2), color=BLUE)
+                   angle.scale(5.0)
                    self.add(angle)
         """
         return math.pi - self.measure
@@ -3097,7 +3119,8 @@ class GeoAngle(Angle):
 
            class GeoAngleComplementScene(Scene):
                def construct(self):
-                   angle = GeoAngle(Line(ORIGIN, RIGHT), Line(ORIGIN, UP), color=BLUE)
+                   angle = GeoAngle(Line(ORIGIN, RIGHT * 2), Line(ORIGIN, UP * 2), color=BLUE)
+                   angle.scale(5.0)
                    self.add(angle)
         """
         return math.pi / 2.0 - self.measure
