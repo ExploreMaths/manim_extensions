@@ -46,7 +46,7 @@ Usage
 Build an indexed array and animate a change on one slot.
 
 .. manim:: ArrayScene
-   :ref_classes: Array Node
+   :ref_classes: Array manim_extensions.algorithm.node.Node
 
    from manim import *
    from manim_extensions.algorithm import Array, Node

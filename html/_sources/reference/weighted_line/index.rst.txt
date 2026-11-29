@@ -125,3 +125,18 @@ The upstream ``examples/`` folder contains more scenes using the plugin with
 different undirected and directed graphs, showing how to configure the weight
 label and its background.
 
+Classes
+-------
+
+.. autosummary::
+   :nosignatures:
+
+   ~WeightedLine
+
+.. toctree::
+   :hidden:
+   :maxdepth: 1
+
+   WeightedLine
+
+

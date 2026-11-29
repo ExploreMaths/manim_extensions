@@ -14,7 +14,7 @@ Create an involute gear by tooth count and module.
 
 .. manim:: GearScene
    :save_last_frame:
-   :ref_classes: Gear
+   :ref_classes: manim_extensions.gearbox.gear_mobjects.gear_mobject.Gear
 
    from manim import *
    from manim_extensions.gearbox.gear_mobjects import Gear

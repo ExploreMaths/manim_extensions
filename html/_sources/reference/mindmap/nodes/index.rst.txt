@@ -14,7 +14,7 @@ Each node holds the label, border, and connector used by a mind map.
 
 .. manim:: NodeTree
    :save_last_frame:
-   :ref_classes: Node
+   :ref_classes: manim_extensions.mindmap.nodes.node.Node
 
    from manim import *
    from manim_extensions.mindmap import Node
