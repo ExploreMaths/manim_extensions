@@ -12,7 +12,7 @@ Classes
 .. autosummary::
    :nosignatures:
 
-   ~Gear
+   ~manim_extensions.pymunk.custom_mobjects.gear.Gear
 
 .. toctree::
    :hidden:

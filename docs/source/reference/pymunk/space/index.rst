@@ -12,7 +12,7 @@ Usage
 Create a physics space and run it inside a scene.
 
 .. manim:: SpaceSceneUsage
-   :ref_classes: SpaceScene VSpace
+   :ref_classes: manim_extensions.pymunk.space.SpaceScene.SpaceScene VSpace
 
    from manim import *
    from manim_extensions.pymunk import *
@@ -46,7 +46,7 @@ Modules
 .. autosummary::
    :nosignatures:
 
-   ~SpaceScene
+   ~manim_extensions.pymunk.space.SpaceScene.SpaceScene
    ~VSpace
 
 .. toctree::

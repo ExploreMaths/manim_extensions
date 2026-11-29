@@ -14,7 +14,7 @@ Classes
    :nosignatures:
 
    ~Circuit
-   ~Node
+   ~manim_extensions.circuit.utils.Node
    ~Source
 
 Functions

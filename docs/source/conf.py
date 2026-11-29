@@ -8,6 +8,7 @@ import ast
 import importlib
 import inspect
 import os
+import re
 import sys
 
 # -- Path setup --------------------------------------------------------------
@@ -831,6 +832,45 @@ def _drop_inherited_instance_docstring(app, what, name, obj, options, lines):
 # rather than the private API a reader is after, so skip them explicitly.
 _INTERNAL_ATTRIBUTES = {"_abc_impl", "_original__init__"}
 
+# Attributes already documented by a numpydoc ``Attributes`` section.
+# ``napoleon_use_ivar`` is off, so napoleon renders that section as explicit
+# ``.. attribute::`` directives; autodoc's ``members`` then documents the same
+# annotated class attribute a second time and Sphinx reports ``duplicate
+# object description``.  The names collected from the class docstring let the
+# redundant member be skipped in favour of the documented directive.
+_ATTRIBUTE_DIRECTIVE = re.compile(r"^\.\. attribute:: (\S+)$", re.MULTILINE)
+_DOCUMENTED_ATTRIBUTES: dict[str, set[str]] = {}
+_CURRENT_CLASS = {"name": ""}
+
+
+def _record_documented_attributes(app, what, name, obj, options, lines):
+    """Remember which attributes each class docstring documents.
+
+    ``autodoc-skip-member`` only receives the bare member name, so the owner
+    class is tracked from the docstrings autodoc processes just before it
+    filters the members: a class docstring names the class itself, a member
+    docstring carries its dotted path.
+    """
+    if what != "class":
+        if "." in name:
+            _CURRENT_CLASS["name"] = name.rpartition(".")[0]
+        return
+    documented = set(_ATTRIBUTE_DIRECTIVE.findall("\n".join(lines)))
+    _CURRENT_CLASS["name"] = name
+    if documented:
+        _DOCUMENTED_ATTRIBUTES[name] = documented
+
+
+def _is_documented_attribute(name):
+    """Return whether *name* is covered by an ``Attributes`` section."""
+    documented = _DOCUMENTED_ATTRIBUTES.get(_CURRENT_CLASS["name"], set())
+    if name in documented:
+        return True
+    # Private names may arrive name-mangled (``_MArray__mob_arr``).
+    if "__" in name[1:]:
+        return "__" + name.split("__", 1)[1] in documented
+    return False
+
 
 def _skip_internal_autodoc_member(app, what, name, obj, skip, options):
     """Skip special members and autodoc bookkeeping in private-members mode."""
@@ -846,6 +886,13 @@ def _skip_internal_autodoc_member(app, what, name, obj, skip, options):
         return True
     if short.startswith("__") and short.endswith("__"):
         return True
+    # The class docstring's Attributes section already registers this entry
+    # (with its description); documenting it again as a member would create a
+    # second target for the same name.  Callables and nested classes keep
+    # their own entry even when a same-named attribute is documented.
+    if not isinstance(obj, type) and not inspect.isroutine(obj):
+        if _is_documented_attribute(short):
+            return True
     return None
 
 
@@ -904,5 +951,12 @@ def setup(app):
         "autodoc-process-docstring",
         _drop_inherited_instance_docstring,
         priority=0,
+    )
+    # Run after napoleon (default priority 500) so the Attributes section has
+    # already become explicit ``.. attribute::`` directives.
+    app.connect(
+        "autodoc-process-docstring",
+        _record_documented_attributes,
+        priority=600,
     )
     app.connect("autodoc-skip-member", _skip_internal_autodoc_member)

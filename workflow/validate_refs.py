@@ -25,7 +25,18 @@ Scans .py and .rst files for three categories of problems:
                    plain code span.  Disambiguate by writing an explicit
                    role with the full module path (``:class:`~...``).
 
-5. unlinked_classes - plain words in prose that are project class names
+5. ambiguous_refs - cross-references whose target has no module path and
+                   matches several project classes.  Covers
+                   ``:class:`~.Gear``` style roles, the ``:ref_classes:``
+                   (and ``ref_modules`` / ``ref_functions`` / ``ref_methods``)
+                   options of the ``manim`` directive, and ``autosummary``
+                   entries such as ``~Gear``.  Every one of them is emitted
+                   as an unqualified name, so Sphinx renders the name as a
+                   plain code span with no link.  Spell the class out
+                   (``~manim_extensions.pymunk.custom_mobjects.gear.Gear``)
+                   to pin the target.
+
+6. unlinked_classes - plain words in prose that are project class names
                    (or their plural, ``+s``) and are NOT written as a
                    cross-reference.  E.g. a docstring sentence saying
                    ``MCAtoms`` instead of :class:`~...MCAtom`.
@@ -474,6 +485,103 @@ def _find_ambiguous_classes(
 
 
 # ---------------------------------------------------------------------------
+# 5b. Ambiguous cross-reference targets
+# ---------------------------------------------------------------------------
+
+
+AMBIGUOUS_OPTION = re.compile(r":ref_(?:classes|modules|functions|methods):\s*(.*)$")
+AUTOSUMMARY_START = re.compile(r"[ \t]*\.\.[ \t]+autosummary::[ \t]*$")
+
+
+def _unqualified(target: str) -> str | None:
+    """Return the bare name when *target* has no usable module path.
+
+    ``~.Node`` / ``~Node`` / ``Node`` all let Sphinx search every object
+    whose name ends with ``Node``; a fully qualified ``~a.b.Node``
+    pins one target and is not reported.
+    """
+    name = target.strip()
+    if name.startswith("~"):
+        name = name[1:]
+    if name.startswith("."):
+        return name[1:]
+    if "." in name or not name:
+        return None
+    return name
+
+
+def _find_ambiguous_refs(
+    filepath: Path, ambiguous_classes: dict[str, list[str]]
+) -> list[dict]:
+    """Return cross-reference targets that cannot resolve to one object.
+
+    Three spellings reach Sphinx with an unqualified name and therefore
+    match every same-named class: Python-domain roles written as
+    ``:class:`~.Gear```, the ``:ref_classes:``-style options of the
+    ``manim`` directive, and ``autosummary`` entries such as ``~Gear``.
+    Sphinx renders each of them as a code span without a link, so the
+    page shows the class name but the reader cannot follow it.
+    """
+    results: list[dict] = []
+    indent: int | None = None
+    with open(filepath, "r", encoding="utf-8", errors="replace") as f:
+        for lineno, line in enumerate(f, 1):
+            stripped = line.strip()
+
+            # autosummary entries live indented under the directive.
+            if indent is None and AUTOSUMMARY_START.match(line):
+                indent = len(line) - len(line.lstrip())
+                continue
+            if indent is not None:
+                current = len(line) - len(line.lstrip())
+                if not stripped:
+                    continue
+                if current <= indent:
+                    indent = None
+                elif not stripped.startswith(":"):
+                    entry = stripped
+                    name = entry[1:] if entry.startswith("~") else entry
+                    if name in ambiguous_classes:
+                        results.append(
+                            {
+                                "lineno": lineno,
+                                "kind": "autosummary",
+                                "code": entry,
+                                "targets": ambiguous_classes[name],
+                            }
+                        )
+                    continue
+
+            option = AMBIGUOUS_OPTION.search(line)
+            if option:
+                for token in option.group(1).split():
+                    name = _unqualified(token)
+                    if name in ambiguous_classes:
+                        results.append(
+                            {
+                                "lineno": lineno,
+                                "kind": "manim-option",
+                                "code": token,
+                                "targets": ambiguous_classes[name],
+                            }
+                        )
+                continue
+
+            for m in REF_PATTERN.finditer(line):
+                name = _unqualified(_role_target(m.group(2)))
+                if name in ambiguous_classes:
+                    results.append(
+                        {
+                            "lineno": lineno,
+                            "kind": "role",
+                            "code": m.group(0),
+                            "targets": ambiguous_classes[name],
+                        }
+                    )
+    return results
+
+
+# ---------------------------------------------------------------------------
 # 6. Unlinked class-name detection (plain prose words)
 # ---------------------------------------------------------------------------
 
@@ -717,6 +825,7 @@ def main() -> int:
     short_xrefs: list[dict] = []
     inline_code: list[dict] = []
     ambiguous: list[dict] = []
+    ambiguous_refs: list[dict] = []
     unlinked: list[dict] = []
 
     py_files = list(SRC.rglob("*.py"))
@@ -763,6 +872,10 @@ def main() -> int:
         for item in _find_ambiguous_classes(filepath, ambiguous_classes):
             ambiguous.append({"file": rel, **item})
 
+        # --- cross-references that match several classes ---
+        for item in _find_ambiguous_refs(filepath, ambiguous_classes):
+            ambiguous_refs.append({"file": rel, **item})
+
         # --- plain-word class mentions (not written as a reference) ---
         # The changelog records history verbatim; class names there are
         # not documentation cross-references.
@@ -779,6 +892,7 @@ def main() -> int:
         "short_xrefs": short_xrefs,
         "inline_code": inline_code,
         "ambiguous_classes": ambiguous,
+        "ambiguous_refs": ambiguous_refs,
         "unlinked_classes": unlinked,
         "contexts": contexts,
     }
@@ -788,6 +902,7 @@ def main() -> int:
         + len(short_xrefs)
         + len(inline_code)
         + len(ambiguous)
+        + len(ambiguous_refs)
         + len(unlinked)
     )
     if total_issues:
@@ -806,6 +921,11 @@ def main() -> int:
             print(
                 f"  {item['file']}:{item['lineno']}  ambiguous-class: "
                 f"`{item['code']}` -> " + ", ".join(item["targets"])
+            )
+        for item in ambiguous_refs:
+            print(
+                f"  {item['file']}:{item['lineno']}  ambiguous-ref: "
+                f"{item['code']} ({item['kind']}) -> " + ", ".join(item["targets"])
             )
         for item in unlinked:
             print(

@@ -15,7 +15,7 @@ Classes
 
    ~PhysicsMobject
    ~Space
-   ~SpaceScene
+   ~manim_extensions.physics.rigid_mechanics.rigid_mechanics.SpaceScene
    ~PhysicsAttributes
 
 Functions

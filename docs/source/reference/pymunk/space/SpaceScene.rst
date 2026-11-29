@@ -12,7 +12,7 @@ Classes
 .. autosummary::
    :nosignatures:
 
-   ~SpaceScene
+   ~manim_extensions.pymunk.space.SpaceScene.SpaceScene
 
 .. toctree::
    :hidden:

@@ -15,7 +15,7 @@ Classes
 .. autosummary::
    :nosignatures:
 
-   ~Node
+   ~manim_extensions.algorithm.node.Node
    ~NodeConfig
    ~NodeSolt
 

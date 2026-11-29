@@ -17,7 +17,7 @@ Classes
    ~ConcatenatedMobjects
    ~DuplicatedAlongLine
    ~Electron
-   ~Element
+   ~manim_extensions.chemistry.future_classes.future_classes.Element
    ~ElementFrame
    ~Hole
    ~MOSFETTransistor

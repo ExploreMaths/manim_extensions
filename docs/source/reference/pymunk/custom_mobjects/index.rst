@@ -13,7 +13,7 @@ Ready-made physical mobjects for demos: an apple, a gear, and a spring.
 
 .. manim:: PhysicsMobjects
    :save_last_frame:
-   :ref_classes: Apple Gear VSpring
+   :ref_classes: Apple manim_extensions.pymunk.custom_mobjects.gear.Gear VSpring
 
    from manim import *
    from manim_extensions.pymunk.custom_mobjects import Apple, Gear, VSpring
