@@ -1009,7 +1009,7 @@ Og = MCElement(
 )
 
 
-#: Mapping from element symbol to the corresponding :class:~manim_extensions.chemistry.manim_chemistry_molecule.mc_element.MCElement.
+#: Mapping from element symbol to the corresponding :class:`~manim_extensions.chemistry.manim_chemistry_molecule.mc_element.MCElement`.
 MC_ELEMENT_DICT = {
     "H": H,
     "He": He,

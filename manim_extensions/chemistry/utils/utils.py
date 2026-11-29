@@ -529,7 +529,7 @@ def mol_to_graph(  # explicit-any-ok: heterogeneous parsed payload
     return atoms, bonds
 
 
-#: Mapping from element symbol to the corresponding :class:~manim_extensions.chemistry.element.element.Element.
+#: Mapping from element symbol to the corresponding :class:`~manim_extensions.chemistry.element.element.Element`.
 ELEMENT_DICT = {
     "H": H,
     "He": He,
