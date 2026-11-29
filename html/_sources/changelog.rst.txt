@@ -7,7 +7,7 @@ Changelog
 v1.0.7 :bdg-primary-line:`In Development`
 -----------------------------------------
 
-Added (22)
+Added (24)
 ~~~~~~~~~~
 
 * Module docstrings now describe only; ``validate-docstrings`` rejects
@@ -111,6 +111,30 @@ Added (22)
 * The Manim documentation supplement now has separate ``Constants`` and
   ``Classes`` index pages instead of two sibling sections in one document.
   ``Classes`` keeps its own ``_AnimationBuilder`` entry and hidden toctree.
+* :class:`~manim_extensions.charts.PieChart` and
+  :class:`~manim_extensions.charts.PieChartSector` render proportional data as
+  labelled annular sectors, migrated from `ManimExtra
+  <https://github.com/Merzlikin-Matvey/ManimExtra>`_ under the MIT licence.
+  Labels are pushed clear of the ring using their own bounding boxes, and
+  :data:`~manim_extensions.charts.DEFAULT_PIE_COLORS` supplies the default
+  palette.
+* The ``geometry`` module adds measurement subclasses that wrap Manim's
+  built-in mobjects: :class:`~manim_extensions.geometry.GeoLine`,
+  :class:`~manim_extensions.geometry.GeoCircle`,
+  :class:`~manim_extensions.geometry.GeoEllipse`,
+  :class:`~manim_extensions.geometry.GeoArc`,
+  :class:`~manim_extensions.geometry.GeoSector`,
+  :class:`~manim_extensions.geometry.GeoAnnulus`,
+  :class:`~manim_extensions.geometry.GeoAnnularSector`,
+  :class:`~manim_extensions.geometry.GeoPolygon`,
+  :class:`~manim_extensions.geometry.GeoTriangle`,
+  :class:`~manim_extensions.geometry.GeoRegularPolygon`,
+  :class:`~manim_extensions.geometry.GeoRectangle`,
+  :class:`~manim_extensions.geometry.GeoSquare` and
+  :class:`~manim_extensions.geometry.GeoAngle`. They keep the original
+  constructors and expose read-only measurements together with construction
+  mobjects such as perpendiculars, medians, bisectors, altitudes, the
+  circumcircle and the incircle.
 * Every top-level package reference page now carries an inheritance diagram
   over its public classes. A generator maintains the blocks and registers a
   ``validate-inheritance-diagrams`` check that fails when a page drifts out of
@@ -122,10 +146,11 @@ Changed (37)
   :class:`~manim_extensions.geometry.PerpendicularSign` moved from
   ``mobjects`` to the ``geometry`` module; the sign's two legs are chained
   end to start so a stroke animation draws them continuously.
-* The chemistry ``MC_ELEMENT_DICT`` constant is documented through
-  documented package-root alias bindings instead of duplicate ``autodata``
-  blocks; the re-exported FQNs now render once on the package and molecule
-  landing pages.
+* ``validate-api-coverage`` now recognises re-exported objects by identity
+  instead of by name. A constant documented once under its defining module is
+  no longer reported as undocumented at the package root that re-exports it,
+  so the chemistry ``MC_ELEMENT_DICT`` entry renders on the ``mc_element``
+  page only rather than three times on the package landing page.
 
 * Docstring formatting is stricter. The summary and every numpydoc section
   now need exactly one blank line before the next section, and a

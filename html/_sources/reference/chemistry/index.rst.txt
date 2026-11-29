@@ -242,12 +242,6 @@ Modules
    ~twoD
    ~utils
 
-Constants
----------
-
-.. autoall:: manim_extensions.chemistry
-   :types: data
-
 .. toctree::
    :hidden:
    :maxdepth: 1
