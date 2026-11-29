@@ -12,7 +12,7 @@ Classes
 .. autosummary::
    :nosignatures:
 
-   ~manim_extensions.chemistry.element.element.Element
+   ~Element
    ~GenericElement
 
 Constants

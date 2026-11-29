@@ -13,7 +13,7 @@ Classes
 .. autosummary::
    :nosignatures:
 
-   ~manim_extensions.gearbox.gear_mobjects.gear_mobject.Gear
+   ~Gear
    ~Rack
 
 Functions
