@@ -1534,13 +1534,14 @@
 <p class="rubric">Examples</p>
 <div id="geosectorscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoSectorScene <a class="headerlink" href="#geosectorscene">¶</a></p><img alt="../../_images/GeoSectorScene-eb14bba7.png" class="align-center" src="../../_images/GeoSectorScene-eb14bba7.png" />
+<p class="admonition-title">Example: GeoSectorScene <a class="headerlink" href="#geosectorscene">¶</a></p><img alt="../../_images/GeoSectorScene-73b93984.png" class="align-center" src="../../_images/GeoSectorScene-73b93984.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoSector</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoSectorScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">sector</span> <span class="o">=</span> <span class="n">GeoSector</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="mf">1.1</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="n">sector</span> <span class="o">=</span> <span class="n">GeoSector</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="n">sector</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.9</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">sector</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -1555,7 +1556,21 @@
 <dd class="field-odd"><p>The outer arc length <span class="math notranslate nohighlight">\(R\theta\)</span>.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geosectorarclengthscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoSectorArcLengthScene <a class="headerlink" href="#geosectorarclengthscene">¶</a></p><img alt="../../_images/GeoSectorArcLengthScene-8343a46b.png" class="align-center" src="../../_images/GeoSectorArcLengthScene-8343a46b.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoSector</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoSectorArcLengthScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">sector</span> <span class="o">=</span> <span class="n">GeoSector</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="n">sector</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.9</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">sector</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoSector.area">
@@ -1566,7 +1581,21 @@
 <dd class="field-odd"><p>The sector area <span class="math notranslate nohighlight">\(\tfrac{1}{2} R^2 \theta\)</span>.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geosectorareascene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoSectorAreaScene <a class="headerlink" href="#geosectorareascene">¶</a></p><img alt="../../_images/GeoSectorAreaScene-dfab5e9f.png" class="align-center" src="../../_images/GeoSectorAreaScene-dfab5e9f.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoSector</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoSectorAreaScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">sector</span> <span class="o">=</span> <span class="n">GeoSector</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="n">sector</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.9</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">sector</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 </dd></dl>
 

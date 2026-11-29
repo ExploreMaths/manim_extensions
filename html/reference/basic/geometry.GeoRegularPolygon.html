@@ -1555,7 +1555,20 @@
 <dd class="field-odd"><p>The polygon vertices as an <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">3)</span></code> array.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="georegularpolygonverticesscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoRegularPolygonVerticesScene <a class="headerlink" href="#georegularpolygonverticesscene">¶</a></p><img alt="../../_images/GeoRegularPolygonVerticesScene-6d4362ca.png" class="align-center" src="../../_images/GeoRegularPolygonVerticesScene-6d4362ca.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRegularPolygon</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoRegularPolygonVerticesScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">VGroup</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">Dot</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoRegularPolygon.circumradius">
@@ -1566,7 +1579,20 @@
 <dd class="field-odd"><p>Distance from the centre to a vertex.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="georegularpolygoncircumradiusscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoRegularPolygonCircumradiusScene <a class="headerlink" href="#georegularpolygoncircumradiusscene">¶</a></p><img alt="../../_images/GeoRegularPolygonCircumradiusScene-7014b820.png" class="align-center" src="../../_images/GeoRegularPolygonCircumradiusScene-7014b820.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRegularPolygon</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoRegularPolygonCircumradiusScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">Line</span><span class="p">(</span><span class="n">polygon</span><span class="o">.</span><span class="n">get_center</span><span class="p">(),</span> <span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">))</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoRegularPolygon.inradius">
@@ -1577,7 +1603,20 @@
 <dd class="field-odd"><p>The apothem (distance from the centre to a side).</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="georegularpolygoninradiusscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoRegularPolygonInradiusScene <a class="headerlink" href="#georegularpolygoninradiusscene">¶</a></p><img alt="../../_images/GeoRegularPolygonInradiusScene-51bacf51.png" class="align-center" src="../../_images/GeoRegularPolygonInradiusScene-51bacf51.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRegularPolygon</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoRegularPolygonInradiusScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">Line</span><span class="p">(</span><span class="n">polygon</span><span class="o">.</span><span class="n">get_center</span><span class="p">(),</span> <span class="p">(</span><span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">))</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoRegularPolygon.side_length">
@@ -1588,7 +1627,20 @@
 <dd class="field-odd"><p>Length of one side.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="georegularpolygonsidelengthscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoRegularPolygonSideLengthScene <a class="headerlink" href="#georegularpolygonsidelengthscene">¶</a></p><img alt="../../_images/GeoRegularPolygonSideLengthScene-b19811b8.png" class="align-center" src="../../_images/GeoRegularPolygonSideLengthScene-b19811b8.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRegularPolygon</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoRegularPolygonSideLengthScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">Line</span><span class="p">(</span><span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">))</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoRegularPolygon.interior_angle">
@@ -1599,7 +1651,20 @@
 <dd class="field-odd"><p>The interior angle in radians, <span class="math notranslate nohighlight">\((n-2)\pi/n\)</span>.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="georegularpolygoninterioranglescene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoRegularPolygonInteriorAngleScene <a class="headerlink" href="#georegularpolygoninterioranglescene">¶</a></p><img alt="../../_images/GeoRegularPolygonInteriorAngleScene-fc07c247.png" class="align-center" src="../../_images/GeoRegularPolygonInteriorAngleScene-fc07c247.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRegularPolygon</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoRegularPolygonInteriorAngleScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoRegularPolygon.exterior_angle">
@@ -1610,7 +1675,20 @@
 <dd class="field-odd"><p>The exterior angle in radians, <span class="math notranslate nohighlight">\(2\pi/n\)</span>.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="georegularpolygonexterioranglescene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoRegularPolygonExteriorAngleScene <a class="headerlink" href="#georegularpolygonexterioranglescene">¶</a></p><img alt="../../_images/GeoRegularPolygonExteriorAngleScene-8944e4ad.png" class="align-center" src="../../_images/GeoRegularPolygonExteriorAngleScene-8944e4ad.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRegularPolygon</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoRegularPolygonExteriorAngleScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoRegularPolygon.central_angle">
@@ -1621,7 +1699,20 @@
 <dd class="field-odd"><p>The angle subtended by one side at the centre, <span class="math notranslate nohighlight">\(2\pi/n\)</span>.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="georegularpolygoncentralanglescene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoRegularPolygonCentralAngleScene <a class="headerlink" href="#georegularpolygoncentralanglescene">¶</a></p><img alt="../../_images/GeoRegularPolygonCentralAngleScene-0122601d.png" class="align-center" src="../../_images/GeoRegularPolygonCentralAngleScene-0122601d.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRegularPolygon</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoRegularPolygonCentralAngleScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">VGroup</span><span class="p">(</span><span class="n">Line</span><span class="p">(</span><span class="n">polygon</span><span class="o">.</span><span class="n">get_center</span><span class="p">(),</span> <span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">),</span> <span class="n">Line</span><span class="p">(</span><span class="n">polygon</span><span class="o">.</span><span class="n">get_center</span><span class="p">(),</span> <span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoRegularPolygon.diagonal_count">
@@ -1632,7 +1723,20 @@
 <dd class="field-odd"><p>Number of diagonals <code class="docutils literal notranslate"><span class="pre">n(n</span> <span class="pre">-</span> <span class="pre">3)</span> <span class="pre">/</span> <span class="pre">2</span></code>.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="georegularpolygondiagonalcountscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoRegularPolygonDiagonalCountScene <a class="headerlink" href="#georegularpolygondiagonalcountscene">¶</a></p><img alt="../../_images/GeoRegularPolygonDiagonalCountScene-e18dc7c9.png" class="align-center" src="../../_images/GeoRegularPolygonDiagonalCountScene-e18dc7c9.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRegularPolygon</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoRegularPolygonDiagonalCountScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoRegularPolygon.diagonal_lengths">
@@ -1643,7 +1747,20 @@
 <dd class="field-odd"><p>Distinct diagonal lengths, ordered by their skip count.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="georegularpolygondiagonallengthsscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoRegularPolygonDiagonalLengthsScene <a class="headerlink" href="#georegularpolygondiagonallengthsscene">¶</a></p><img alt="../../_images/GeoRegularPolygonDiagonalLengthsScene-34e437f3.png" class="align-center" src="../../_images/GeoRegularPolygonDiagonalLengthsScene-34e437f3.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRegularPolygon</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoRegularPolygonDiagonalLengthsScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoRegularPolygon.area">
@@ -1654,7 +1771,20 @@
 <dd class="field-odd"><p>The regular-polygon area, <span class="math notranslate nohighlight">\(\tfrac{1}{2} n R^2 \sin(2\pi/n)\)</span>.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="georegularpolygonareascene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoRegularPolygonAreaScene <a class="headerlink" href="#georegularpolygonareascene">¶</a></p><img alt="../../_images/GeoRegularPolygonAreaScene-bd7be43e.png" class="align-center" src="../../_images/GeoRegularPolygonAreaScene-bd7be43e.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRegularPolygon</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoRegularPolygonAreaScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 </dd></dl>
 

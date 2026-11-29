@@ -1534,13 +1534,14 @@
 <p class="rubric">Examples</p>
 <div id="georectanglescene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoRectangleScene <a class="headerlink" href="#georectanglescene">¶</a></p><img alt="../../_images/GeoRectangleScene-4f163e71.png" class="align-center" src="../../_images/GeoRectangleScene-4f163e71.png" />
+<p class="admonition-title">Example: GeoRectangleScene <a class="headerlink" href="#georectanglescene">¶</a></p><img alt="../../_images/GeoRectangleScene-c593d6bc.png" class="align-center" src="../../_images/GeoRectangleScene-c593d6bc.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRectangle</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoRectangleScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">rectangle</span> <span class="o">=</span> <span class="n">GeoRectangle</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="n">rectangle</span> <span class="o">=</span> <span class="n">GeoRectangle</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mf">3.4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">1.8</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="n">rectangle</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.25</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">rectangle</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -1555,7 +1556,21 @@
 <dd class="field-odd"><p>Length of a diagonal.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="georectanglediagonallengthscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoRectangleDiagonalLengthScene <a class="headerlink" href="#georectanglediagonallengthscene">¶</a></p><img alt="../../_images/GeoRectangleDiagonalLengthScene-74410132.png" class="align-center" src="../../_images/GeoRectangleDiagonalLengthScene-74410132.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRectangle</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoRectangleDiagonalLengthScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">rectangle</span> <span class="o">=</span> <span class="n">GeoRectangle</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mf">3.4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">1.8</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="n">rectangle</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.25</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">rectangle</span><span class="p">,</span> <span class="n">Line</span><span class="p">(</span><span class="n">rectangle</span><span class="o">.</span><span class="n">get_corner</span><span class="p">(</span><span class="n">UL</span><span class="p">),</span> <span class="n">rectangle</span><span class="o">.</span><span class="n">get_corner</span><span class="p">(</span><span class="n">DR</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">))</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoRectangle.diagonal_angle">
@@ -1566,7 +1581,21 @@
 <dd class="field-odd"><p>The acute angle between the two diagonals, in radians.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="georectanglediagonalanglescene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoRectangleDiagonalAngleScene <a class="headerlink" href="#georectanglediagonalanglescene">¶</a></p><img alt="../../_images/GeoRectangleDiagonalAngleScene-25291af6.png" class="align-center" src="../../_images/GeoRectangleDiagonalAngleScene-25291af6.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRectangle</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoRectangleDiagonalAngleScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">rectangle</span> <span class="o">=</span> <span class="n">GeoRectangle</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mf">3.4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">1.8</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="n">rectangle</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.25</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">rectangle</span><span class="p">,</span> <span class="n">VGroup</span><span class="p">(</span><span class="n">Line</span><span class="p">(</span><span class="n">rectangle</span><span class="o">.</span><span class="n">get_corner</span><span class="p">(</span><span class="n">UL</span><span class="p">),</span> <span class="n">rectangle</span><span class="o">.</span><span class="n">get_corner</span><span class="p">(</span><span class="n">DR</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">),</span> <span class="n">Line</span><span class="p">(</span><span class="n">rectangle</span><span class="o">.</span><span class="n">get_corner</span><span class="p">(</span><span class="n">UR</span><span class="p">),</span> <span class="n">rectangle</span><span class="o">.</span><span class="n">get_corner</span><span class="p">(</span><span class="n">DL</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoRectangle.area">
@@ -1577,7 +1606,21 @@
 <dd class="field-odd"><p>The rectangle area.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="georectangleareascene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoRectangleAreaScene <a class="headerlink" href="#georectangleareascene">¶</a></p><img alt="../../_images/GeoRectangleAreaScene-0d3374ae.png" class="align-center" src="../../_images/GeoRectangleAreaScene-0d3374ae.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRectangle</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoRectangleAreaScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">rectangle</span> <span class="o">=</span> <span class="n">GeoRectangle</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mf">3.4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">1.8</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="n">rectangle</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.25</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">rectangle</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 </dd></dl>
 

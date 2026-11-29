@@ -1534,13 +1534,14 @@
 <p class="rubric">Examples</p>
 <div id="geoanglescene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoAngleScene <a class="headerlink" href="#geoanglescene">¶</a></p><img alt="../../_images/GeoAngleScene-1b469764.png" class="align-center" src="../../_images/GeoAngleScene-1b469764.png" />
+<p class="admonition-title">Example: GeoAngleScene <a class="headerlink" href="#geoanglescene">¶</a></p><img alt="../../_images/GeoAngleScene-30de8665.png" class="align-center" src="../../_images/GeoAngleScene-30de8665.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoAngle</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoAngleScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">angle</span> <span class="o">=</span> <span class="n">GeoAngle</span><span class="p">(</span><span class="n">Line</span><span class="p">(</span><span class="n">ORIGIN</span><span class="p">,</span> <span class="n">RIGHT</span><span class="p">),</span> <span class="n">Line</span><span class="p">(</span><span class="n">ORIGIN</span><span class="p">,</span> <span class="n">UP</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="n">angle</span> <span class="o">=</span> <span class="n">GeoAngle</span><span class="p">(</span><span class="n">Line</span><span class="p">(</span><span class="n">ORIGIN</span><span class="p">,</span> <span class="n">RIGHT</span> <span class="o">*</span> <span class="mi">2</span><span class="p">),</span> <span class="n">Line</span><span class="p">(</span><span class="n">ORIGIN</span><span class="p">,</span> <span class="n">UP</span> <span class="o">*</span> <span class="mi">2</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="n">angle</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">5.0</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -1555,7 +1556,21 @@
 <dd class="field-odd"><p>The actual angle measure in radians.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geoanglemeasurescene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoAngleMeasureScene <a class="headerlink" href="#geoanglemeasurescene">¶</a></p><img alt="../../_images/GeoAngleMeasureScene-0bcce818.png" class="align-center" src="../../_images/GeoAngleMeasureScene-0bcce818.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoAngle</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoAngleMeasureScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">angle</span> <span class="o">=</span> <span class="n">GeoAngle</span><span class="p">(</span><span class="n">Line</span><span class="p">(</span><span class="n">ORIGIN</span><span class="p">,</span> <span class="n">RIGHT</span> <span class="o">*</span> <span class="mi">2</span><span class="p">),</span> <span class="n">Line</span><span class="p">(</span><span class="n">ORIGIN</span><span class="p">,</span> <span class="n">UP</span> <span class="o">*</span> <span class="mi">2</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="n">angle</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">5.0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoAngle.supplement">
@@ -1566,7 +1581,21 @@
 <dd class="field-odd"><p>The supplementary angle <span class="math notranslate nohighlight">\(\pi - \text{measure}\)</span>.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geoanglesupplementscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoAngleSupplementScene <a class="headerlink" href="#geoanglesupplementscene">¶</a></p><img alt="../../_images/GeoAngleSupplementScene-d9fd036e.png" class="align-center" src="../../_images/GeoAngleSupplementScene-d9fd036e.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoAngle</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoAngleSupplementScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">angle</span> <span class="o">=</span> <span class="n">GeoAngle</span><span class="p">(</span><span class="n">Line</span><span class="p">(</span><span class="n">ORIGIN</span><span class="p">,</span> <span class="n">RIGHT</span> <span class="o">*</span> <span class="mi">2</span><span class="p">),</span> <span class="n">Line</span><span class="p">(</span><span class="n">ORIGIN</span><span class="p">,</span> <span class="n">UP</span> <span class="o">*</span> <span class="mi">2</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="n">angle</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">5.0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoAngle.complement">
@@ -1577,7 +1606,21 @@
 <dd class="field-odd"><p>The complementary angle <span class="math notranslate nohighlight">\(\pi/2 - \text{measure}\)</span>.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geoanglecomplementscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoAngleComplementScene <a class="headerlink" href="#geoanglecomplementscene">¶</a></p><img alt="../../_images/GeoAngleComplementScene-88511516.png" class="align-center" src="../../_images/GeoAngleComplementScene-88511516.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoAngle</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoAngleComplementScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">angle</span> <span class="o">=</span> <span class="n">GeoAngle</span><span class="p">(</span><span class="n">Line</span><span class="p">(</span><span class="n">ORIGIN</span><span class="p">,</span> <span class="n">RIGHT</span> <span class="o">*</span> <span class="mi">2</span><span class="p">),</span> <span class="n">Line</span><span class="p">(</span><span class="n">ORIGIN</span><span class="p">,</span> <span class="n">UP</span> <span class="o">*</span> <span class="mi">2</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="n">angle</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">5.0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 </dd></dl>
 

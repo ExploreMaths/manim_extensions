@@ -1555,7 +1555,20 @@
 <dd class="field-odd"><p>The three vertices as a <code class="docutils literal notranslate"><span class="pre">(3,</span> <span class="pre">3)</span></code> array.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geotriangleverticesscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoTriangleVerticesScene <a class="headerlink" href="#geotriangleverticesscene">¶</a></p><img alt="../../_images/GeoTriangleVerticesScene-89e77127.png" class="align-center" src="../../_images/GeoTriangleVerticesScene-89e77127.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoTriangle</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoTriangleVerticesScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">triangle</span> <span class="o">=</span> <span class="n">GeoTriangle</span><span class="p">()</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.6</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">triangle</span><span class="p">,</span> <span class="n">VGroup</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">Dot</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">triangle</span><span class="o">.</span><span class="n">vertices</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoTriangle.side_lengths">
@@ -1566,7 +1579,20 @@
 <dd class="field-odd"><p>Side lengths <code class="docutils literal notranslate"><span class="pre">[|BC|,</span> <span class="pre">|CA|,</span> <span class="pre">|AB|]</span></code> opposite vertices <code class="docutils literal notranslate"><span class="pre">A,</span> <span class="pre">B,</span> <span class="pre">C</span></code>.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geotrianglesidelengthsscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoTriangleSideLengthsScene <a class="headerlink" href="#geotrianglesidelengthsscene">¶</a></p><img alt="../../_images/GeoTriangleSideLengthsScene-380b1690.png" class="align-center" src="../../_images/GeoTriangleSideLengthsScene-380b1690.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoTriangle</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoTriangleSideLengthsScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">triangle</span> <span class="o">=</span> <span class="n">GeoTriangle</span><span class="p">()</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.6</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">triangle</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoTriangle.perimeter">
@@ -1577,7 +1603,20 @@
 <dd class="field-odd"><p>The triangle perimeter.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geotriangleperimeterscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoTrianglePerimeterScene <a class="headerlink" href="#geotriangleperimeterscene">¶</a></p><img alt="../../_images/GeoTrianglePerimeterScene-4e1f70ea.png" class="align-center" src="../../_images/GeoTrianglePerimeterScene-4e1f70ea.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoTriangle</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoTrianglePerimeterScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">triangle</span> <span class="o">=</span> <span class="n">GeoTriangle</span><span class="p">()</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.6</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">triangle</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoTriangle.angles">
@@ -1588,7 +1627,20 @@
 <dd class="field-odd"><p>Interior angles <code class="docutils literal notranslate"><span class="pre">[∠A,</span> <span class="pre">∠B,</span> <span class="pre">∠C]</span></code> in radians.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geotriangleanglesscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoTriangleAnglesScene <a class="headerlink" href="#geotriangleanglesscene">¶</a></p><img alt="../../_images/GeoTriangleAnglesScene-faa93e5b.png" class="align-center" src="../../_images/GeoTriangleAnglesScene-faa93e5b.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoTriangle</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoTriangleAnglesScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">triangle</span> <span class="o">=</span> <span class="n">GeoTriangle</span><span class="p">()</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.6</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">triangle</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoTriangle.area">
@@ -1599,7 +1651,20 @@
 <dd class="field-odd"><p>The triangle area.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geotriangleareascene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoTriangleAreaScene <a class="headerlink" href="#geotriangleareascene">¶</a></p><img alt="../../_images/GeoTriangleAreaScene-9f8e9835.png" class="align-center" src="../../_images/GeoTriangleAreaScene-9f8e9835.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoTriangle</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoTriangleAreaScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">triangle</span> <span class="o">=</span> <span class="n">GeoTriangle</span><span class="p">()</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.6</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">triangle</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoTriangle.centroid_point">
@@ -1610,7 +1675,20 @@
 <dd class="field-odd"><p>The centroid (<a class="reference internal" href="geometry.PerpendicularSign.html#manim_extensions.geometry.PerpendicularSign.intersection" title="manim_extensions.geometry.PerpendicularSign.intersection">intersection</a> of the medians).</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geotrianglecentroidpointscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoTriangleCentroidPointScene <a class="headerlink" href="#geotrianglecentroidpointscene">¶</a></p><img alt="../../_images/GeoTriangleCentroidPointScene-a0e61f4f.png" class="align-center" src="../../_images/GeoTriangleCentroidPointScene-a0e61f4f.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoTriangle</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoTriangleCentroidPointScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">triangle</span> <span class="o">=</span> <span class="n">GeoTriangle</span><span class="p">()</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.6</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">triangle</span><span class="p">,</span> <span class="n">Dot</span><span class="p">(</span><span class="n">triangle</span><span class="o">.</span><span class="n">centroid_point</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">))</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoTriangle.circumcenter">
@@ -1621,7 +1699,20 @@
 <dd class="field-odd"><p>The circumcentre (centre of the circumcircle).</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geotrianglecircumcenterscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoTriangleCircumcenterScene <a class="headerlink" href="#geotrianglecircumcenterscene">¶</a></p><img alt="../../_images/GeoTriangleCircumcenterScene-da1c28a5.png" class="align-center" src="../../_images/GeoTriangleCircumcenterScene-da1c28a5.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoTriangle</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoTriangleCircumcenterScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">triangle</span> <span class="o">=</span> <span class="n">GeoTriangle</span><span class="p">()</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.6</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">triangle</span><span class="p">,</span> <span class="n">Dot</span><span class="p">(</span><span class="n">triangle</span><span class="o">.</span><span class="n">circumcenter</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">))</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoTriangle.incenter">
@@ -1632,7 +1723,20 @@
 <dd class="field-odd"><p>The incentre (centre of the incircle).</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geotriangleincenterscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoTriangleIncenterScene <a class="headerlink" href="#geotriangleincenterscene">¶</a></p><img alt="../../_images/GeoTriangleIncenterScene-a5da3923.png" class="align-center" src="../../_images/GeoTriangleIncenterScene-a5da3923.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoTriangle</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoTriangleIncenterScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">triangle</span> <span class="o">=</span> <span class="n">GeoTriangle</span><span class="p">()</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.6</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">triangle</span><span class="p">,</span> <span class="n">Dot</span><span class="p">(</span><span class="n">triangle</span><span class="o">.</span><span class="n">incenter</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">))</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoTriangle.orthocenter">
@@ -1643,7 +1747,20 @@
 <dd class="field-odd"><p>The orthocentre (<a class="reference internal" href="geometry.PerpendicularSign.html#manim_extensions.geometry.PerpendicularSign.intersection" title="manim_extensions.geometry.PerpendicularSign.intersection">intersection</a> of the altitudes).</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geotriangleorthocenterscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoTriangleOrthocenterScene <a class="headerlink" href="#geotriangleorthocenterscene">¶</a></p><img alt="../../_images/GeoTriangleOrthocenterScene-b2a50ec5.png" class="align-center" src="../../_images/GeoTriangleOrthocenterScene-b2a50ec5.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoTriangle</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoTriangleOrthocenterScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">triangle</span> <span class="o">=</span> <span class="n">GeoTriangle</span><span class="p">()</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.6</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">triangle</span><span class="p">,</span> <span class="n">Dot</span><span class="p">(</span><span class="n">triangle</span><span class="o">.</span><span class="n">orthocenter</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">))</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoTriangle._cevians">
@@ -1674,7 +1791,20 @@
 <dd class="field-odd"><p>The three medians joining each vertex to the opposite midpoint.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geotrianglemediansscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoTriangleMediansScene <a class="headerlink" href="#geotrianglemediansscene">¶</a></p><img alt="../../_images/GeoTriangleMediansScene-fe3dfc52.png" class="align-center" src="../../_images/GeoTriangleMediansScene-fe3dfc52.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoTriangle</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoTriangleMediansScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">triangle</span> <span class="o">=</span> <span class="n">GeoTriangle</span><span class="p">()</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.6</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">triangle</span><span class="p">,</span> <span class="n">triangle</span><span class="o">.</span><span class="n">medians</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoTriangle.angle_bisectors">
@@ -1685,7 +1815,20 @@
 <dd class="field-odd"><p>The three internal angle bisectors.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geotriangleanglebisectorsscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoTriangleAngleBisectorsScene <a class="headerlink" href="#geotriangleanglebisectorsscene">¶</a></p><img alt="../../_images/GeoTriangleAngleBisectorsScene-ad6b2a36.png" class="align-center" src="../../_images/GeoTriangleAngleBisectorsScene-ad6b2a36.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoTriangle</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoTriangleAngleBisectorsScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">triangle</span> <span class="o">=</span> <span class="n">GeoTriangle</span><span class="p">()</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.6</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">triangle</span><span class="p">,</span> <span class="n">triangle</span><span class="o">.</span><span class="n">angle_bisectors</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoTriangle.altitudes">
@@ -1696,7 +1839,20 @@
 <dd class="field-odd"><p>The three altitudes from each vertex to the opposite side.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geotrianglealtitudesscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoTriangleAltitudesScene <a class="headerlink" href="#geotrianglealtitudesscene">¶</a></p><img alt="../../_images/GeoTriangleAltitudesScene-2afd61d2.png" class="align-center" src="../../_images/GeoTriangleAltitudesScene-2afd61d2.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoTriangle</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoTriangleAltitudesScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">triangle</span> <span class="o">=</span> <span class="n">GeoTriangle</span><span class="p">()</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.6</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">triangle</span><span class="p">,</span> <span class="n">triangle</span><span class="o">.</span><span class="n">altitudes</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoTriangle.perpendicular_bisectors">
@@ -1707,7 +1863,20 @@
 <dd class="field-odd"><p>The three perpendicular bisectors of the sides.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geotriangleperpendicularbisectorsscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoTrianglePerpendicularBisectorsScene <a class="headerlink" href="#geotriangleperpendicularbisectorsscene">¶</a></p><img alt="../../_images/GeoTrianglePerpendicularBisectorsScene-e3f3cbdb.png" class="align-center" src="../../_images/GeoTrianglePerpendicularBisectorsScene-e3f3cbdb.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoTriangle</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoTrianglePerpendicularBisectorsScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">triangle</span> <span class="o">=</span> <span class="n">GeoTriangle</span><span class="p">()</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.6</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">triangle</span><span class="p">,</span> <span class="n">triangle</span><span class="o">.</span><span class="n">perpendicular_bisectors</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoTriangle.midsegment">
@@ -1718,7 +1887,20 @@
 <dd class="field-odd"><p>The three midsegments joining pairs of side midpoints.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geotrianglemidsegmentscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoTriangleMidsegmentScene <a class="headerlink" href="#geotrianglemidsegmentscene">¶</a></p><img alt="../../_images/GeoTriangleMidsegmentScene-24dc8f00.png" class="align-center" src="../../_images/GeoTriangleMidsegmentScene-24dc8f00.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoTriangle</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoTriangleMidsegmentScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">triangle</span> <span class="o">=</span> <span class="n">GeoTriangle</span><span class="p">()</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.6</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">triangle</span><span class="p">,</span> <span class="n">triangle</span><span class="o">.</span><span class="n">midsegment</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoTriangle.circumradius">
@@ -1729,7 +1911,20 @@
 <dd class="field-odd"><p>The circumradius <span class="math notranslate nohighlight">\(abc / (4\,\text{area})\)</span>.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geotrianglecircumradiusscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoTriangleCircumradiusScene <a class="headerlink" href="#geotrianglecircumradiusscene">¶</a></p><img alt="../../_images/GeoTriangleCircumradiusScene-2216f963.png" class="align-center" src="../../_images/GeoTriangleCircumradiusScene-2216f963.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoTriangle</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoTriangleCircumradiusScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">triangle</span> <span class="o">=</span> <span class="n">GeoTriangle</span><span class="p">()</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.6</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">triangle</span><span class="p">,</span> <span class="n">Dot</span><span class="p">(</span><span class="n">triangle</span><span class="o">.</span><span class="n">circumcenter</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">))</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoTriangle.circumcircle">
@@ -1740,7 +1935,20 @@
 <dd class="field-odd"><p>The circle through all three vertices.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geotrianglecircumcirclescene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoTriangleCircumcircleScene <a class="headerlink" href="#geotrianglecircumcirclescene">¶</a></p><img alt="../../_images/GeoTriangleCircumcircleScene-21a93639.png" class="align-center" src="../../_images/GeoTriangleCircumcircleScene-21a93639.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoTriangle</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoTriangleCircumcircleScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">triangle</span> <span class="o">=</span> <span class="n">GeoTriangle</span><span class="p">()</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.6</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">triangle</span><span class="p">,</span> <span class="n">triangle</span><span class="o">.</span><span class="n">circumcircle</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoTriangle.inradius">
@@ -1751,7 +1959,20 @@
 <dd class="field-odd"><p>The inradius <span class="math notranslate nohighlight">\(2\,\text{area} / \text{perimeter}\)</span>.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geotriangleinradiusscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoTriangleInradiusScene <a class="headerlink" href="#geotriangleinradiusscene">¶</a></p><img alt="../../_images/GeoTriangleInradiusScene-99dfb27f.png" class="align-center" src="../../_images/GeoTriangleInradiusScene-99dfb27f.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoTriangle</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoTriangleInradiusScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">triangle</span> <span class="o">=</span> <span class="n">GeoTriangle</span><span class="p">()</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.6</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">triangle</span><span class="p">,</span> <span class="n">Dot</span><span class="p">(</span><span class="n">triangle</span><span class="o">.</span><span class="n">incenter</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">))</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoTriangle.incircle">
@@ -1762,7 +1983,20 @@
 <dd class="field-odd"><p>The circle tangent to all three sides.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geotriangleincirclescene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoTriangleIncircleScene <a class="headerlink" href="#geotriangleincirclescene">¶</a></p><img alt="../../_images/GeoTriangleIncircleScene-704d3d13.png" class="align-center" src="../../_images/GeoTriangleIncircleScene-704d3d13.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoTriangle</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoTriangleIncircleScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">triangle</span> <span class="o">=</span> <span class="n">GeoTriangle</span><span class="p">()</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.6</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">triangle</span><span class="p">,</span> <span class="n">triangle</span><span class="o">.</span><span class="n">incircle</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoTriangle.shape_kind">
@@ -1773,7 +2007,20 @@
 <dd class="field-odd"><p>Classification such as <code class="docutils literal notranslate"><span class="pre">acute</span> <span class="pre">scalene</span></code> or <code class="docutils literal notranslate"><span class="pre">right</span> <span class="pre">isosceles</span></code>.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geotriangleshapekindscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoTriangleShapeKindScene <a class="headerlink" href="#geotriangleshapekindscene">¶</a></p><img alt="../../_images/GeoTriangleShapeKindScene-7f512fd5.png" class="align-center" src="../../_images/GeoTriangleShapeKindScene-7f512fd5.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoTriangle</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoTriangleShapeKindScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">triangle</span> <span class="o">=</span> <span class="n">GeoTriangle</span><span class="p">()</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.6</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">triangle</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 </dd></dl>
 

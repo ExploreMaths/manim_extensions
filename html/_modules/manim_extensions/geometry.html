@@ -2620,8 +2620,6 @@
 <span class="sd">    Extends Manim's line with a midpoint, equal-division points and a</span>
 <span class="sd">    perpendicular construction, without changing the original constructor.</span>
 
-<span class="sd">    .. doc-example-covers: perpendicular_at</span>
-
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    .. manim:: GeoLineScene</span>
@@ -2645,6 +2643,20 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The midpoint of the segment as a 3-D array.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoLineMidpointScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoLine</span>
+
+<span class="sd">           class GeoLineMidpointScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   line = GeoLine(LEFT * 2.5, RIGHT * 2.5, color=BLUE)</span>
+<span class="sd">                   tick = Line(line.midpoint + UP * 1.2, line.midpoint + DOWN * 1.2, color=YELLOW)</span>
+<span class="sd">                   self.add(line, tick, Dot(line.midpoint, color=YELLOW))</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_point3</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">get_start</span><span class="p">()</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_end</span><span class="p">())</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span>
 
@@ -2661,6 +2673,20 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The ``n - 1`` interior division points, in order from start to end.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoLineDivisionPointsScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoLine</span>
+
+<span class="sd">           class GeoLineDivisionPointsScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   line = GeoLine(LEFT * 2.5, RIGHT * 2.5, color=BLUE)</span>
+<span class="sd">                   tick = Line(line.midpoint + UP * 1.2, line.midpoint + DOWN * 1.2, color=YELLOW)</span>
+<span class="sd">                   self.add(line, tick, VGroup(*[Dot(p, color=YELLOW) for p in line.division_points(4)]))</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
             <span class="k">return</span> <span class="p">[]</span>
@@ -2683,6 +2709,19 @@
 <span class="sd">        -------</span>
 <span class="sd">            A :class:`~manim.mobject.geometry.line.Line` centred on ``point``,</span>
 <span class="sd">            with the same length as this segment.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoLinePerpendicularAtScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoLine</span>
+
+<span class="sd">           class GeoLinePerpendicularAtScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   line = GeoLine(LEFT * 2.5, RIGHT * 2.5, color=BLUE)</span>
+<span class="sd">                   self.add(line, line.perpendicular_at(line.midpoint))</span>
 <span class="sd">        """</span>
         <span class="n">anchor</span> <span class="o">=</span> <span class="n">_point3</span><span class="p">(</span><span class="n">point</span><span class="p">)</span>
         <span class="n">direction</span> <span class="o">=</span> <span class="n">_unit</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_end</span><span class="p">()</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_start</span><span class="p">())</span>
@@ -2702,8 +2741,6 @@
 <a class="viewcode-back" href="../../reference/basic/geometry.GeoCircle.html#manim_extensions.geometry.GeoCircle">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoCircle</span><span class="p">(</span><span class="n">Circle</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A :class:`~manim.mobject.geometry.arc.Circle` with measurements and constructions.</span>
-
-<span class="sd">    .. doc-example-covers: tangent_at</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -2727,6 +2764,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The circle's diameter.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoCircleDiameterScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoCircle</span>
+
+<span class="sd">           class GeoCircleDiameterScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   circle = GeoCircle(radius=1.5, color=BLUE)</span>
+<span class="sd">                   self.add(circle, Line(circle.get_left(), circle.get_right(), color=YELLOW))</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">)</span>
 
@@ -2737,6 +2787,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The circle's circumference.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoCircleCircumferenceScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoCircle</span>
+
+<span class="sd">           class GeoCircleCircumferenceScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   circle = GeoCircle(radius=1.5, color=BLUE)</span>
+<span class="sd">                   self.add(circle)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">)</span>
 
@@ -2747,6 +2810,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The circle's area.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoCircleAreaScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoCircle</span>
+
+<span class="sd">           class GeoCircleAreaScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   circle = GeoCircle(radius=1.5, color=BLUE)</span>
+<span class="sd">                   self.add(circle)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
 
@@ -2765,6 +2841,23 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The straight chord length between the two points.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoCircleChordLengthScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoCircle</span>
+
+<span class="sd">           class GeoCircleChordLengthScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   circle = GeoCircle(radius=1.5, color=BLUE)</span>
+<span class="sd">                   center = circle.get_center()</span>
+<span class="sd">                   p1 = center + circle.radius * RIGHT</span>
+<span class="sd">                   p2 = center + circle.radius * UP</span>
+<span class="sd">                   chord = Line(p1, p2, color=YELLOW)</span>
+<span class="sd">                   self.add(circle, chord)</span>
 <span class="sd">        """</span>
         <span class="n">delta</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">angle_2</span> <span class="o">-</span> <span class="n">angle_1</span><span class="p">)</span>
         <span class="k">return</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">)</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">delta</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">))</span></div>
@@ -2784,6 +2877,23 @@
 <span class="sd">        -------</span>
 <span class="sd">            The chord's distance from the centre.  When ``chord_len`` exceeds</span>
 <span class="sd">            the diameter the distance is clamped to zero.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoCircleChordDistanceScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoCircle</span>
+
+<span class="sd">           class GeoCircleChordDistanceScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   circle = GeoCircle(radius=1.5, color=BLUE)</span>
+<span class="sd">                   center = circle.get_center()</span>
+<span class="sd">                   p1 = center + circle.radius * RIGHT</span>
+<span class="sd">                   p2 = center + circle.radius * UP</span>
+<span class="sd">                   chord = Line(p1, p2, color=YELLOW)</span>
+<span class="sd">                   self.add(circle, chord)</span>
 <span class="sd">        """</span>
         <span class="n">squared</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="p">(</span><span class="n">chord_len</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">squared</span><span class="p">)</span></div>
@@ -2802,6 +2912,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            A :class:`~manim.mobject.geometry.line.Line` tangent to the circle.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoCircleTangentAtScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoCircle</span>
+
+<span class="sd">           class GeoCircleTangentAtScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   circle = GeoCircle(radius=1.5, color=BLUE)</span>
+<span class="sd">                   self.add(circle, circle.tangent_at(PI / 4))</span>
 <span class="sd">        """</span>
         <span class="n">center</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_center</span><span class="p">()</span>
         <span class="n">radial</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">])</span>
@@ -2844,6 +2967,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The semi-major axis length ``a``.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoEllipseSemiMajorScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoEllipse</span>
+
+<span class="sd">           class GeoEllipseSemiMajorScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   ellipse = GeoEllipse(width=4, height=2, color=BLUE)</span>
+<span class="sd">                   self.add(ellipse, Line(ellipse.get_left(), ellipse.get_right(), color=YELLOW))</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">))</span> <span class="o">/</span> <span class="mf">2.0</span>
 
@@ -2854,6 +2990,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The semi-minor axis length ``b``.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoEllipseSemiMinorScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoEllipse</span>
+
+<span class="sd">           class GeoEllipseSemiMinorScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   ellipse = GeoEllipse(width=4, height=2, color=BLUE)</span>
+<span class="sd">                   self.add(ellipse, Line(ellipse.get_top(), ellipse.get_bottom(), color=YELLOW))</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">))</span> <span class="o">/</span> <span class="mf">2.0</span>
 
@@ -2864,6 +3013,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The centre-to-focus distance :math:`c = \sqrt{a^2-b^2}`.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoEllipseFocalDistanceScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoEllipse</span>
+
+<span class="sd">           class GeoEllipseFocalDistanceScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   ellipse = GeoEllipse(width=4, height=2, color=BLUE)</span>
+<span class="sd">                   self.add(ellipse, VGroup(*[Dot(f, color=YELLOW) for f in ellipse.foci]))</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">semi_major</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">semi_minor</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
 
@@ -2874,6 +3036,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The eccentricity :math:`e = c/a`.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoEllipseEccentricityScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoEllipse</span>
+
+<span class="sd">           class GeoEllipseEccentricityScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   ellipse = GeoEllipse(width=4, height=2, color=BLUE)</span>
+<span class="sd">                   self.add(ellipse)</span>
 <span class="sd">        """</span>
         <span class="n">major</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">semi_major</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">focal_distance</span> <span class="o">/</span> <span class="n">major</span> <span class="k">if</span> <span class="n">major</span> <span class="o">&gt;</span> <span class="n">_EPS</span> <span class="k">else</span> <span class="mf">0.0</span>
@@ -2885,6 +3060,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The two focus points as 3-D arrays.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoEllipseFociScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoEllipse</span>
+
+<span class="sd">           class GeoEllipseFociScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   ellipse = GeoEllipse(width=4, height=2, color=BLUE)</span>
+<span class="sd">                   self.add(ellipse, VGroup(*[Dot(f, color=YELLOW) for f in ellipse.foci]))</span>
 <span class="sd">        """</span>
         <span class="n">center</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_center</span><span class="p">()</span>
         <span class="n">focal</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">focal_distance</span>
@@ -2905,6 +3093,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The ellipse area :math:`\pi a b`.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoEllipseAreaScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoEllipse</span>
+
+<span class="sd">           class GeoEllipseAreaScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   ellipse = GeoEllipse(width=4, height=2, color=BLUE)</span>
+<span class="sd">                   self.add(ellipse)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">semi_major</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">semi_minor</span>
 
@@ -2915,6 +3116,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The ellipse perimeter using Ramanujan's approximation.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoEllipseCircumferenceApproxScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoEllipse</span>
+
+<span class="sd">           class GeoEllipseCircumferenceApproxScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   ellipse = GeoEllipse(width=4, height=2, color=BLUE)</span>
+<span class="sd">                   self.add(ellipse)</span>
 <span class="sd">        """</span>
         <span class="n">a</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">semi_major</span>
         <span class="n">b</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">semi_minor</span>
@@ -2937,7 +3151,8 @@
 
 <span class="sd">       class GeoArcScene(Scene):</span>
 <span class="sd">           def construct(self):</span>
-<span class="sd">               arc = GeoArc(radius=1.2, angle=1.0, color=BLUE)</span>
+<span class="sd">               arc = GeoArc(radius=2.0, angle=1.4, color=BLUE)</span>
+<span class="sd">               arc.scale(2.6)</span>
 <span class="sd">               self.add(arc)</span>
 <span class="sd">    """</span>
 
@@ -2948,6 +3163,20 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The arc length :math:`r\theta`.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoArcArcLengthScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoArc</span>
+
+<span class="sd">           class GeoArcArcLengthScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   arc = GeoArc(radius=2.0, angle=1.4, color=BLUE)</span>
+<span class="sd">                   arc.scale(2.6)</span>
+<span class="sd">                   self.add(arc)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">)</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angle</span><span class="p">)</span>
 
@@ -2958,6 +3187,20 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The area of the full sector swept by the arc, :math:`\tfrac{1}{2} r^2 \theta`.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoArcSectorAreaScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoArc</span>
+
+<span class="sd">           class GeoArcSectorAreaScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   arc = GeoArc(radius=2.0, angle=1.4, color=BLUE)</span>
+<span class="sd">                   arc.scale(2.6)</span>
+<span class="sd">                   self.add(arc)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angle</span><span class="p">)</span>
 
@@ -2968,6 +3211,20 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The circular segment area (sector minus triangle).</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoArcSegmentAreaScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoArc</span>
+
+<span class="sd">           class GeoArcSegmentAreaScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   arc = GeoArc(radius=2.0, angle=1.4, color=BLUE)</span>
+<span class="sd">                   arc.scale(2.6)</span>
+<span class="sd">                   self.add(arc)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">sector_area</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span>
             <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angle</span><span class="p">)</span>
@@ -2990,7 +3247,8 @@
 
 <span class="sd">       class GeoSectorScene(Scene):</span>
 <span class="sd">           def construct(self):</span>
-<span class="sd">               sector = GeoSector(radius=1.3, angle=1.1, color=BLUE)</span>
+<span class="sd">               sector = GeoSector(radius=1.4, angle=1.2, color=BLUE)</span>
+<span class="sd">               sector.scale(1.9)</span>
 <span class="sd">               self.add(sector)</span>
 <span class="sd">    """</span>
 
@@ -3001,6 +3259,20 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The outer arc length :math:`R\theta`.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoSectorArcLengthScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoSector</span>
+
+<span class="sd">           class GeoSectorArcLengthScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   sector = GeoSector(radius=1.4, angle=1.2, color=BLUE)</span>
+<span class="sd">                   sector.scale(1.9)</span>
+<span class="sd">                   self.add(sector)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">outer_radius</span><span class="p">)</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angle</span><span class="p">)</span>
 
@@ -3011,6 +3283,20 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The sector area :math:`\tfrac{1}{2} R^2 \theta`.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoSectorAreaScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoSector</span>
+
+<span class="sd">           class GeoSectorAreaScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   sector = GeoSector(radius=1.4, angle=1.2, color=BLUE)</span>
+<span class="sd">                   sector.scale(1.9)</span>
+<span class="sd">                   self.add(sector)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">outer_radius</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angle</span><span class="p">)</span></div>
 
@@ -3042,6 +3328,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The annulus area :math:`\pi(R^2-r^2)`.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoAnnulusAreaScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoAnnulus</span>
+
+<span class="sd">           class GeoAnnulusAreaScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   ring = GeoAnnulus(inner_radius=0.6, outer_radius=1.2, color=BLUE)</span>
+<span class="sd">                   self.add(ring)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">outer_radius</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inner_radius</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span></div>
 
@@ -3062,7 +3361,8 @@
 
 <span class="sd">       class GeoAnnularSectorScene(Scene):</span>
 <span class="sd">           def construct(self):</span>
-<span class="sd">               sector = GeoAnnularSector(inner_radius=0.6, outer_radius=1.2, angle=0.9, color=BLUE)</span>
+<span class="sd">               sector = GeoAnnularSector(inner_radius=0.7, outer_radius=1.4, angle=1.0, color=BLUE)</span>
+<span class="sd">               sector.scale(2.4)</span>
 <span class="sd">               self.add(sector)</span>
 <span class="sd">    """</span>
 
@@ -3073,6 +3373,20 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The swept central angle in radians.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoAnnularSectorCentralAngleScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoAnnularSector</span>
+
+<span class="sd">           class GeoAnnularSectorCentralAngleScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   sector = GeoAnnularSector(inner_radius=0.7, outer_radius=1.4, angle=1.0, color=BLUE)</span>
+<span class="sd">                   sector.scale(2.4)</span>
+<span class="sd">                   self.add(sector)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angle</span><span class="p">)</span>
 
@@ -3083,6 +3397,20 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The inner arc length :math:`r\theta`.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoAnnularSectorInnerArcLengthScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoAnnularSector</span>
+
+<span class="sd">           class GeoAnnularSectorInnerArcLengthScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   sector = GeoAnnularSector(inner_radius=0.7, outer_radius=1.4, angle=1.0, color=BLUE)</span>
+<span class="sd">                   sector.scale(2.4)</span>
+<span class="sd">                   self.add(sector)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inner_radius</span><span class="p">)</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angle</span><span class="p">)</span>
 
@@ -3093,6 +3421,20 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The outer arc length :math:`R\theta`.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoAnnularSectorOuterArcLengthScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoAnnularSector</span>
+
+<span class="sd">           class GeoAnnularSectorOuterArcLengthScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   sector = GeoAnnularSector(inner_radius=0.7, outer_radius=1.4, angle=1.0, color=BLUE)</span>
+<span class="sd">                   sector.scale(2.4)</span>
+<span class="sd">                   self.add(sector)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">outer_radius</span><span class="p">)</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angle</span><span class="p">)</span>
 
@@ -3103,6 +3445,20 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The annular sector area :math:`\tfrac{1}{2}(R^2-r^2)\theta`.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoAnnularSectorAreaScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoAnnularSector</span>
+
+<span class="sd">           class GeoAnnularSectorAreaScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   sector = GeoAnnularSector(inner_radius=0.7, outer_radius=1.4, angle=1.0, color=BLUE)</span>
+<span class="sd">                   sector.scale(2.4)</span>
+<span class="sd">                   self.add(sector)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="p">(</span>
             <span class="mf">0.5</span>
@@ -3206,6 +3562,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The polygon vertices as an ``(N, 3)`` array.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoPolygonVerticesScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoPolygon</span>
+
+<span class="sd">           class GeoPolygonVerticesScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0], color=BLUE)</span>
+<span class="sd">                   self.add(polygon, VGroup(*[Dot(v, color=YELLOW) for v in polygon.vertices]))</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_vertices</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
 
@@ -3216,6 +3585,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            Length of every side, listed around the polygon.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoPolygonSideLengthsScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoPolygon</span>
+
+<span class="sd">           class GeoPolygonSideLengthsScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0], color=BLUE)</span>
+<span class="sd">                   self.add(polygon)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_side_lengths</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
 
@@ -3226,6 +3608,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The total perimeter.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoPolygonPerimeterScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoPolygon</span>
+
+<span class="sd">           class GeoPolygonPerimeterScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0], color=BLUE)</span>
+<span class="sd">                   self.add(polygon)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">side_lengths</span><span class="p">)</span>
 
@@ -3236,6 +3631,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The interior angles in radians, listed per vertex.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoPolygonInteriorAnglesScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoPolygon</span>
+
+<span class="sd">           class GeoPolygonInteriorAnglesScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0], color=BLUE)</span>
+<span class="sd">                   self.add(polygon)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_interior_angles</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
 
@@ -3246,6 +3654,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The shoelace polygon area.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoPolygonAreaScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoPolygon</span>
+
+<span class="sd">           class GeoPolygonAreaScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0], color=BLUE)</span>
+<span class="sd">                   self.add(polygon)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_polygon_area</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
 
@@ -3256,6 +3677,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            Whether every turn has the same orientation (convex polygon).</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoPolygonIsConvexScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoPolygon</span>
+
+<span class="sd">           class GeoPolygonIsConvexScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0], color=BLUE)</span>
+<span class="sd">                   self.add(polygon)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_is_convex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span></div>
 
@@ -3265,8 +3699,6 @@
 <a class="viewcode-back" href="../../reference/basic/geometry.GeoTriangle.html#manim_extensions.geometry.GeoTriangle">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoTriangle</span><span class="p">(</span><span class="n">Triangle</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A :class:`~manim.mobject.geometry.polygram.Triangle` with triangle centres and constructions.</span>
-
-<span class="sd">    .. doc-example-covers: medians, angle_bisectors, altitudes, perpendicular_bisectors, midsegment, circumcircle, incircle</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -3289,6 +3721,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The three vertices as a ``(3, 3)`` array.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoTriangleVerticesScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoTriangle</span>
+
+<span class="sd">           class GeoTriangleVerticesScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
+<span class="sd">                   self.add(triangle, VGroup(*[Dot(v, color=YELLOW) for v in triangle.vertices]))</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_vertices</span><span class="p">()[:</span><span class="mi">3</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
 
@@ -3299,6 +3744,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            Side lengths ``[|BC|, |CA|, |AB|]`` opposite vertices ``A, B, C``.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoTriangleSideLengthsScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoTriangle</span>
+
+<span class="sd">           class GeoTriangleSideLengthsScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
+<span class="sd">                   self.add(triangle)</span>
 <span class="sd">        """</span>
         <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">vertices</span>
         <span class="k">return</span> <span class="p">[</span><span class="n">_distance</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">),</span> <span class="n">_distance</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">a</span><span class="p">),</span> <span class="n">_distance</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)]</span>
@@ -3310,6 +3768,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The triangle perimeter.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoTrianglePerimeterScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoTriangle</span>
+
+<span class="sd">           class GeoTrianglePerimeterScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
+<span class="sd">                   self.add(triangle)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">side_lengths</span><span class="p">)</span>
 
@@ -3320,6 +3791,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            Interior angles ``[∠A, ∠B, ∠C]`` in radians.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoTriangleAnglesScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoTriangle</span>
+
+<span class="sd">           class GeoTriangleAnglesScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
+<span class="sd">                   self.add(triangle)</span>
 <span class="sd">        """</span>
         <span class="n">side_bc</span><span class="p">,</span> <span class="n">side_ca</span><span class="p">,</span> <span class="n">side_ab</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">side_lengths</span>
 
@@ -3344,6 +3828,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The triangle area.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoTriangleAreaScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoTriangle</span>
+
+<span class="sd">           class GeoTriangleAreaScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
+<span class="sd">                   self.add(triangle)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_polygon_area</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
 
@@ -3354,6 +3851,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The centroid (intersection of the medians).</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoTriangleCentroidPointScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoTriangle</span>
+
+<span class="sd">           class GeoTriangleCentroidPointScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
+<span class="sd">                   self.add(triangle, Dot(triangle.centroid_point, color=YELLOW))</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_point3</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
 
@@ -3364,6 +3874,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The circumcentre (centre of the circumcircle).</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoTriangleCircumcenterScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoTriangle</span>
+
+<span class="sd">           class GeoTriangleCircumcenterScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
+<span class="sd">                   self.add(triangle, Dot(triangle.circumcenter, color=YELLOW))</span>
 <span class="sd">        """</span>
         <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">vertices</span>
         <span class="k">return</span> <span class="n">_circumcenter</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
@@ -3375,6 +3898,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The incentre (centre of the incircle).</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoTriangleIncenterScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoTriangle</span>
+
+<span class="sd">           class GeoTriangleIncenterScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
+<span class="sd">                   self.add(triangle, Dot(triangle.incenter, color=YELLOW))</span>
 <span class="sd">        """</span>
         <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">vertices</span>
         <span class="n">side_bc</span><span class="p">,</span> <span class="n">side_ca</span><span class="p">,</span> <span class="n">side_ab</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">side_lengths</span>
@@ -3388,6 +3924,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The orthocentre (intersection of the altitudes).</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoTriangleOrthocenterScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoTriangle</span>
+
+<span class="sd">           class GeoTriangleOrthocenterScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
+<span class="sd">                   self.add(triangle, Dot(triangle.orthocenter, color=YELLOW))</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_point3</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">-</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">circumcenter</span><span class="p">)</span>
 
@@ -3446,6 +3995,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The three medians joining each vertex to the opposite midpoint.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoTriangleMediansScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoTriangle</span>
+
+<span class="sd">           class GeoTriangleMediansScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
+<span class="sd">                   self.add(triangle, triangle.medians)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cevians</span><span class="p">(</span><span class="s2">"median"</span><span class="p">)</span>
 
@@ -3456,6 +4018,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The three internal angle bisectors.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoTriangleAngleBisectorsScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoTriangle</span>
+
+<span class="sd">           class GeoTriangleAngleBisectorsScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
+<span class="sd">                   self.add(triangle, triangle.angle_bisectors)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cevians</span><span class="p">(</span><span class="s2">"bisector"</span><span class="p">)</span>
 
@@ -3466,6 +4041,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The three altitudes from each vertex to the opposite side.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoTriangleAltitudesScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoTriangle</span>
+
+<span class="sd">           class GeoTriangleAltitudesScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
+<span class="sd">                   self.add(triangle, triangle.altitudes)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cevians</span><span class="p">(</span><span class="s2">"altitude"</span><span class="p">)</span>
 
@@ -3476,6 +4064,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The three perpendicular bisectors of the sides.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoTrianglePerpendicularBisectorsScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoTriangle</span>
+
+<span class="sd">           class GeoTrianglePerpendicularBisectorsScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
+<span class="sd">                   self.add(triangle, triangle.perpendicular_bisectors)</span>
 <span class="sd">        """</span>
         <span class="n">vertices</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">vertices</span>
         <span class="n">group</span> <span class="o">=</span> <span class="n">VGroup</span><span class="p">()</span>
@@ -3503,6 +4104,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The three midsegments joining pairs of side midpoints.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoTriangleMidsegmentScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoTriangle</span>
+
+<span class="sd">           class GeoTriangleMidsegmentScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
+<span class="sd">                   self.add(triangle, triangle.midsegment)</span>
 <span class="sd">        """</span>
         <span class="n">vertices</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">vertices</span>
         <span class="n">midpoints</span> <span class="o">=</span> <span class="p">[</span>
@@ -3528,6 +4142,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The circumradius :math:`abc / (4\,\text{area})`.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoTriangleCircumradiusScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoTriangle</span>
+
+<span class="sd">           class GeoTriangleCircumradiusScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
+<span class="sd">                   self.add(triangle, Dot(triangle.circumcenter, color=YELLOW))</span>
 <span class="sd">        """</span>
         <span class="n">side_bc</span><span class="p">,</span> <span class="n">side_ca</span><span class="p">,</span> <span class="n">side_ab</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">side_lengths</span>
         <span class="n">area</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">area</span>
@@ -3540,6 +4167,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The circle through all three vertices.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoTriangleCircumcircleScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoTriangle</span>
+
+<span class="sd">           class GeoTriangleCircumcircleScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
+<span class="sd">                   self.add(triangle, triangle.circumcircle)</span>
 <span class="sd">        """</span>
         <span class="n">circle</span> <span class="o">=</span> <span class="n">Circle</span><span class="p">(</span>
             <span class="n">radius</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">circumradius</span><span class="p">,</span>
@@ -3555,6 +4195,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The inradius :math:`2\,\text{area} / \text{perimeter}`.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoTriangleInradiusScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoTriangle</span>
+
+<span class="sd">           class GeoTriangleInradiusScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
+<span class="sd">                   self.add(triangle, Dot(triangle.incenter, color=YELLOW))</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">area</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">perimeter</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">perimeter</span> <span class="o">&gt;</span> <span class="n">_EPS</span> <span class="k">else</span> <span class="mf">0.0</span>
 
@@ -3565,6 +4218,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The circle tangent to all three sides.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoTriangleIncircleScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoTriangle</span>
+
+<span class="sd">           class GeoTriangleIncircleScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
+<span class="sd">                   self.add(triangle, triangle.incircle)</span>
 <span class="sd">        """</span>
         <span class="n">circle</span> <span class="o">=</span> <span class="n">Circle</span><span class="p">(</span>
             <span class="n">radius</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">inradius</span><span class="p">,</span>
@@ -3580,6 +4246,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            Classification such as ``acute scalene`` or ``right isosceles``.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoTriangleShapeKindScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoTriangle</span>
+
+<span class="sd">           class GeoTriangleShapeKindScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
+<span class="sd">                   self.add(triangle)</span>
 <span class="sd">        """</span>
         <span class="n">largest_angle</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angles</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">largest_angle</span> <span class="o">&gt;</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">2.0</span> <span class="o">+</span> <span class="n">_EPS</span><span class="p">:</span>
@@ -3626,6 +4305,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The polygon vertices as an ``(N, 3)`` array.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoRegularPolygonVerticesScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoRegularPolygon</span>
+
+<span class="sd">           class GeoRegularPolygonVerticesScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)</span>
+<span class="sd">                   self.add(polygon, VGroup(*[Dot(v, color=YELLOW) for v in polygon.vertices]))</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_vertices</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
 
@@ -3636,6 +4328,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            Distance from the centre to a vertex.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoRegularPolygonCircumradiusScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoRegularPolygon</span>
+
+<span class="sd">           class GeoRegularPolygonCircumradiusScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)</span>
+<span class="sd">                   self.add(polygon, Line(polygon.get_center(), polygon.vertices[0], color=YELLOW))</span>
 <span class="sd">        """</span>
         <span class="n">center</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_center</span><span class="p">()</span>
         <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">center</span><span class="p">))</span>
@@ -3647,6 +4352,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The apothem (distance from the centre to a side).</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoRegularPolygonInradiusScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoRegularPolygon</span>
+
+<span class="sd">           class GeoRegularPolygonInradiusScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)</span>
+<span class="sd">                   self.add(polygon, Line(polygon.get_center(), (polygon.vertices[0] + polygon.vertices[1]) / 2, color=YELLOW))</span>
 <span class="sd">        """</span>
         <span class="n">count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">circumradius</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">count</span><span class="p">)</span>
@@ -3658,6 +4376,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            Length of one side.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoRegularPolygonSideLengthScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoRegularPolygon</span>
+
+<span class="sd">           class GeoRegularPolygonSideLengthScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)</span>
+<span class="sd">                   self.add(polygon, Line(polygon.vertices[0], polygon.vertices[1], color=YELLOW))</span>
 <span class="sd">        """</span>
         <span class="n">count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
         <span class="k">return</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">circumradius</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">count</span><span class="p">)</span>
@@ -3669,6 +4400,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The interior angle in radians, :math:`(n-2)\pi/n`.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoRegularPolygonInteriorAngleScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoRegularPolygon</span>
+
+<span class="sd">           class GeoRegularPolygonInteriorAngleScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)</span>
+<span class="sd">                   self.add(polygon)</span>
 <span class="sd">        """</span>
         <span class="n">count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
         <span class="k">return</span> <span class="p">(</span><span class="n">count</span> <span class="o">-</span> <span class="mf">2.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">count</span>
@@ -3680,6 +4424,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The exterior angle in radians, :math:`2\pi/n`.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoRegularPolygonExteriorAngleScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoRegularPolygon</span>
+
+<span class="sd">           class GeoRegularPolygonExteriorAngleScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)</span>
+<span class="sd">                   self.add(polygon)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
 
@@ -3690,6 +4447,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The angle subtended by one side at the centre, :math:`2\pi/n`.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoRegularPolygonCentralAngleScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoRegularPolygon</span>
+
+<span class="sd">           class GeoRegularPolygonCentralAngleScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)</span>
+<span class="sd">                   self.add(polygon, VGroup(Line(polygon.get_center(), polygon.vertices[0], color=YELLOW), Line(polygon.get_center(), polygon.vertices[1], color=YELLOW)))</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">exterior_angle</span>
 
@@ -3700,6 +4470,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            Number of diagonals ``n(n - 3) / 2``.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoRegularPolygonDiagonalCountScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoRegularPolygon</span>
+
+<span class="sd">           class GeoRegularPolygonDiagonalCountScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)</span>
+<span class="sd">                   self.add(polygon)</span>
 <span class="sd">        """</span>
         <span class="n">count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">count</span> <span class="o">*</span> <span class="p">(</span><span class="n">count</span> <span class="o">-</span> <span class="mi">3</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
@@ -3711,6 +4494,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            Distinct diagonal lengths, ordered by their skip count.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoRegularPolygonDiagonalLengthsScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoRegularPolygon</span>
+
+<span class="sd">           class GeoRegularPolygonDiagonalLengthsScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)</span>
+<span class="sd">                   self.add(polygon)</span>
 <span class="sd">        """</span>
         <span class="n">count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
         <span class="n">radius</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">circumradius</span>
@@ -3726,6 +4522,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The regular-polygon area, :math:`\tfrac{1}{2} n R^2 \sin(2\pi/n)`.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoRegularPolygonAreaScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoRegularPolygon</span>
+
+<span class="sd">           class GeoRegularPolygonAreaScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)</span>
+<span class="sd">                   self.add(polygon)</span>
 <span class="sd">        """</span>
         <span class="n">count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
         <span class="k">return</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">count</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">circumradius</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">count</span><span class="p">)</span></div>
@@ -3747,7 +4556,8 @@
 
 <span class="sd">       class GeoRectangleScene(Scene):</span>
 <span class="sd">           def construct(self):</span>
-<span class="sd">               rectangle = GeoRectangle(width=3, height=1.5, color=BLUE)</span>
+<span class="sd">               rectangle = GeoRectangle(width=3.4, height=1.8, color=BLUE)</span>
+<span class="sd">               rectangle.scale(1.25)</span>
 <span class="sd">               self.add(rectangle)</span>
 <span class="sd">    """</span>
 
@@ -3758,6 +4568,20 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            Length of a diagonal.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoRectangleDiagonalLengthScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoRectangle</span>
+
+<span class="sd">           class GeoRectangleDiagonalLengthScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   rectangle = GeoRectangle(width=3.4, height=1.8, color=BLUE)</span>
+<span class="sd">                   rectangle.scale(1.25)</span>
+<span class="sd">                   self.add(rectangle, Line(rectangle.get_corner(UL), rectangle.get_corner(DR), color=YELLOW))</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
 
@@ -3768,6 +4592,20 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The acute angle between the two diagonals, in radians.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoRectangleDiagonalAngleScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoRectangle</span>
+
+<span class="sd">           class GeoRectangleDiagonalAngleScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   rectangle = GeoRectangle(width=3.4, height=1.8, color=BLUE)</span>
+<span class="sd">                   rectangle.scale(1.25)</span>
+<span class="sd">                   self.add(rectangle, VGroup(Line(rectangle.get_corner(UL), rectangle.get_corner(DR), color=YELLOW), Line(rectangle.get_corner(UR), rectangle.get_corner(DL), color=YELLOW)))</span>
 <span class="sd">        """</span>
         <span class="n">long_side</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">))</span>
         <span class="n">short_side</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">))</span>
@@ -3780,6 +4618,20 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The rectangle area.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoRectangleAreaScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoRectangle</span>
+
+<span class="sd">           class GeoRectangleAreaScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   rectangle = GeoRectangle(width=3.4, height=1.8, color=BLUE)</span>
+<span class="sd">                   rectangle.scale(1.25)</span>
+<span class="sd">                   self.add(rectangle)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">)</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">)</span></div>
 
@@ -3800,7 +4652,8 @@
 
 <span class="sd">       class GeoSquareScene(Scene):</span>
 <span class="sd">           def construct(self):</span>
-<span class="sd">               square = GeoSquare(side_length=1.8, color=BLUE)</span>
+<span class="sd">               square = GeoSquare(side_length=2.0, color=BLUE)</span>
+<span class="sd">               square.scale(1.6)</span>
 <span class="sd">               self.add(square)</span>
 <span class="sd">    """</span></div>
 
@@ -3821,7 +4674,8 @@
 
 <span class="sd">       class GeoAngleScene(Scene):</span>
 <span class="sd">           def construct(self):</span>
-<span class="sd">               angle = GeoAngle(Line(ORIGIN, RIGHT), Line(ORIGIN, UP), color=BLUE)</span>
+<span class="sd">               angle = GeoAngle(Line(ORIGIN, RIGHT * 2), Line(ORIGIN, UP * 2), color=BLUE)</span>
+<span class="sd">               angle.scale(5.0)</span>
 <span class="sd">               self.add(angle)</span>
 <span class="sd">    """</span>
 
@@ -3832,6 +4686,20 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The actual angle measure in radians.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoAngleMeasureScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoAngle</span>
+
+<span class="sd">           class GeoAngleMeasureScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   angle = GeoAngle(Line(ORIGIN, RIGHT * 2), Line(ORIGIN, UP * 2), color=BLUE)</span>
+<span class="sd">                   angle.scale(5.0)</span>
+<span class="sd">                   self.add(angle)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_value</span><span class="p">())</span>
 
@@ -3842,6 +4710,20 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The supplementary angle :math:`\pi - \text{measure}`.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoAngleSupplementScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoAngle</span>
+
+<span class="sd">           class GeoAngleSupplementScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   angle = GeoAngle(Line(ORIGIN, RIGHT * 2), Line(ORIGIN, UP * 2), color=BLUE)</span>
+<span class="sd">                   angle.scale(5.0)</span>
+<span class="sd">                   self.add(angle)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">measure</span>
 
@@ -3852,6 +4734,20 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">            The complementary angle :math:`\pi/2 - \text{measure}`.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        .. manim:: GeoAngleComplementScene</span>
+<span class="sd">           :save_last_frame:</span>
+
+<span class="sd">           from manim import *</span>
+<span class="sd">           from manim_extensions import GeoAngle</span>
+
+<span class="sd">           class GeoAngleComplementScene(Scene):</span>
+<span class="sd">               def construct(self):</span>
+<span class="sd">                   angle = GeoAngle(Line(ORIGIN, RIGHT * 2), Line(ORIGIN, UP * 2), color=BLUE)</span>
+<span class="sd">                   angle.scale(5.0)</span>
+<span class="sd">                   self.add(angle)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">2.0</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">measure</span></div>
 

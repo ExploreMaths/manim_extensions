@@ -1559,7 +1559,21 @@ perpendicular construction, without changing the original constructor.</p>
 <dd class="field-odd"><p>The midpoint of the segment as a 3-D array.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geolinemidpointscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoLineMidpointScene <a class="headerlink" href="#geolinemidpointscene">¶</a></p><img alt="../../_images/GeoLineMidpointScene-c93ce436.png" class="align-center" src="../../_images/GeoLineMidpointScene-c93ce436.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoLine</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoLineMidpointScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">line</span> <span class="o">=</span> <span class="n">GeoLine</span><span class="p">(</span><span class="n">LEFT</span> <span class="o">*</span> <span class="mf">2.5</span><span class="p">,</span> <span class="n">RIGHT</span> <span class="o">*</span> <span class="mf">2.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="n">tick</span> <span class="o">=</span> <span class="n">Line</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">midpoint</span> <span class="o">+</span> <span class="n">UP</span> <span class="o">*</span> <span class="mf">1.2</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">midpoint</span> <span class="o">+</span> <span class="n">DOWN</span> <span class="o">*</span> <span class="mf">1.2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">tick</span><span class="p">,</span> <span class="n">Dot</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">midpoint</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">))</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoLine.division_points">
@@ -1576,7 +1590,21 @@ perpendicular construction, without changing the original constructor.</p>
 <dd class="field-odd"><p>The <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">-</span> <span class="pre">1</span></code> interior division points, in order from start to end.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geolinedivisionpointsscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoLineDivisionPointsScene <a class="headerlink" href="#geolinedivisionpointsscene">¶</a></p><img alt="../../_images/GeoLineDivisionPointsScene-e1ad5733.png" class="align-center" src="../../_images/GeoLineDivisionPointsScene-e1ad5733.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoLine</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoLineDivisionPointsScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">line</span> <span class="o">=</span> <span class="n">GeoLine</span><span class="p">(</span><span class="n">LEFT</span> <span class="o">*</span> <span class="mf">2.5</span><span class="p">,</span> <span class="n">RIGHT</span> <span class="o">*</span> <span class="mf">2.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="n">tick</span> <span class="o">=</span> <span class="n">Line</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">midpoint</span> <span class="o">+</span> <span class="n">UP</span> <span class="o">*</span> <span class="mf">1.2</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">midpoint</span> <span class="o">+</span> <span class="n">DOWN</span> <span class="o">*</span> <span class="mf">1.2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">tick</span><span class="p">,</span> <span class="n">VGroup</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">Dot</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">line</span><span class="o">.</span><span class="n">division_points</span><span class="p">(</span><span class="mi">4</span><span class="p">)]))</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoLine.perpendicular_at">
@@ -1594,7 +1622,20 @@ perpendicular construction, without changing the original constructor.</p>
 with the same length as this segment.</p>
 </dd>
 </dl>
-</dd></dl>
+<p class="rubric">Examples</p>
+<div id="geolineperpendicularatscene" class="admonition admonition-manim-example">
+
+<p class="admonition-title">Example: GeoLinePerpendicularAtScene <a class="headerlink" href="#geolineperpendicularatscene">¶</a></p><img alt="../../_images/GeoLinePerpendicularAtScene-9890bc41.png" class="align-center" src="../../_images/GeoLinePerpendicularAtScene-9890bc41.png" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoLine</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GeoLinePerpendicularAtScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">line</span> <span class="o">=</span> <span class="n">GeoLine</span><span class="p">(</span><span class="n">LEFT</span> <span class="o">*</span> <span class="mf">2.5</span><span class="p">,</span> <span class="n">RIGHT</span> <span class="o">*</span> <span class="mf">2.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">perpendicular_at</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">midpoint</span><span class="p">))</span>
+</pre></div>
+</div>
+</div></dd></dl>
 
 </dd></dl>
 
