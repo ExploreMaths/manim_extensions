@@ -1,0 +1,146 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="372pt" height="137pt" viewBox="0.00 0.00 372.00 137.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 132.95)">
+<ns0:title>inheritancef2dbf79c0a</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>ABC</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="https://docs.python.org/3/library/abc.html#abc.ABC" ns1:title="Helper class that provides a standard way to create an ABC using" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0" points="36.83,-19.95 9.38,-19.95 9.38,0 36.83,0 36.83,-19.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="23.1" y="-6.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">ABC</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node6" class="node">
+<ns0:title>ProgrammingLanguage</ns0:title>
+<ns0:g id="a_node6"><ns0:a ns1:href="../reference/code_blocks/ProgrammingLanguage.html#manim_extensions.code_blocks.ProgrammingLanguage" ns1:title="A programming language used to render :class:`~manim_extensions.code_blocks.CodeBlock` objects." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="188.65,-19.95 68.2,-19.95 68.2,0 188.65,0 188.65,-19.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="128.43" y="-6.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">ProgrammingLanguage</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>ABC-&gt;ProgrammingLanguage</ns0:title>
+<ns0:path fill="none" stroke="black" d="M36.77,-9.98C43.58,-9.98 52.54,-9.98 62.19,-9.98" />
+<ns0:polygon fill="black" stroke="black" points="62.1,-11.73 67.1,-9.98 62.1,-8.23 62.1,-11.73" />
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>CodeBlock</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="../reference/code_blocks/CodeBlock.html#manim_extensions.code_blocks.CodeBlock" ns1:title="A block of code. By default code blocks are rendered as :class:`~manim.mobject.text.text_mobject.MarkupText` objects with ``BackgroundRectangles`` behind them. Furthermore, a title with the name and color of the language is rendered above the code block on the left-hand side. Syntax highlighting is done using ``TextMates`` by extracting ``.tmLanguage.json`` files from ``microsoft/vscode``. See https://github.com/microsoft/vscode/tree/main/extensions." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="364.05,-50.95 305.1,-50.95 305.1,-31 364.05,-31 364.05,-50.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="334.57" y="-37.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">CodeBlock</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>VGroup</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VGroup.html#manim.mobject.types.vectorized_mobject.VGroup" ns1:title="A group of vectorized mobjects." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="268.48,-50.95 225.28,-50.95 225.28,-31 268.48,-31 268.48,-50.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="246.88" y="-37.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">VGroup</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>VGroup-&gt;CodeBlock</ns0:title>
+<ns0:path fill="none" stroke="black" d="M268.18,-40.98C277.37,-40.98 288.48,-40.98 298.92,-40.98" />
+<ns0:polygon fill="black" stroke="black" points="298.79,-42.73 303.79,-40.98 298.79,-39.23 298.79,-42.73" />
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>Generic</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="https://docs.python.org/3/library/typing.html#typing.Generic" ns1:title="Abstract base class for generic types." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0" points="45.45,-97.95 0.75,-97.95 0.75,-78 45.45,-78 45.45,-97.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="23.1" y="-84.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">Generic</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node7" class="node">
+<ns0:title>Protocol</ns0:title>
+<ns0:g id="a_node7"><ns0:a ns1:href="https://docs.python.org/3/library/typing.html#typing.Protocol" ns1:title="Base class for protocol classes." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0" points="151.9,-97.95 104.95,-97.95 104.95,-78 151.9,-78 151.9,-97.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="128.43" y="-84.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">Protocol</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>Generic-&gt;Protocol</ns0:title>
+<ns0:path fill="none" stroke="black" d="M45.01,-87.97C60.55,-87.97 81.94,-87.97 99.03,-87.97" />
+<ns0:polygon fill="black" stroke="black" points="98.6,-89.73 103.6,-87.98 98.6,-86.23 98.6,-89.73" />
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>Mobject</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.mobject.Mobject.html#manim.mobject.mobject.Mobject" ns1:title="Mathematical Object: base class for objects that can be displayed on screen." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="46.2,-50.95 0,-50.95 0,-31 46.2,-31 46.2,-50.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="23.1" y="-37.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">Mobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node11" class="node">
+<ns0:title>VMobject</ns0:title>
+<ns0:g id="a_node11"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html#manim.mobject.types.vectorized_mobject.VMobject" ns1:title="A vectorized mobject." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="154.9,-50.95 101.95,-50.95 101.95,-31 154.9,-31 154.9,-50.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="128.43" y="-37.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">VMobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge7" class="edge">
+<ns0:title>Mobject-&gt;VMobject</ns0:title>
+<ns0:path fill="none" stroke="black" d="M46.01,-40.98C60.55,-40.98 79.86,-40.98 96.02,-40.98" />
+<ns0:polygon fill="black" stroke="black" points="95.76,-42.73 100.76,-40.98 95.76,-39.23 95.76,-42.73" />
+</ns0:g>
+
+<ns0:g id="node9" class="node">
+<ns0:title>TokenLike</ns0:title>
+<ns0:g id="a_node9"><ns0:a ns1:href="../reference/code_blocks/TokenLike.html#manim_extensions.code_blocks.TokenLike" ns1:title="A tokenizer token with a type name." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="274.1,-112.95 219.65,-112.95 219.65,-93 274.1,-93 274.1,-112.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="246.88" y="-99.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">TokenLike</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge4" class="edge">
+<ns0:title>Protocol-&gt;TokenLike</ns0:title>
+<ns0:path fill="none" stroke="black" d="M151.88,-90.87C169.34,-93.12 193.8,-96.27 213.39,-98.79" />
+<ns0:polygon fill="black" stroke="black" points="213.15,-100.52 218.33,-99.43 213.6,-97.05 213.15,-100.52" />
+</ns0:g>
+
+<ns0:g id="node10" class="node">
+<ns0:title>TokenizerLike</ns0:title>
+<ns0:g id="a_node10"><ns0:a ns1:href="../reference/code_blocks/TokenizerLike.html#manim_extensions.code_blocks.TokenizerLike" ns1:title="A tokenizer that splits one line into tokens." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="283.1,-81.95 210.65,-81.95 210.65,-62 283.1,-62 283.1,-81.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="246.88" y="-68.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">TokenizerLike</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge5" class="edge">
+<ns0:title>Protocol-&gt;TokenizerLike</ns0:title>
+<ns0:path fill="none" stroke="black" d="M151.88,-84.89C166.71,-82.85 186.6,-80.12 204.27,-77.69" />
+<ns0:polygon fill="black" stroke="black" points="204.44,-79.43 209.16,-77.02 203.97,-75.97 204.44,-79.43" />
+</ns0:g>
+
+<ns0:g id="node8" class="node">
+<ns0:title>Theme</ns0:title>
+<ns0:g id="a_node8"><ns0:a ns1:href="../reference/code_blocks/Theme.html#manim_extensions.code_blocks.Theme" ns1:title="A theme used to syntax highlight a :class:`~manim_extensions.code_blocks.CodeBlock`." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="43.58,-128.95 2.63,-128.95 2.63,-109 43.58,-109 43.58,-128.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="23.1" y="-115.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">Theme</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge6" class="edge">
+<ns0:title>VMobject-&gt;VGroup</ns0:title>
+<ns0:path fill="none" stroke="black" d="M154.69,-40.98C173.68,-40.98 199.65,-40.98 219.02,-40.98" />
+<ns0:polygon fill="black" stroke="black" points="218.8,-42.73 223.8,-40.98 218.8,-39.23 218.8,-42.73" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

@@ -1,0 +1,197 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="501pt" height="168pt" viewBox="0.00 0.00 501.00 168.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 163.95)">
+<ns0:title>inheritanceea1e769166</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>Enum</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="https://docs.python.org/3/library/enum.html#enum.Enum" ns1:title="Create a collection of name/value pairs." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0" points="40.58,-35.95 5.63,-35.95 5.63,-16 40.58,-16 40.58,-35.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="23.1" y="-22.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">Enum</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>MArrayDirection</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="../reference/data_structures/m_enum.MArrayDirection.html#manim_extensions.data_structures.m_enum.MArrayDirection" ns1:title="Serves as the direction for :class:`~manim_extensions.data_structures.m_array.MArray`." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="167.28,-50.95 80.58,-50.95 80.58,-31 167.28,-31 167.28,-50.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="123.93" y="-37.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">MArrayDirection</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>Enum-&gt;MArrayDirection</ns0:title>
+<ns0:path fill="none" stroke="black" d="M40.42,-28.45C49.85,-29.88 62.26,-31.77 74.57,-33.64" />
+<ns0:polygon fill="black" stroke="black" points="74.29,-35.36 79.5,-34.38 74.81,-31.9 74.29,-35.36" />
+</ns0:g>
+
+<ns0:g id="node7" class="node">
+<ns0:title>MArrayElementComp</ns0:title>
+<ns0:g id="a_node7"><ns0:a ns1:href="../reference/data_structures/m_enum.MArrayElementComp.html#manim_extensions.data_structures.m_enum.MArrayElementComp" ns1:title="Refers to individual component :class:`~manim.mobject.mobject.Mobject` s of :class:`~manim_extensions.data_structures.m_array.MArrayElement`." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="179.65,-19.95 68.2,-19.95 68.2,0 179.65,0 179.65,-19.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="123.93" y="-6.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">MArrayElementComp</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge4" class="edge">
+<ns0:title>Enum-&gt;MArrayElementComp</ns0:title>
+<ns0:path fill="none" stroke="black" d="M40.42,-23.33C46.71,-22.31 54.33,-21.08 62.36,-19.78" />
+<ns0:polygon fill="black" stroke="black" points="62.41,-21.55 67.07,-19.02 61.85,-18.09 62.41,-21.55" />
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>Generic</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="https://docs.python.org/3/library/typing.html#typing.Generic" ns1:title="Abstract base class for generic types." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0" points="45.45,-81.95 0.75,-81.95 0.75,-62 45.45,-62 45.45,-81.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="23.1" y="-68.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">Generic</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node12" class="node">
+<ns0:title>Protocol</ns0:title>
+<ns0:g id="a_node12"><ns0:a ns1:href="https://docs.python.org/3/library/typing.html#typing.Protocol" ns1:title="Base class for protocol classes." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0" points="147.4,-81.95 100.45,-81.95 100.45,-62 147.4,-62 147.4,-81.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="123.93" y="-68.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">Protocol</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge8" class="edge">
+<ns0:title>Generic-&gt;Protocol</ns0:title>
+<ns0:path fill="none" stroke="black" d="M45.06,-71.97C59.34,-71.97 78.42,-71.97 94.12,-71.97" />
+<ns0:polygon fill="black" stroke="black" points="94.11,-73.73 99.11,-71.98 94.11,-70.23 94.11,-73.73" />
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>MArray</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="../reference/data_structures/m_array.MArray.html#manim_extensions.data_structures.m_array.MArray" ns1:title="A class that represents an array." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="379.05,-159.95 336.6,-159.95 336.6,-140 379.05,-140 379.05,-159.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="357.82" y="-146.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">MArray</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>VGroup</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VGroup.html#manim.mobject.types.vectorized_mobject.VGroup" ns1:title="A group of vectorized mobjects." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="261.73,-112.95 218.53,-112.95 218.53,-93 261.73,-93 261.73,-112.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="240.12" y="-99.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">VGroup</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>VGroup-&gt;MArray</ns0:title>
+<ns0:path fill="none" stroke="black" d="M257.87,-112.87C269.55,-119.49 285.67,-128.03 300.6,-133.97 310.19,-137.79 321.04,-141.1 330.63,-143.71" />
+<ns0:polygon fill="black" stroke="black" points="329.98,-145.34 335.26,-144.93 330.87,-141.96 329.98,-145.34" />
+</ns0:g>
+
+<ns0:g id="node6" class="node">
+<ns0:title>MArrayElement</ns0:title>
+<ns0:g id="a_node6"><ns0:a ns1:href="../reference/data_structures/m_array.MArrayElement.html#manim_extensions.data_structures.m_array.MArrayElement" ns1:title="A class that represents an array element." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="399.3,-128.95 316.35,-128.95 316.35,-109 399.3,-109 399.3,-128.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="357.82" y="-115.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">MArrayElement</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>VGroup-&gt;MArrayElement</ns0:title>
+<ns0:path fill="none" stroke="black" d="M261.54,-105.8C275.06,-107.67 293.36,-110.2 310.31,-112.54" />
+<ns0:polygon fill="black" stroke="black" points="309.79,-114.24 314.99,-113.19 310.27,-110.77 309.79,-114.24" />
+</ns0:g>
+
+<ns0:g id="node8" class="node">
+<ns0:title>MArrayPointer</ns0:title>
+<ns0:g id="a_node8"><ns0:a ns1:href="../reference/data_structures/m_array.MArrayPointer.html#manim_extensions.data_structures.m_array.MArrayPointer" ns1:title="A class that represents a pointer." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="396.3,-97.95 319.35,-97.95 319.35,-78 396.3,-78 396.3,-97.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="357.82" y="-84.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">MArrayPointer</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge5" class="edge">
+<ns0:title>VGroup-&gt;MArrayPointer</ns0:title>
+<ns0:path fill="none" stroke="black" d="M261.54,-100.33C275.87,-98.47 295.57,-95.92 313.34,-93.61" />
+<ns0:polygon fill="black" stroke="black" points="313.55,-95.35 318.28,-92.97 313.1,-91.88 313.55,-95.35" />
+</ns0:g>
+
+<ns0:g id="node9" class="node">
+<ns0:title>MArraySlidingWindow</ns0:title>
+<ns0:g id="a_node9"><ns0:a ns1:href="../reference/data_structures/m_array.MArraySlidingWindow.html#manim_extensions.data_structures.m_array.MArraySlidingWindow" ns1:title="A class that represents a sliding window." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="415.05,-66.95 300.6,-66.95 300.6,-47 415.05,-47 415.05,-66.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="357.82" y="-53.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">MArraySlidingWindow</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge6" class="edge">
+<ns0:title>VGroup-&gt;MArraySlidingWindow</ns0:title>
+<ns0:path fill="none" stroke="black" d="M261.63,-94.93C267.22,-92.55 273.22,-89.81 278.6,-86.97 288.85,-81.57 290.03,-77.72 300.6,-72.97 303.72,-71.57 307,-70.26 310.34,-69.04" />
+<ns0:polygon fill="black" stroke="black" points="310.81,-70.73 314.96,-67.44 309.66,-67.43 310.81,-70.73" />
+</ns0:g>
+
+<ns0:g id="node10" class="node">
+<ns0:title>MVariable</ns0:title>
+<ns0:g id="a_node10"><ns0:a ns1:href="../reference/data_structures/m_variable.MVariable.html#manim_extensions.data_structures.m_variable.MVariable" ns1:title="A class that represents a variable." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="493,-128.95 437.05,-128.95 437.05,-109 493,-109 493,-128.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="465.02" y="-115.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">MVariable</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge7" class="edge">
+<ns0:title>MArrayElement-&gt;MVariable</ns0:title>
+<ns0:path fill="none" stroke="black" d="M399.2,-118.97C409.65,-118.97 420.79,-118.97 430.84,-118.97" />
+<ns0:polygon fill="black" stroke="black" points="430.74,-120.73 435.74,-118.98 430.74,-117.23 430.74,-120.73" />
+</ns0:g>
+
+<ns0:g id="node11" class="node">
+<ns0:title>Mobject</ns0:title>
+<ns0:g id="a_node11"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.mobject.Mobject.html#manim.mobject.mobject.Mobject" ns1:title="Mathematical Object: base class for objects that can be displayed on screen." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="46.2,-112.95 0,-112.95 0,-93 46.2,-93 46.2,-112.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="23.1" y="-99.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">Mobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node14" class="node">
+<ns0:title>VMobject</ns0:title>
+<ns0:g id="a_node14"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html#manim.mobject.types.vectorized_mobject.VMobject" ns1:title="A vectorized mobject." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="150.4,-112.95 97.45,-112.95 97.45,-93 150.4,-93 150.4,-112.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="123.93" y="-99.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">VMobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge11" class="edge">
+<ns0:title>Mobject-&gt;VMobject</ns0:title>
+<ns0:path fill="none" stroke="black" d="M46.03,-102.97C59.37,-102.97 76.62,-102.97 91.4,-102.97" />
+<ns0:polygon fill="black" stroke="black" points="91.05,-104.73 96.05,-102.98 91.05,-101.23 91.05,-104.73" />
+</ns0:g>
+
+<ns0:g id="node13" class="node">
+<ns0:title>UpdateIndices</ns0:title>
+<ns0:g id="a_node13"><ns0:a ns1:href="../reference/data_structures/m_array.UpdateIndices.html#manim_extensions.data_structures.m_array.UpdateIndices" ns1:title="Callable protocol for the index-updating function returned by element removal." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="278.6,-81.95 201.65,-81.95 201.65,-62 278.6,-62 278.6,-81.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="240.12" y="-68.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">UpdateIndices</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge9" class="edge">
+<ns0:title>Protocol-&gt;UpdateIndices</ns0:title>
+<ns0:path fill="none" stroke="black" d="M147.22,-71.97C160.97,-71.97 179.08,-71.97 195.58,-71.97" />
+<ns0:polygon fill="black" stroke="black" points="195.54,-73.73 200.54,-71.98 195.54,-70.23 195.54,-73.73" />
+</ns0:g>
+
+<ns0:g id="edge10" class="edge">
+<ns0:title>VMobject-&gt;VGroup</ns0:title>
+<ns0:path fill="none" stroke="black" d="M150.27,-102.97C168.81,-102.97 193.89,-102.97 212.68,-102.97" />
+<ns0:polygon fill="black" stroke="black" points="212.28,-104.73 217.28,-102.98 212.28,-101.23 212.28,-104.73" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

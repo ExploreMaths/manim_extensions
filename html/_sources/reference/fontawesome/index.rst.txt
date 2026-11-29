@@ -22,6 +22,11 @@ into Manim. It bundles 2 000+ SVG icons in three styles — **brand**,
 The code is bundled inside ``manim_extensions`` as the
 :mod:`~manim_extensions.fontawesome` subpackage.
 
+
+.. inheritance-diagram:: manim_extensions.fontawesome.Brand manim_extensions.fontawesome.BrandEnum manim_extensions.fontawesome.Regular manim_extensions.fontawesome.RegularEnum manim_extensions.fontawesome.Solid manim_extensions.fontawesome.SolidEnum
+   :parts: 1
+   :private-bases:
+
 Usage
 -----
 

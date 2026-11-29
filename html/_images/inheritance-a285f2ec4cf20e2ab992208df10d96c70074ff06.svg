@@ -1,0 +1,380 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="884pt" height="338pt" viewBox="0.00 0.00 884.00 338.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 333.95)">
+<ns0:title>inheritancecccabaa721</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>ABC</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="https://docs.python.org/3/library/abc.html#abc.ABC" ns1:title="Helper class that provides a standard way to create an ABC using" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0" points="301.48,-174.95 274.02,-174.95 274.02,-155 301.48,-155 301.48,-174.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="287.75" y="-161.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">ABC</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node8" class="node">
+<ns0:title>ManimAutomaton</ns0:title>
+<ns0:g id="a_node8"><ns0:a ns1:href="../reference/automata/mobjects/manim_automaton.ManimAutomaton.html#manim_extensions.automata.mobjects.manim_automaton.ManimAutomaton" ns1:title="Graphical finite-state automaton for animating state transitions." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="470.93,-174.95 375.97,-174.95 375.97,-155 470.93,-155 470.93,-174.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="423.45" y="-161.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">ManimAutomaton</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge4" class="edge">
+<ns0:title>ABC-&gt;ManimAutomaton</ns0:title>
+<ns0:path fill="none" stroke="black" d="M301.09,-164.97C316.7,-164.97 344.59,-164.97 369.7,-164.97" />
+<ns0:polygon fill="black" stroke="black" points="369.5,-166.73 374.5,-164.98 369.5,-163.23 369.5,-166.73" />
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>FiniteStateAutomaton</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="../reference/automata/mobjects/automata_dependencies/automata.FiniteStateAutomaton.html#manim_extensions.automata.mobjects.automata_dependencies.automata.FiniteStateAutomaton" ns1:title="Formal finite-state automaton model." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="344.6,-205.95 230.9,-205.95 230.9,-186 344.6,-186 344.6,-205.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="287.75" y="-192.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">FiniteStateAutomaton</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>FiniteStateAutomaton-&gt;ManimAutomaton</ns0:title>
+<ns0:path fill="none" stroke="black" d="M331.42,-186.08C344.81,-182.98 359.69,-179.53 373.48,-176.33" />
+<ns0:polygon fill="black" stroke="black" points="373.78,-178.06 378.25,-175.22 372.99,-174.65 373.78,-178.06" />
+</ns0:g>
+
+<ns0:g id="node22" class="node">
+<ns0:title>PushDownAutomaton</ns0:title>
+<ns0:g id="a_node22"><ns0:a ns1:href="../reference/automata/mobjects/automata_dependencies/automata.PushDownAutomaton.html#manim_extensions.automata.mobjects.automata_dependencies.automata.PushDownAutomaton" ns1:title="Formal pushdown automaton model." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="479.55,-205.95 367.35,-205.95 367.35,-186 479.55,-186 479.55,-205.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="423.45" y="-192.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">PushDownAutomaton</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge16" class="edge">
+<ns0:title>FiniteStateAutomaton-&gt;PushDownAutomaton</ns0:title>
+<ns0:path fill="none" stroke="black" d="M344.29,-195.97C349.98,-195.97 355.78,-195.97 361.53,-195.97" />
+<ns0:polygon fill="black" stroke="black" points="361.22,-197.73 366.22,-195.98 361.21,-194.23 361.22,-197.73" />
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>Generic</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="https://docs.python.org/3/library/typing.html#typing.Generic" ns1:title="Abstract base class for generic types." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0" points="89.33,-236.95 44.63,-236.95 44.63,-217 89.33,-217 89.33,-236.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="66.98" y="-223.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">Generic</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node21" class="node">
+<ns0:title>Protocol</ns0:title>
+<ns0:g id="a_node21"><ns0:a ns1:href="https://docs.python.org/3/library/typing.html#typing.Protocol" ns1:title="Base class for protocol classes." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0" points="205.9,-236.95 158.95,-236.95 158.95,-217 205.9,-217 205.9,-236.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="182.43" y="-223.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">Protocol</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge15" class="edge">
+<ns0:title>Generic-&gt;Protocol</ns0:title>
+<ns0:path fill="none" stroke="black" d="M89.31,-226.97C107.19,-226.97 132.88,-226.97 152.58,-226.97" />
+<ns0:polygon fill="black" stroke="black" points="152.5,-228.73 157.5,-226.98 152.5,-225.23 152.5,-228.73" />
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>ManimAnimations</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="../reference/automata/mobjects/manim_animations.ManimAnimations.html#manim_extensions.automata.mobjects.manim_animations.ManimAnimations" ns1:title="Default animation strategy for automata visualisation." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="115.2,-267.95 18.75,-267.95 18.75,-248 115.2,-248 115.2,-267.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="66.98" y="-254.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">ManimAnimations</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>ManimAutomataCLI</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="../reference/automata/mobjects/manim_cli.ManimAutomataCLI.html#manim_extensions.automata.mobjects.manim_cli.ManimAutomataCLI" ns1:title="Interactive command-line assistant for building automata paths." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="118.95,-298.95 15,-298.95 15,-279 118.95,-279 118.95,-298.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="66.98" y="-285.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">ManimAutomataCLI</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node6" class="node">
+<ns0:title>ManimAutomataInput</ns0:title>
+<ns0:g id="a_node6"><ns0:a ns1:href="../reference/automata/mobjects/manim_automaton_input.ManimAutomataInput.html#manim_extensions.automata.mobjects.manim_automaton_input.ManimAutomataInput" ns1:title="Graphical representation of an input string used in automata animations." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="480.3,-112.95 366.6,-112.95 366.6,-93 480.3,-93 480.3,-112.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="423.45" y="-99.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">ManimAutomataInput</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node7" class="node">
+<ns0:title>VGroup</ns0:title>
+<ns0:g id="a_node7"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VGroup.html#manim.mobject.types.vectorized_mobject.VGroup" ns1:title="A group of vectorized mobjects." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="309.35,-112.95 266.15,-112.95 266.15,-93 309.35,-93 309.35,-112.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="287.75" y="-99.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">VGroup</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>VGroup-&gt;ManimAutomataInput</ns0:title>
+<ns0:path fill="none" stroke="black" d="M309.35,-102.97C323.17,-102.97 342.16,-102.97 360.64,-102.97" />
+<ns0:polygon fill="black" stroke="black" points="360.36,-104.73 365.36,-102.98 360.36,-101.23 360.36,-104.73" />
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>VGroup-&gt;ManimAutomaton</ns0:title>
+<ns0:path fill="none" stroke="black" d="M302.8,-112.77C317.96,-122.98 343.09,-138.86 366.6,-148.97 369.92,-150.41 373.41,-151.75 376.96,-153" />
+<ns0:polygon fill="black" stroke="black" points="376.22,-154.6 381.51,-154.54 377.34,-151.28 376.22,-154.6" />
+</ns0:g>
+
+<ns0:g id="node13" class="node">
+<ns0:title>ManimTransition</ns0:title>
+<ns0:g id="a_node13"><ns0:a ns1:href="../reference/automata/mobjects/manim_transition.ManimTransition.html#manim_extensions.automata.mobjects.manim_transition.ManimTransition" ns1:title="A visual transition arrow for automata diagrams." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="467.55,-81.95 379.35,-81.95 379.35,-62 467.55,-62 467.55,-81.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="423.45" y="-68.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">ManimTransition</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge12" class="edge">
+<ns0:title>VGroup-&gt;ManimTransition</ns0:title>
+<ns0:path fill="none" stroke="black" d="M309.35,-98.2C326.42,-94.24 351.39,-88.45 373.53,-83.32" />
+<ns0:polygon fill="black" stroke="black" points="373.74,-85.07 378.21,-82.23 372.95,-81.66 373.74,-85.07" />
+</ns0:g>
+
+<ns0:g id="node14" class="node">
+<ns0:title>ManimState</ns0:title>
+<ns0:g id="a_node14"><ns0:a ns1:href="../reference/automata/mobjects/manim_state.ManimState.html#manim_extensions.automata.mobjects.manim_state.ManimState" ns1:title="Class that describes the graphical representation of a :class:`~manim_extensions.automata.mobjects.automata_dependencies.state.State` instance," target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="456.68,-50.95 390.22,-50.95 390.22,-31 456.68,-31 456.68,-50.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="423.45" y="-37.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">ManimState</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge10" class="edge">
+<ns0:title>VGroup-&gt;ManimState</ns0:title>
+<ns0:path fill="none" stroke="black" d="M309.26,-100.41C320.48,-98.23 334.17,-94.24 344.6,-86.97 358.17,-77.52 353.03,-66.43 366.6,-56.97 371.99,-53.22 378.24,-50.34 384.58,-48.14" />
+<ns0:polygon fill="black" stroke="black" points="384.72,-49.93 388.96,-46.75 383.66,-46.59 384.72,-49.93" />
+</ns0:g>
+
+<ns0:g id="node17" class="node">
+<ns0:title>ManimTuringMachine</ns0:title>
+<ns0:g id="a_node17"><ns0:a ns1:href="../reference/automata/mobjects/manim_turing_machine.ManimTuringMachine.html#manim_extensions.automata.mobjects.manim_turing_machine.ManimTuringMachine" ns1:title="Visual Turing machine." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="479.18,-143.95 367.72,-143.95 367.72,-124 479.18,-124 479.18,-143.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="423.45" y="-130.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">ManimTuringMachine</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge13" class="edge">
+<ns0:title>VGroup-&gt;ManimTuringMachine</ns0:title>
+<ns0:path fill="none" stroke="black" d="M309.35,-107.75C326.42,-111.71 351.39,-117.5 373.53,-122.63" />
+<ns0:polygon fill="black" stroke="black" points="372.95,-124.29 378.21,-123.72 373.74,-120.88 372.95,-124.29" />
+</ns0:g>
+
+<ns0:g id="node9" class="node">
+<ns0:title>ManimDeterministicFiniteAutomaton</ns0:title>
+<ns0:g id="a_node9"><ns0:a ns1:href="../reference/automata/mobjects/manim_deterministic_finite_state_automaton.ManimDeterministicFiniteAutomaton.html#manim_extensions.automata.mobjects.manim_deterministic_finite_state_automaton.ManimDeterministicFiniteAutomaton" ns1:title="A deterministic finite automaton (DFA) with Manim visualisation." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="699.25,-189.95 511.3,-189.95 511.3,-170 699.25,-170 699.25,-189.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="605.27" y="-176.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">ManimDeterministicFiniteAutomaton</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge5" class="edge">
+<ns0:title>ManimAutomaton-&gt;ManimDeterministicFiniteAutomaton</ns0:title>
+<ns0:path fill="none" stroke="black" d="M470.76,-168.84C481.48,-169.73 493.3,-170.72 505.33,-171.72" />
+<ns0:polygon fill="black" stroke="black" points="505,-173.45 510.13,-172.12 505.29,-169.96 505,-173.45" />
+</ns0:g>
+
+<ns0:g id="node10" class="node">
+<ns0:title>ManimNondeterministicFiniteAutomaton</ns0:title>
+<ns0:g id="a_node10"><ns0:a ns1:href="../reference/automata/mobjects/manim_non_deterministic_finite_state_automaton.ManimNondeterministicFiniteAutomaton.html#manim_extensions.automata.mobjects.manim_non_deterministic_finite_state_automaton.ManimNondeterministicFiniteAutomaton" ns1:title="A non-deterministic finite automaton (NFA) with Manim visualisation." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="708.25,-158.95 502.3,-158.95 502.3,-139 708.25,-139 708.25,-158.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="605.27" y="-145.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">ManimNondeterministicFiniteAutomaton</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge6" class="edge">
+<ns0:title>ManimAutomaton-&gt;ManimNondeterministicFiniteAutomaton</ns0:title>
+<ns0:path fill="none" stroke="black" d="M470.76,-160.85C478.71,-160.15 487.27,-159.39 496.07,-158.6" />
+<ns0:polygon fill="black" stroke="black" points="496.18,-160.35 501.01,-158.16 495.87,-156.86 496.18,-160.35" />
+</ns0:g>
+
+<ns0:g id="node11" class="node">
+<ns0:title>ManimPushDownAutomaton</ns0:title>
+<ns0:g id="a_node11"><ns0:a ns1:href="../reference/automata/mobjects/manim_pushdown_automaton.ManimPushDownAutomaton.html#manim_extensions.automata.mobjects.manim_pushdown_automaton.ManimPushDownAutomaton" ns1:title="Pushdown automaton that also tracks a stack during simulation." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="876.2,-158.95 730.25,-158.95 730.25,-139 876.2,-139 876.2,-158.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="803.22" y="-145.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">ManimPushDownAutomaton</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge7" class="edge">
+<ns0:title>ManimNondeterministicFiniteAutomaton-&gt;ManimPushDownAutomaton</ns0:title>
+<ns0:path fill="none" stroke="black" d="M707.98,-148.97C713.41,-148.97 718.82,-148.97 724.14,-148.97" />
+<ns0:polygon fill="black" stroke="black" points="723.84,-150.73 728.84,-148.98 723.84,-147.23 723.84,-150.73" />
+</ns0:g>
+
+<ns0:g id="node12" class="node">
+<ns0:title>ManimPushDownAutomatonTransition</ns0:title>
+<ns0:g id="a_node12"><ns0:a ns1:href="../reference/automata/mobjects/manim_transition.ManimPushDownAutomatonTransition.html#manim_extensions.automata.mobjects.manim_transition.ManimPushDownAutomatonTransition" ns1:title="Visual transition arrow for pushdown automata." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="701.88,-81.95 508.67,-81.95 508.67,-62 701.88,-62 701.88,-81.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="605.27" y="-68.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">ManimPushDownAutomatonTransition</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge8" class="edge">
+<ns0:title>ManimTransition-&gt;ManimPushDownAutomatonTransition</ns0:title>
+<ns0:path fill="none" stroke="black" d="M467.52,-71.97C478.23,-71.97 490.16,-71.97 502.4,-71.97" />
+<ns0:polygon fill="black" stroke="black" points="502.31,-73.73 507.31,-71.98 502.31,-70.23 502.31,-73.73" />
+</ns0:g>
+
+<ns0:g id="node15" class="node">
+<ns0:title>State</ns0:title>
+<ns0:g id="a_node15"><ns0:a ns1:href="../reference/automata/mobjects/automata_dependencies/state.State.html#manim_extensions.automata.mobjects.automata_dependencies.state.State" ns1:title="Class that represents states." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="304.1,-50.95 271.4,-50.95 271.4,-31 304.1,-31 304.1,-50.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="287.75" y="-37.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">State</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge9" class="edge">
+<ns0:title>State-&gt;ManimState</ns0:title>
+<ns0:path fill="none" stroke="black" d="M304.09,-40.97C323.45,-40.97 357.46,-40.97 384.07,-40.97" />
+<ns0:polygon fill="black" stroke="black" points="383.8,-42.73 388.8,-40.98 383.8,-39.23 383.8,-42.73" />
+</ns0:g>
+
+<ns0:g id="node16" class="node">
+<ns0:title>Transition</ns0:title>
+<ns0:g id="a_node16"><ns0:a ns1:href="../reference/automata/mobjects/automata_dependencies/transition.Transition.html#manim_extensions.automata.mobjects.automata_dependencies.transition.Transition" ns1:title="A transition between two states." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="314.98,-81.95 260.52,-81.95 260.52,-62 314.98,-62 314.98,-81.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="287.75" y="-68.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">Transition</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge11" class="edge">
+<ns0:title>Transition-&gt;ManimTransition</ns0:title>
+<ns0:path fill="none" stroke="black" d="M314.85,-71.97C331.44,-71.97 353.45,-71.97 373.24,-71.97" />
+<ns0:polygon fill="black" stroke="black" points="373.07,-73.73 378.07,-71.98 373.07,-70.23 373.07,-73.73" />
+</ns0:g>
+
+<ns0:g id="node18" class="node">
+<ns0:title>MathTex</ns0:title>
+<ns0:g id="a_node18"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.text.tex_mobject.MathTex.html#manim.mobject.text.tex_mobject.MathTex" ns1:title="A string compiled with LaTeX in math mode." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="629.5,-19.95 581.05,-19.95 581.05,0 629.5,0 629.5,-19.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="605.27" y="-6.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">MathTex</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node27" class="node">
+<ns0:title>Token</ns0:title>
+<ns0:g id="a_node27"><ns0:a ns1:href="../reference/automata/mobjects/manim_automaton_input.Token.html#manim_extensions.automata.mobjects.manim_automaton_input.Token" ns1:title="A single input token rendered as maths text." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="820.7,-19.95 785.75,-19.95 785.75,0 820.7,0 820.7,-19.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="803.22" y="-6.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">Token</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge20" class="edge">
+<ns0:title>MathTex-&gt;Token</ns0:title>
+<ns0:path fill="none" stroke="black" d="M629.14,-9.97C666.93,-9.97 741.99,-9.97 779.61,-9.97" />
+<ns0:polygon fill="black" stroke="black" points="779.24,-11.73 784.24,-9.98 779.24,-8.23 779.24,-11.73" />
+</ns0:g>
+
+<ns0:g id="node19" class="node">
+<ns0:title>SingleStringMathTex</ns0:title>
+<ns0:g id="a_node19"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.text.tex_mobject.SingleStringMathTex.html#manim.mobject.text.tex_mobject.SingleStringMathTex" ns1:title="Elementary building block for rendering text with LaTeX." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="476.93,-19.95 369.97,-19.95 369.97,0 476.93,0 476.93,-19.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="423.45" y="-6.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">SingleStringMathTex</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge14" class="edge">
+<ns0:title>SingleStringMathTex-&gt;MathTex</ns0:title>
+<ns0:path fill="none" stroke="black" d="M476.46,-9.97C508.4,-9.97 548.15,-9.97 574.76,-9.97" />
+<ns0:polygon fill="black" stroke="black" points="574.72,-11.73 579.72,-9.98 574.72,-8.23 574.72,-11.73" />
+</ns0:g>
+
+<ns0:g id="node20" class="node">
+<ns0:title>Mobject</ns0:title>
+<ns0:g id="a_node20"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.mobject.Mobject.html#manim.mobject.mobject.Mobject" ns1:title="Mathematical Object: base class for objects that can be displayed on screen." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="90.08,-66.95 43.88,-66.95 43.88,-47 90.08,-47 90.08,-66.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="66.98" y="-53.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">Mobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node26" class="node">
+<ns0:title>VMobject</ns0:title>
+<ns0:g id="a_node26"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html#manim.mobject.types.vectorized_mobject.VMobject" ns1:title="A vectorized mobject." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="208.9,-66.95 155.95,-66.95 155.95,-47 208.9,-47 208.9,-66.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="182.43" y="-53.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">VMobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge22" class="edge">
+<ns0:title>Mobject-&gt;VMobject</ns0:title>
+<ns0:path fill="none" stroke="black" d="M89.85,-56.97C106.86,-56.97 130.69,-56.97 149.78,-56.97" />
+<ns0:polygon fill="black" stroke="black" points="149.54,-58.73 154.54,-56.98 149.54,-55.23 149.54,-58.73" />
+</ns0:g>
+
+<ns0:g id="node24" class="node">
+<ns0:title>ReadSymbol</ns0:title>
+<ns0:g id="a_node24"><ns0:a ns1:href="../reference/automata/mobjects/automata_dependencies/transition.ReadSymbol.html#manim_extensions.automata.mobjects.automata_dependencies.transition.ReadSymbol" ns1:title="Protocol for a transition symbol that exposes its TeX source." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="322.1,-236.95 253.4,-236.95 253.4,-217 322.1,-217 322.1,-236.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="287.75" y="-223.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">ReadSymbol</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge17" class="edge">
+<ns0:title>Protocol-&gt;ReadSymbol</ns0:title>
+<ns0:path fill="none" stroke="black" d="M205.84,-226.97C217.99,-226.97 233.35,-226.97 247.42,-226.97" />
+<ns0:polygon fill="black" stroke="black" points="247.26,-228.73 252.26,-226.98 247.26,-225.23 247.26,-228.73" />
+</ns0:g>
+
+<ns0:g id="node23" class="node">
+<ns0:title>PushDownAutomatonRule</ns0:title>
+<ns0:g id="a_node23"><ns0:a ns1:href="../reference/automata/mobjects/manim_pushdown_automaton.PushDownAutomatonRule.html#manim_extensions.automata.mobjects.manim_pushdown_automaton.PushDownAutomatonRule" ns1:title="A single pushdown-automaton transition rule." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="133.95,-329.95 0,-329.95 0,-310 133.95,-310 133.95,-329.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="66.98" y="-316.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">PushDownAutomatonRule</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node25" class="node">
+<ns0:title>SVGMobject</ns0:title>
+<ns0:g id="a_node25"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.svg.svg_mobject.SVGMobject.html#manim.mobject.svg.svg_mobject.SVGMobject" ns1:title="A vectorized mobject created from importing an SVG file." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="320.98,-19.95 254.53,-19.95 254.53,0 320.98,0 320.98,-19.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="287.75" y="-6.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">SVGMobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge19" class="edge">
+<ns0:title>SVGMobject-&gt;SingleStringMathTex</ns0:title>
+<ns0:path fill="none" stroke="black" d="M320.77,-9.97C333.69,-9.97 349,-9.97 363.78,-9.97" />
+<ns0:polygon fill="black" stroke="black" points="363.55,-11.73 368.55,-9.98 363.55,-8.23 363.55,-11.73" />
+</ns0:g>
+
+<ns0:g id="edge21" class="edge">
+<ns0:title>VMobject-&gt;VGroup</ns0:title>
+<ns0:path fill="none" stroke="black" d="M196.56,-66.71C205.79,-73.19 218.62,-81.47 230.9,-86.97 240.19,-91.14 250.83,-94.5 260.32,-97.06" />
+<ns0:polygon fill="black" stroke="black" points="259.61,-98.68 264.89,-98.24 260.49,-95.29 259.61,-98.68" />
+</ns0:g>
+
+<ns0:g id="edge18" class="edge">
+<ns0:title>VMobject-&gt;SVGMobject</ns0:title>
+<ns0:path fill="none" stroke="black" d="M196.11,-47.18C205.34,-40.44 218.37,-31.7 230.9,-25.97 236.47,-23.43 242.55,-21.19 248.57,-19.25" />
+<ns0:polygon fill="black" stroke="black" points="248.84,-21 253.11,-17.86 247.81,-17.66 248.84,-21" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

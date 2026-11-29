@@ -21,6 +21,11 @@ basic circuit diagrams can be built and animated directly inside a scene.
 The code is bundled inside ``manim_extensions`` as the
 :mod:`~manim_extensions.circuit` subpackage.
 
+
+.. inheritance-diagram:: manim_extensions.circuit.mobjects.Capacitor manim_extensions.circuit.mobjects.CurrentSource manim_extensions.circuit.mobjects.Ground manim_extensions.circuit.mobjects.Inductor manim_extensions.circuit.mobjects.Opamp manim_extensions.circuit.mobjects.Resistor manim_extensions.circuit.mobjects.VoltageSource manim_extensions.circuit.utils.Circuit manim_extensions.circuit.utils.Node manim_extensions.circuit.utils.Source
+   :parts: 1
+   :private-bases:
+
 Features
 --------
 

@@ -22,6 +22,11 @@ directly in classroom or tutorial scenes.
 The code is bundled inside ``manim_extensions`` as the
 :mod:`~manim_extensions.algorithm` subpackage.
 
+
+.. inheritance-diagram:: manim_extensions.algorithm.array.Array manim_extensions.algorithm.node.Node manim_extensions.algorithm.node.NodeConfig manim_extensions.algorithm.node.NodeSolt manim_extensions.algorithm.queue.Queue manim_extensions.algorithm.utils.debug.ParagraphLineIndices manim_extensions.algorithm.utils.numpy_helper.NumpyHelper
+   :parts: 1
+   :private-bases:
+
 Features
 --------
 

@@ -21,6 +21,11 @@ Gaussian, saddle, paraboloid, ellipsoid, torus, and hyperboloid presets.
 The code is bundled inside ``manim_extensions`` as the
 :mod:`~manim_extensions.three_d` subpackage.
 
+
+.. inheritance-diagram:: manim_extensions.three_d.core.EllipsoidSurface manim_extensions.three_d.core.EllipsoidSurfaceScene manim_extensions.three_d.core.GaussianSurface manim_extensions.three_d.core.GaussianSurfaceScene manim_extensions.three_d.core.GraphSurfaceScene manim_extensions.three_d.core.HyperboloidOneSheet manim_extensions.three_d.core.HyperboloidOneSheetScene manim_extensions.three_d.core.ParaboloidSurface manim_extensions.three_d.core.ParaboloidSurfaceScene manim_extensions.three_d.core.SaddleSurface manim_extensions.three_d.core.SaddleSurfaceScene manim_extensions.three_d.core.TorusSurface manim_extensions.three_d.core.TorusSurfaceScene
+   :parts: 1
+   :private-bases:
+
 Features
 --------
 

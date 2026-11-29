@@ -1,0 +1,89 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="249pt" height="90pt" viewBox="0.00 0.00 249.00 90.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 85.95)">
+<ns0:title>inheritance8df3ac94b1</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>Cell</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="../reference/table/cell.Cell.html#manim_extensions.table.cell.Cell" ns1:title="A single cell in a table, containing text and optional border lines." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="237.67,-81.95 211.72,-81.95 211.72,-62 237.67,-62 237.67,-81.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="224.7" y="-68.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">Cell</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>VGroup</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VGroup.html#manim.mobject.types.vectorized_mobject.VGroup" ns1:title="A group of vectorized mobjects." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="186.35,-50.95 143.15,-50.95 143.15,-31 186.35,-31 186.35,-50.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="164.75" y="-37.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">VGroup</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>VGroup-&gt;Cell</ns0:title>
+<ns0:path fill="none" stroke="black" d="M184.09,-50.78C191.24,-54.61 199.39,-58.97 206.43,-62.74" />
+<ns0:polygon fill="black" stroke="black" points="205.47,-64.21 210.71,-65.03 207.12,-61.12 205.47,-64.21" />
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>Row</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="../reference/table/row.Row.html#manim_extensions.table.row.Row" ns1:title="A row of cells in a table." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="238.8,-50.95 210.6,-50.95 210.6,-31 238.8,-31 238.8,-50.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="224.7" y="-37.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">Row</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>VGroup-&gt;Row</ns0:title>
+<ns0:path fill="none" stroke="black" d="M186.34,-40.98C192.24,-40.98 198.63,-40.98 204.44,-40.98" />
+<ns0:polygon fill="black" stroke="black" points="204.41,-42.73 209.41,-40.98 204.41,-39.23 204.41,-42.73" />
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>Table</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="../reference/table/table.Table.html#manim_extensions.table.table.Table" ns1:title="A database table visualization for Manim Community Edition (manim CE)." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="241.05,-19.95 208.35,-19.95 208.35,0 241.05,0 241.05,-19.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="224.7" y="-6.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">Table</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>VGroup-&gt;Table</ns0:title>
+<ns0:path fill="none" stroke="black" d="M184.09,-31.17C190.08,-27.96 196.77,-24.38 202.93,-21.09" />
+<ns0:polygon fill="black" stroke="black" points="203.48,-22.78 207.06,-18.87 201.83,-19.69 203.48,-22.78" />
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>Mobject</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.mobject.Mobject.html#manim.mobject.mobject.Mobject" ns1:title="Mathematical Object: base class for objects that can be displayed on screen." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="46.2,-50.95 0,-50.95 0,-31 46.2,-31 46.2,-50.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="23.1" y="-37.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">Mobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node6" class="node">
+<ns0:title>VMobject</ns0:title>
+<ns0:g id="a_node6"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html#manim.mobject.types.vectorized_mobject.VMobject" ns1:title="A vectorized mobject." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="121.15,-50.95 68.2,-50.95 68.2,-31 121.15,-31 121.15,-50.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="94.67" y="-37.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">VMobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge5" class="edge">
+<ns0:title>Mobject-&gt;VMobject</ns0:title>
+<ns0:path fill="none" stroke="black" d="M46.11,-40.98C51.26,-40.98 56.85,-40.98 62.32,-40.98" />
+<ns0:polygon fill="black" stroke="black" points="62.14,-42.73 67.14,-40.98 62.14,-39.23 62.14,-42.73" />
+</ns0:g>
+
+<ns0:g id="edge4" class="edge">
+<ns0:title>VMobject-&gt;VGroup</ns0:title>
+<ns0:path fill="none" stroke="black" d="M121.02,-40.98C126.23,-40.98 131.73,-40.98 136.99,-40.98" />
+<ns0:polygon fill="black" stroke="black" points="136.97,-42.73 141.97,-40.98 136.97,-39.23 136.97,-42.73" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

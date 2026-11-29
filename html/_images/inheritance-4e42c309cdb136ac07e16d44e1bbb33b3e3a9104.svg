@@ -1,0 +1,74 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="385pt" height="28pt" viewBox="0.00 0.00 385.00 28.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 23.95)">
+<ns0:title>inheritancec81cc82319</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>Line</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.geometry.line.Line.html#manim.mobject.geometry.line.Line" ns1:title="A straight or curved line segment between two points or mobjects." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="281.55,-19.95 254.1,-19.95 254.1,0 281.55,0 281.55,-19.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="267.82" y="-6.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">Line</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>WeightedLine</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="../reference/weighted_line/WeightedLine.html#manim_extensions.weighted_line.WeightedLine" ns1:title="A line to display weighted edges in a network graph." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="376.75,-19.95 303.55,-19.95 303.55,0 376.75,0 376.75,-19.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="340.15" y="-6.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">WeightedLine</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge4" class="edge">
+<ns0:title>Line-&gt;WeightedLine</ns0:title>
+<ns0:path fill="none" stroke="black" d="M281.4,-9.98C286.04,-9.98 291.59,-9.98 297.39,-9.98" />
+<ns0:polygon fill="black" stroke="black" points="297.24,-11.73 302.24,-9.98 297.24,-8.23 297.24,-11.73" />
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>TipableVMobject</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.geometry.arc.TipableVMobject.html#manim.mobject.geometry.arc.TipableVMobject" ns1:title="Meant for shared functionality between Arc and Line." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="232.1,-19.95 143.15,-19.95 143.15,0 232.1,0 232.1,-19.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="187.62" y="-6.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">TipableVMobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>TipableVMobject-&gt;Line</ns0:title>
+<ns0:path fill="none" stroke="black" d="M231.84,-9.98C237.48,-9.98 242.99,-9.98 247.92,-9.98" />
+<ns0:polygon fill="black" stroke="black" points="247.72,-11.73 252.72,-9.98 247.72,-8.23 247.72,-11.73" />
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>Mobject</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.mobject.Mobject.html#manim.mobject.mobject.Mobject" ns1:title="Mathematical Object: base class for objects that can be displayed on screen." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="46.2,-19.95 0,-19.95 0,0 46.2,0 46.2,-19.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="23.1" y="-6.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">Mobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>VMobject</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html#manim.mobject.types.vectorized_mobject.VMobject" ns1:title="A vectorized mobject." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="121.15,-19.95 68.2,-19.95 68.2,0 121.15,0 121.15,-19.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="94.68" y="-6.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">VMobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>Mobject-&gt;VMobject</ns0:title>
+<ns0:path fill="none" stroke="black" d="M46.11,-9.98C51.26,-9.98 56.85,-9.98 62.32,-9.98" />
+<ns0:polygon fill="black" stroke="black" points="62.14,-11.73 67.14,-9.98 62.14,-8.23 62.14,-11.73" />
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>VMobject-&gt;TipableVMobject</ns0:title>
+<ns0:path fill="none" stroke="black" d="M121.01,-9.98C126,-9.98 131.39,-9.98 136.86,-9.98" />
+<ns0:polygon fill="black" stroke="black" points="136.8,-11.73 141.8,-9.98 136.8,-8.23 136.8,-11.73" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

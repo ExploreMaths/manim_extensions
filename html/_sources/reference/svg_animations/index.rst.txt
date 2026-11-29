@@ -23,6 +23,11 @@ animations directly from Python.
 The code is bundled inside ``manim_extensions`` as the
 :mod:`~manim_extensions.svg_animations` subpackage.
 
+
+.. inheritance-diagram:: manim_extensions.svg_animations.html_parsed_vmobject.HTMLParsedVMobject
+   :parts: 1
+   :private-bases:
+
 .. important::
 
    Frames are rendered to SVG by the vendored

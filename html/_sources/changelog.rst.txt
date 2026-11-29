@@ -7,7 +7,7 @@ Changelog
 v1.0.7 :bdg-primary-line:`In Development`
 -----------------------------------------
 
-Added (21)
+Added (22)
 ~~~~~~~~~~
 
 * Module docstrings now describe only; ``validate-docstrings`` rejects
@@ -111,9 +111,21 @@ Added (21)
 * The Manim documentation supplement now has separate ``Constants`` and
   ``Classes`` index pages instead of two sibling sections in one document.
   ``Classes`` keeps its own ``_AnimationBuilder`` entry and hidden toctree.
+* Every top-level package reference page now carries an inheritance diagram
+  over its public classes. A generator maintains the blocks and registers a
+  ``validate-inheritance-diagrams`` check that fails when a page drifts out of
+  sync with the source tree.
 
-Changed (35)
+Changed (37)
 ~~~~~~~~~~~~
+* :class:`~manim_extensions.geometry.PerpendicularLine` and
+  :class:`~manim_extensions.geometry.PerpendicularSign` moved from
+  ``mobjects`` to the ``geometry`` module; the sign's two legs are chained
+  end to start so a stroke animation draws them continuously.
+* The chemistry ``MC_ELEMENT_DICT`` constant is documented through
+  documented package-root alias bindings instead of duplicate ``autodata``
+  blocks; the re-exported FQNs now render once on the package and molecule
+  landing pages.
 
 * Docstring formatting is stricter. The summary and every numpydoc section
   now need exactly one blank line before the next section, and a

@@ -23,6 +23,11 @@ The code is bundled inside ``manim_extensions`` as the
 table is bundled locally, and ``tokenize-all-code`` is only imported when a
 programming-language tokenizer is used.
 
+
+.. inheritance-diagram:: manim_extensions.code_blocks.CodeBlock manim_extensions.code_blocks.ProgrammingLanguage manim_extensions.code_blocks.Theme manim_extensions.code_blocks.TokenLike manim_extensions.code_blocks.TokenizerLike
+   :parts: 1
+   :private-bases:
+
 Features
 --------
 

@@ -1,0 +1,494 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="553pt" height="709pt" viewBox="0.00 0.00 553.00 709.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 704.95)">
+<ns0:title>inheritancec65fb819f9</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>AbstractLayoutAnimation</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="../reference/mindmap/animations/animations.AbstractLayoutAnimation.html#manim_extensions.mindmap.animations.animations.AbstractLayoutAnimation" ns1:title="Abstract base class for layout animations: collect node states and generate the full layout animation." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="337.1,-65.95 206.15,-65.95 206.15,-46 337.1,-46 337.1,-65.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="271.62" y="-52.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">AbstractLayoutAnimation</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node6" class="node">
+<ns0:title>LayoutAnimation</ns0:title>
+<ns0:g id="a_node6"><ns0:a ns1:href="../reference/mindmap/animations/animations.LayoutAnimation.html#manim_extensions.mindmap.animations.animations.LayoutAnimation" ns1:title="General layout animation: apply a layout to the whole tree and play all change animations." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="449.55,-65.95 359.1,-65.95 359.1,-46 449.55,-46 449.55,-65.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="404.33" y="-52.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">LayoutAnimation</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge9" class="edge">
+<ns0:title>AbstractLayoutAnimation-&gt;LayoutAnimation</ns0:title>
+<ns0:path fill="none" stroke="black" d="M336.83,-55.98C342.3,-55.98 347.79,-55.98 353.13,-55.98" />
+<ns0:polygon fill="black" stroke="black" points="352.81,-57.73 357.81,-55.98 352.81,-54.23 352.81,-57.73" />
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>AnimationGroup</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.animation.composition.AnimationGroup.html#manim.animation.composition.AnimationGroup" ns1:title="Plays a group or series of :class:`~.Animation`." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="184.15,-65.95 97.45,-65.95 97.45,-46 184.15,-46 184.15,-65.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="140.8" y="-52.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">AnimationGroup</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>AnimationGroup-&gt;AbstractLayoutAnimation</ns0:title>
+<ns0:path fill="none" stroke="black" d="M183.98,-55.98C189.15,-55.98 194.54,-55.98 199.98,-55.98" />
+<ns0:polygon fill="black" stroke="black" points="199.88,-57.73 204.88,-55.98 199.88,-54.23 199.88,-57.73" />
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>AbstractMap</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="../reference/mindmap/mindmap/base.AbstractMap.html#manim_extensions.mindmap.mindmap.base.AbstractMap" ns1:title="Abstract base class for mind maps, timelines, etc." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="305.98,-142.95 237.28,-142.95 237.28,-123 305.98,-123 305.98,-142.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="271.62" y="-129.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">AbstractMap</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node10" class="node">
+<ns0:title>CatalogMap</ns0:title>
+<ns0:g id="a_node10"><ns0:a ns1:href="../reference/mindmap/mindmap/mindmap.CatalogMap.html#manim_extensions.mindmap.mindmap.mindmap.CatalogMap" ns1:title="Catalog / organisation-chart: data format is the same as :class:`~manim_extensions.mindmap.mindmap.mindmap.MindMap`," target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="437.18,-189.95 371.48,-189.95 371.48,-170 437.18,-170 437.18,-189.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="404.33" y="-176.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">CatalogMap</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge6" class="edge">
+<ns0:title>AbstractMap-&gt;CatalogMap</ns0:title>
+<ns0:path fill="none" stroke="black" d="M300.34,-142.94C320.62,-150.23 348.22,-160.16 369.75,-167.9" />
+<ns0:polygon fill="black" stroke="black" points="368.93,-169.46 374.22,-169.51 370.11,-166.17 368.93,-169.46" />
+</ns0:g>
+
+<ns0:g id="node21" class="node">
+<ns0:title>MindMap</ns0:title>
+<ns0:g id="a_node21"><ns0:a ns1:href="../reference/mindmap/mindmap/mindmap.MindMap.html#manim_extensions.mindmap.mindmap.mindmap.MindMap" ns1:title="Mind map class: parses mind-map data in the following format and builds" target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="430.43,-158.95 378.23,-158.95 378.23,-139 430.43,-139 430.43,-158.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="404.33" y="-145.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">MindMap</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge12" class="edge">
+<ns0:title>AbstractMap-&gt;MindMap</ns0:title>
+<ns0:path fill="none" stroke="black" d="M305.94,-137.05C326.28,-139.54 352.12,-142.71 372.07,-145.15" />
+<ns0:polygon fill="black" stroke="black" points="371.64,-146.86 376.82,-145.73 372.07,-143.39 371.64,-146.86" />
+</ns0:g>
+
+<ns0:g id="node32" class="node">
+<ns0:title>StandardMap</ns0:title>
+<ns0:g id="a_node32"><ns0:a ns1:href="../reference/mindmap/mindmap/mindmap.StandardMap.html#manim_extensions.mindmap.mindmap.mindmap.StandardMap" ns1:title="Two-sided mind map: data format is the same as :class:`~manim_extensions.mindmap.mindmap.mindmap.MindMap`." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="440.18,-127.95 368.48,-127.95 368.48,-108 440.18,-108 440.18,-127.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="404.33" y="-114.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">StandardMap</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge19" class="edge">
+<ns0:title>AbstractMap-&gt;StandardMap</ns0:title>
+<ns0:path fill="none" stroke="black" d="M305.94,-129.15C323.2,-127.17 344.42,-124.73 362.64,-122.64" />
+<ns0:polygon fill="black" stroke="black" points="362.43,-124.43 367.19,-122.12 362.03,-120.95 362.43,-124.43" />
+</ns0:g>
+
+<ns0:g id="node35" class="node">
+<ns0:title>TimeLine</ns0:title>
+<ns0:g id="a_node35"><ns0:a ns1:href="../reference/mindmap/mindmap/mindmap.TimeLine.html#manim_extensions.mindmap.mindmap.mindmap.TimeLine" ns1:title="Timeline: data format is the same as :class:`~manim_extensions.mindmap.mindmap.mindmap.MindMap`." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="430.43,-96.95 378.23,-96.95 378.23,-77 430.43,-77 430.43,-96.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="404.33" y="-83.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">TimeLine</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge21" class="edge">
+<ns0:title>AbstractMap-&gt;TimeLine</ns0:title>
+<ns0:path fill="none" stroke="black" d="M300.66,-123.11C321.78,-115.67 350.71,-105.49 372.48,-97.83" />
+<ns0:polygon fill="black" stroke="black" points="372.86,-99.55 376.99,-96.24 371.7,-96.25 372.86,-99.55" />
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>Group</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.mobject.Group.html#manim.mobject.mobject.Group" ns1:title="Groups together multiple :class:`Mobjects &lt;.Mobject&gt;`." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="159.03,-142.95 122.58,-142.95 122.58,-123 159.03,-123 159.03,-142.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="140.8" y="-129.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">Group</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>Group-&gt;AbstractMap</ns0:title>
+<ns0:path fill="none" stroke="black" d="M158.91,-132.98C177.19,-132.98 206.81,-132.98 230.95,-132.98" />
+<ns0:polygon fill="black" stroke="black" points="230.77,-134.73 235.77,-132.98 230.77,-131.23 230.77,-134.73" />
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>AlterNode</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="../reference/mindmap/animations/animations.AlterNode.html#manim_extensions.mindmap.animations.animations.AlterNode" ns1:title="Replace the content of one or more nodes in the mind map." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="536.12,-112.95 480.17,-112.95 480.17,-93 536.12,-93 536.12,-112.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="508.15" y="-99.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">AlterNode</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>LayoutAnimation-&gt;AlterNode</ns0:title>
+<ns0:path fill="none" stroke="black" d="M435.73,-65.83C440.44,-67.68 445.19,-69.74 449.55,-71.98 460.09,-77.36 461.22,-81.19 471.55,-86.98 473.56,-88.1 475.66,-89.21 477.8,-90.29" />
+<ns0:polygon fill="black" stroke="black" points="476.87,-91.78 482.14,-92.39 478.4,-88.63 476.87,-91.78" />
+</ns0:g>
+
+<ns0:g id="node16" class="node">
+<ns0:title>InsertNode</ns0:title>
+<ns0:g id="a_node16"><ns0:a ns1:href="../reference/mindmap/animations/animations.InsertNode.html#manim_extensions.mindmap.animations.animations.InsertNode" ns1:title="Insert one or more child nodes into the mind map." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="538.38,-81.95 477.92,-81.95 477.92,-62 538.38,-62 538.38,-81.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="508.15" y="-68.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">InsertNode</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge8" class="edge">
+<ns0:title>LayoutAnimation-&gt;InsertNode</ns0:title>
+<ns0:path fill="none" stroke="black" d="M449.39,-62.9C456.8,-64.06 464.41,-65.26 471.56,-66.38" />
+<ns0:polygon fill="black" stroke="black" points="471.29,-68.11 476.5,-67.16 471.83,-64.65 471.29,-68.11" />
+</ns0:g>
+
+<ns0:g id="node29" class="node">
+<ns0:title>RemoveNode</ns0:title>
+<ns0:g id="a_node29"><ns0:a ns1:href="../reference/mindmap/animations/animations.RemoveNode.html#manim_extensions.mindmap.animations.animations.RemoveNode" ns1:title="Remove the tree or subtree rooted at nodes; nodes may be a single node or a list of nodes." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="544.75,-50.95 471.55,-50.95 471.55,-31 544.75,-31 544.75,-50.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="508.15" y="-37.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">RemoveNode</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge16" class="edge">
+<ns0:title>LayoutAnimation-&gt;RemoveNode</ns0:title>
+<ns0:path fill="none" stroke="black" d="M449.39,-49.48C454.73,-48.7 460.16,-47.9 465.45,-47.12" />
+<ns0:polygon fill="black" stroke="black" points="465.4,-48.89 470.1,-46.43 464.89,-45.43 465.4,-48.89" />
+</ns0:g>
+
+<ns0:g id="node30" class="node">
+<ns0:title>ScaleNode</ns0:title>
+<ns0:g id="a_node30"><ns0:a ns1:href="../reference/mindmap/animations/animations.ScaleNode.html#manim_extensions.mindmap.animations.animations.ScaleNode" ns1:title="Scale one or more nodes in the mind map." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="537.62,-19.95 478.67,-19.95 478.67,0 537.62,0 537.62,-19.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="508.15" y="-6.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">ScaleNode</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge17" class="edge">
+<ns0:title>LayoutAnimation-&gt;ScaleNode</ns0:title>
+<ns0:path fill="none" stroke="black" d="M427.09,-46.1C440.01,-40.24 456.71,-32.67 471.55,-25.98 474.19,-24.78 476.94,-23.54 479.69,-22.31" />
+<ns0:polygon fill="black" stroke="black" points="480.08,-24.05 483.93,-20.4 478.65,-20.86 480.08,-24.05" />
+</ns0:g>
+
+<ns0:g id="node7" class="node">
+<ns0:title>Animation</ns0:title>
+<ns0:g id="a_node7"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.animation.animation.Animation.html#manim.animation.animation.Animation" ns1:title="An animation." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="66.45,-65.95 9,-65.95 9,-46 66.45,-46 66.45,-65.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="37.73" y="-52.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">Animation</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge4" class="edge">
+<ns0:title>Animation-&gt;AnimationGroup</ns0:title>
+<ns0:path fill="none" stroke="black" d="M66.34,-55.98C74.15,-55.98 82.89,-55.98 91.53,-55.98" />
+<ns0:polygon fill="black" stroke="black" points="91.28,-57.73 96.28,-55.98 91.28,-54.23 91.28,-57.73" />
+</ns0:g>
+
+<ns0:g id="node8" class="node">
+<ns0:title>CatalogLayout</ns0:title>
+<ns0:g id="a_node8"><ns0:a ns1:href="../reference/mindmap/algorithms/alg_catalog.CatalogLayout.html#manim_extensions.mindmap.algorithms.alg_catalog.CatalogLayout" ns1:title="Organisation-chart layout algorithm." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="179.65,-266.95 101.95,-266.95 101.95,-247 179.65,-247 179.65,-266.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="140.8" y="-253.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">CatalogLayout</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node9" class="node">
+<ns0:title>Layout</ns0:title>
+<ns0:g id="a_node9"><ns0:a ns1:href="../reference/mindmap/algorithms/layout.Layout.html#manim_extensions.mindmap.algorithms.layout.Layout" ns1:title="Base class for layout algorithms." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="57.83,-219.95 17.63,-219.95 17.63,-200 57.83,-200 57.83,-219.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="37.73" y="-206.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">Layout</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge5" class="edge">
+<ns0:title>Layout-&gt;CatalogLayout</ns0:title>
+<ns0:path fill="none" stroke="black" d="M56.17,-219.92C67.71,-226.31 83.26,-234.58 97.45,-240.98 100.41,-242.31 103.51,-243.63 106.63,-244.9" />
+<ns0:polygon fill="black" stroke="black" points="105.56,-246.36 110.85,-246.58 106.85,-243.1 105.56,-246.36" />
+</ns0:g>
+
+<ns0:g id="node31" class="node">
+<ns0:title>StandardLayout</ns0:title>
+<ns0:g id="a_node31"><ns0:a ns1:href="../reference/mindmap/algorithms/alg_standard.StandardLayout.html#manim_extensions.mindmap.algorithms.alg_standard.StandardLayout" ns1:title="Two-sided mind-map layout algorithm: split children into left/right (or top/bottom) sides." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="182.65,-235.95 98.95,-235.95 98.95,-216 182.65,-216 182.65,-235.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="140.8" y="-222.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">StandardLayout</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge18" class="edge">
+<ns0:title>Layout-&gt;StandardLayout</ns0:title>
+<ns0:path fill="none" stroke="black" d="M57.74,-212.98C67.67,-214.56 80.31,-216.56 92.68,-218.52" />
+<ns0:polygon fill="black" stroke="black" points="92.4,-220.24 97.61,-219.3 92.94,-216.79 92.4,-220.24" />
+</ns0:g>
+
+<ns0:g id="node34" class="node">
+<ns0:title>TidyTreeLayout</ns0:title>
+<ns0:g id="a_node34"><ns0:a ns1:href="../reference/mindmap/algorithms/alg_tidy_tree.TidyTreeLayout.html#manim_extensions.mindmap.algorithms.alg_tidy_tree.TidyTreeLayout" ns1:title="Non-layered tidy tree layout algorithm." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="181.53,-204.95 100.08,-204.95 100.08,-185 181.53,-185 181.53,-204.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="140.8" y="-191.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">TidyTreeLayout</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge20" class="edge">
+<ns0:title>Layout-&gt;TidyTreeLayout</ns0:title>
+<ns0:path fill="none" stroke="black" d="M57.74,-207.15C68.06,-205.62 81.3,-203.66 94.12,-201.75" />
+<ns0:polygon fill="black" stroke="black" points="94.18,-203.52 98.87,-201.05 93.66,-200.05 94.18,-203.52" />
+</ns0:g>
+
+<ns0:g id="node36" class="node">
+<ns0:title>TimeLineLayout</ns0:title>
+<ns0:g id="a_node36"><ns0:a ns1:href="../reference/mindmap/algorithms/alg_time_line.TimeLineLayout.html#manim_extensions.mindmap.algorithms.alg_time_line.TimeLineLayout" ns1:title="Timeline layout engine." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="183.4,-173.95 98.2,-173.95 98.2,-154 183.4,-154 183.4,-173.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="140.8" y="-160.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">TimeLineLayout</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge22" class="edge">
+<ns0:title>Layout-&gt;TimeLineLayout</ns0:title>
+<ns0:path fill="none" stroke="black" d="M56.73,-200.12C68.22,-194 83.53,-186.14 97.45,-179.98 100.41,-178.66 103.52,-177.36 106.65,-176.09" />
+<ns0:polygon fill="black" stroke="black" points="106.87,-177.89 110.87,-174.42 105.58,-174.63 106.87,-177.89" />
+</ns0:g>
+
+<ns0:g id="node11" class="node">
+<ns0:title>CatalogNode</ns0:title>
+<ns0:g id="a_node11"><ns0:a ns1:href="../reference/mindmap/algorithms/alg_catalog.CatalogNode.html#manim_extensions.mindmap.algorithms.alg_catalog.CatalogNode" ns1:title="Organisation-chart layout node." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="72.83,-266.95 2.63,-266.95 2.63,-247 72.83,-247 72.83,-266.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="37.73" y="-253.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">CatalogNode</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node12" class="node">
+<ns0:title>Enum</ns0:title>
+<ns0:g id="a_node12"><ns0:a ns1:href="https://docs.python.org/3/library/enum.html#enum.Enum" ns1:title="Create a collection of name/value pairs." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0" points="55.2,-328.95 20.25,-328.95 20.25,-309 55.2,-309 55.2,-328.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="37.73" y="-315.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">Enum</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node18" class="node">
+<ns0:title>LayoutDirection</ns0:title>
+<ns0:g id="a_node18"><ns0:a ns1:href="../reference/mindmap/algorithms/layout_config.LayoutDirection.html#manim_extensions.mindmap.algorithms.layout_config.LayoutDirection" ns1:title=":class:`~manim_extensions.mindmap.algorithms.layout.Layout` direction." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="183.03,-359.95 98.58,-359.95 98.58,-340 183.03,-340 183.03,-359.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="140.8" y="-346.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">LayoutDirection</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge10" class="edge">
+<ns0:title>Enum-&gt;LayoutDirection</ns0:title>
+<ns0:path fill="none" stroke="black" d="M54.96,-323.96C67.59,-327.83 85.62,-333.36 101.81,-338.32" />
+<ns0:polygon fill="black" stroke="black" points="100.94,-339.89 106.24,-339.68 101.97,-336.54 100.94,-339.89" />
+</ns0:g>
+
+<ns0:g id="node20" class="node">
+<ns0:title>LayoutType</ns0:title>
+<ns0:g id="a_node20"><ns0:a ns1:href="../reference/mindmap/algorithms/layout_config.LayoutType.html#manim_extensions.mindmap.algorithms.layout_config.LayoutType" ns1:title=":class:`~manim_extensions.mindmap.algorithms.layout.Layout` algorithm." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="172.15,-328.95 109.45,-328.95 109.45,-309 172.15,-309 172.15,-328.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="140.8" y="-315.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">LayoutType</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge11" class="edge">
+<ns0:title>Enum-&gt;LayoutType</ns0:title>
+<ns0:path fill="none" stroke="black" d="M54.96,-318.98C67.97,-318.98 86.71,-318.98 103.28,-318.98" />
+<ns0:polygon fill="black" stroke="black" points="103.23,-320.73 108.23,-318.98 103.23,-317.23 103.23,-320.73" />
+</ns0:g>
+
+<ns0:g id="node27" class="node">
+<ns0:title>NodeState</ns0:title>
+<ns0:g id="a_node27"><ns0:a ns1:href="../reference/mindmap/nodes/node.NodeState.html#manim_extensions.mindmap.nodes.node.NodeState" ns1:title=":class:`~manim_extensions.mindmap.nodes.node.Node` state." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="169.9,-297.95 111.7,-297.95 111.7,-278 169.9,-278 169.9,-297.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="140.8" y="-284.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">NodeState</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge14" class="edge">
+<ns0:title>Enum-&gt;NodeState</ns0:title>
+<ns0:path fill="none" stroke="black" d="M54.96,-313.99C68.58,-309.82 88.49,-303.71 105.6,-298.46" />
+<ns0:polygon fill="black" stroke="black" points="106.05,-300.16 110.31,-297.02 105.02,-296.81 106.05,-300.16" />
+</ns0:g>
+
+<ns0:g id="node13" class="node">
+<ns0:title>Generic</ns0:title>
+<ns0:g id="a_node13"><ns0:a ns1:href="https://docs.python.org/3/library/typing.html#typing.Generic" ns1:title="Abstract base class for generic types." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0" points="60.08,-390.95 15.38,-390.95 15.38,-371 60.08,-371 60.08,-390.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="37.73" y="-377.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">Generic</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node25" class="node">
+<ns0:title>Protocol</ns0:title>
+<ns0:g id="a_node25"><ns0:a ns1:href="https://docs.python.org/3/library/typing.html#typing.Protocol" ns1:title="Base class for protocol classes." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0" points="164.28,-390.95 117.33,-390.95 117.33,-371 164.28,-371 164.28,-390.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="140.8" y="-377.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">Protocol</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge15" class="edge">
+<ns0:title>Generic-&gt;Protocol</ns0:title>
+<ns0:path fill="none" stroke="black" d="M59.67,-380.98C74.57,-380.98 94.78,-380.98 111.18,-380.98" />
+<ns0:polygon fill="black" stroke="black" points="110.97,-382.73 115.97,-380.98 110.97,-379.23 110.97,-382.73" />
+</ns0:g>
+
+<ns0:g id="node14" class="node">
+<ns0:title>Mobject</ns0:title>
+<ns0:g id="a_node14"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.mobject.Mobject.html#manim.mobject.mobject.Mobject" ns1:title="Mathematical Object: base class for objects that can be displayed on screen." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="60.83,-142.95 14.63,-142.95 14.63,-123 60.83,-123 60.83,-142.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="37.73" y="-129.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">Mobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge7" class="edge">
+<ns0:title>Mobject-&gt;Group</ns0:title>
+<ns0:path fill="none" stroke="black" d="M60.66,-132.98C77.06,-132.98 99.46,-132.98 116.24,-132.98" />
+<ns0:polygon fill="black" stroke="black" points="116.08,-134.73 121.08,-132.98 116.08,-131.23 116.08,-134.73" />
+</ns0:g>
+
+<ns0:g id="node15" class="node">
+<ns0:title>IYLNode</ns0:title>
+<ns0:g id="a_node15"><ns0:a ns1:href="../reference/mindmap/algorithms/alg_tidy_tree.IYLNode.html#manim_extensions.mindmap.algorithms.alg_tidy_tree.IYLNode" ns1:title="Lowest contour line in the separate function:" target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="61.2,-421.95 14.25,-421.95 14.25,-402 61.2,-402 61.2,-421.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="37.73" y="-408.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">IYLNode</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node17" class="node">
+<ns0:title>LayoutConfig</ns0:title>
+<ns0:g id="a_node17"><ns0:a ns1:href="../reference/mindmap/algorithms/layout_config.LayoutConfig.html#manim_extensions.mindmap.algorithms.layout_config.LayoutConfig" ns1:title="Configuration options for mind-map layouts." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="73.2,-452.95 2.25,-452.95 2.25,-433 73.2,-433 73.2,-452.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="37.73" y="-439.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">LayoutConfig</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node19" class="node">
+<ns0:title>LayoutFactory</ns0:title>
+<ns0:g id="a_node19"><ns0:a ns1:href="../reference/mindmap/algorithms/layout_factory.LayoutFactory.html#manim_extensions.mindmap.algorithms.layout_factory.LayoutFactory" ns1:title="Factory for layout algorithms." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="75.45,-483.95 0,-483.95 0,-464 75.45,-464 75.45,-483.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="37.73" y="-470.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">LayoutFactory</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node22" class="node">
+<ns0:title>MindMapSpec</ns0:title>
+<ns0:g id="a_node22"><ns0:a ns1:href="../reference/mindmap/mindmap/base.MindMapSpec.html#manim_extensions.mindmap.mindmap.base.MindMapSpec" ns1:title="Recursive mapping that describes a mind-map node and its children." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="75.45,-514.95 0,-514.95 0,-495 75.45,-495 75.45,-514.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="37.73" y="-501.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">MindMapSpec</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node23" class="node">
+<ns0:title>Node</ns0:title>
+<ns0:g id="a_node23"><ns0:a ns1:href="../reference/mindmap/nodes/node.Node.html#manim_extensions.mindmap.nodes.node.Node" ns1:title="Tree-node class." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="54.08,-545.95 21.38,-545.95 21.38,-526 54.08,-526 54.08,-545.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="37.73" y="-532.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">Node</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node24" class="node">
+<ns0:title>NodeLike</ns0:title>
+<ns0:g id="a_node24"><ns0:a ns1:href="../reference/mindmap/algorithms/alg_tidy_tree.NodeLike.html#manim_extensions.mindmap.algorithms.alg_tidy_tree.NodeLike" ns1:title="Structural type shared by tree nodes and mind-map nodes." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="297.73,-390.95 245.53,-390.95 245.53,-371 297.73,-371 297.73,-390.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="271.62" y="-377.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">NodeLike</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node38" class="node">
+<ns0:title>TreeNode</ns0:title>
+<ns0:g id="a_node38"><ns0:a ns1:href="../reference/mindmap/algorithms/alg_standard.TreeNode.html#manim_extensions.mindmap.algorithms.alg_standard.TreeNode" ns1:title="Internal tree-node wrapper used by :class:`~manim_extensions.mindmap.algorithms.alg_standard.StandardLayout`." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="430.8,-390.95 377.85,-390.95 377.85,-371 430.8,-371 430.8,-390.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="404.33" y="-377.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">TreeNode</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge23" class="edge">
+<ns0:title>NodeLike-&gt;TreeNode</ns0:title>
+<ns0:path fill="none" stroke="black" d="M297.52,-380.98C318.55,-380.98 348.8,-380.98 371.57,-380.98" />
+<ns0:polygon fill="black" stroke="black" points="371.57,-382.73 376.57,-380.98 371.57,-379.23 371.57,-382.73" />
+</ns0:g>
+
+<ns0:g id="edge13" class="edge">
+<ns0:title>Protocol-&gt;NodeLike</ns0:title>
+<ns0:path fill="none" stroke="black" d="M164.24,-380.98C185.06,-380.98 216.25,-380.98 239.48,-380.98" />
+<ns0:polygon fill="black" stroke="black" points="239.29,-382.73 244.29,-380.98 239.29,-379.23 239.29,-382.73" />
+</ns0:g>
+
+<ns0:g id="node26" class="node">
+<ns0:title>NodeMobject</ns0:title>
+<ns0:g id="a_node26"><ns0:a ns1:href="../reference/mindmap/mindmap/base.NodeMobject.html#manim_extensions.mindmap.mindmap.base.NodeMobject" ns1:title="Wrapper for the components of a mind-map node." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="73.58,-576.95 1.88,-576.95 1.88,-557 73.58,-557 73.58,-576.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="37.73" y="-563.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">NodeMobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node28" class="node">
+<ns0:title>NodeStyle</ns0:title>
+<ns0:g id="a_node28"><ns0:a ns1:href="../reference/mindmap/nodes/node.NodeStyle.html#manim_extensions.mindmap.nodes.node.NodeStyle" ns1:title="Overall layout parameters and a list of node-style dicts indexed by node level." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="66.45,-607.95 9,-607.95 9,-588 66.45,-588 66.45,-607.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="37.73" y="-594.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">NodeStyle</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node33" class="node">
+<ns0:title>StyleSpec</ns0:title>
+<ns0:g id="a_node33"><ns0:a ns1:href="../reference/mindmap/nodes/node.StyleSpec.html#manim_extensions.mindmap.nodes.node.StyleSpec" ns1:title="Optional visual style fields for a mind-map node." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="65.33,-638.95 10.13,-638.95 10.13,-619 65.33,-619 65.33,-638.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="37.73" y="-625.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">StyleSpec</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node37" class="node">
+<ns0:title>TimelineNode</ns0:title>
+<ns0:g id="a_node37"><ns0:a ns1:href="../reference/mindmap/algorithms/alg_time_line.TimelineNode.html#manim_extensions.mindmap.algorithms.alg_time_line.TimelineNode" ns1:title="Timeline layout node." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="75.45,-669.95 0,-669.95 0,-650 75.45,-650 75.45,-669.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="37.73" y="-656.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">TimelineNode</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node39" class="node">
+<ns0:title>WrappedTree</ns0:title>
+<ns0:g id="a_node39"><ns0:a ns1:href="../reference/mindmap/algorithms/alg_tidy_tree.WrappedTree.html#manim_extensions.mindmap.algorithms.alg_tidy_tree.WrappedTree" ns1:title="Wrapper tree node used during layout computation." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="73.2,-700.95 2.25,-700.95 2.25,-681 73.2,-681 73.2,-700.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="37.73" y="-687.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">WrappedTree</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+</ns0:g>
+</ns0:svg>

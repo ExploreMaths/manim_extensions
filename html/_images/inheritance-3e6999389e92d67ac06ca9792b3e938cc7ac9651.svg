@@ -1,0 +1,380 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="485pt" height="462pt" viewBox="0.00 0.00 485.00 462.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 457.95)">
+<ns0:title>inheritance31f9c60f73</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>Animation</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.animation.animation.Animation.html#manim.animation.animation.Animation" ns1:title="An animation." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="63.45,-112.95 6,-112.95 6,-93 63.45,-93 63.45,-112.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="34.73" y="-99.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">Animation</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>GlitchFlash</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="../reference/radar/animations.GlitchFlash.html#manim_extensions.radar.animations.GlitchFlash" ns1:title="Chromatic split and scan bars for a glitch-style entrance." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="161.28,-205.95 99.33,-205.95 99.33,-186 161.28,-186 161.28,-205.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="130.3" y="-192.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">GlitchFlash</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>Animation-&gt;GlitchFlash</ns0:title>
+<ns0:path fill="none" stroke="black" d="M42.89,-112.94C57.75,-133.63 90.65,-179.34 91.45,-179.97 92.72,-180.99 94.06,-181.94 95.46,-182.85" />
+<ns0:polygon fill="black" stroke="black" points="94.52,-184.33 99.72,-185.33 96.28,-181.3 94.52,-184.33" />
+</ns0:g>
+
+<ns0:g id="node9" class="node">
+<ns0:title>PolyMorph</ns0:title>
+<ns0:g id="a_node9"><ns0:a ns1:href="../reference/radar/poly.PolyMorph.html#manim_extensions.radar.poly.PolyMorph" ns1:title="Morph the data spheres along their panel directions." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="159.78,-174.95 100.83,-174.95 100.83,-155 159.78,-155 159.78,-174.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="130.3" y="-161.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">PolyMorph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge4" class="edge">
+<ns0:title>Animation-&gt;PolyMorph</ns0:title>
+<ns0:path fill="none" stroke="black" d="M45.72,-112.76C56.37,-122.82 74.07,-138.44 91.45,-148.97 93.39,-150.15 95.44,-151.29 97.54,-152.37" />
+<ns0:polygon fill="black" stroke="black" points="96.53,-153.82 101.79,-154.44 98.06,-150.68 96.53,-153.82" />
+</ns0:g>
+
+<ns0:g id="node14" class="node">
+<ns0:title>RadarBurstIn</ns0:title>
+<ns0:g id="a_node14"><ns0:a ns1:href="../reference/radar/animations.RadarBurstIn.html#manim_extensions.radar.animations.RadarBurstIn" ns1:title="The overflow entrance: values stab *past* their target, then settle." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="165.4,-143.95 95.2,-143.95 95.2,-124 165.4,-124 165.4,-143.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="130.3" y="-130.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">RadarBurstIn</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge8" class="edge">
+<ns0:title>Animation-&gt;RadarBurstIn</ns0:title>
+<ns0:path fill="none" stroke="black" d="M63.29,-112.11C72.67,-115.21 83.29,-118.73 93.23,-122.03" />
+<ns0:polygon fill="black" stroke="black" points="92.58,-123.65 97.88,-123.57 93.68,-120.33 92.58,-123.65" />
+</ns0:g>
+
+<ns0:g id="node17" class="node">
+<ns0:title>RadarFade</ns0:title>
+<ns0:g id="a_node17"><ns0:a ns1:href="../reference/radar/animations.RadarFade.html#manim_extensions.radar.animations.RadarFade" ns1:title="Fade the whole chart, including every painted layer." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="159.4,-112.95 101.2,-112.95 101.2,-93 159.4,-93 159.4,-112.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="130.3" y="-99.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">RadarFade</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge10" class="edge">
+<ns0:title>Animation-&gt;RadarFade</ns0:title>
+<ns0:path fill="none" stroke="black" d="M63.29,-102.97C73.21,-102.97 84.51,-102.97 94.93,-102.97" />
+<ns0:polygon fill="black" stroke="black" points="94.77,-104.73 99.77,-102.98 94.77,-101.23 94.77,-104.73" />
+</ns0:g>
+
+<ns0:g id="node18" class="node">
+<ns0:title>RadarMorph</ns0:title>
+<ns0:g id="a_node18"><ns0:a ns1:href="../reference/radar/animations.RadarMorph.html#manim_extensions.radar.animations.RadarMorph" ns1:title="Morph a :class:`~manim_extensions.radar.chart.RadarChart` into another snapshot." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="163.53,-81.95 97.08,-81.95 97.08,-62 163.53,-62 163.53,-81.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="130.3" y="-68.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">RadarMorph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge11" class="edge">
+<ns0:title>Animation-&gt;RadarMorph</ns0:title>
+<ns0:path fill="none" stroke="black" d="M63.29,-93.84C72.67,-90.74 83.29,-87.22 93.23,-83.92" />
+<ns0:polygon fill="black" stroke="black" points="93.68,-85.62 97.88,-82.38 92.58,-82.3 93.68,-85.62" />
+</ns0:g>
+
+<ns0:g id="node20" class="node">
+<ns0:title>RadarReveal</ns0:title>
+<ns0:g id="a_node20"><ns0:a ns1:href="../reference/radar/animations.RadarReveal.html#manim_extensions.radar.animations.RadarReveal" ns1:title="Grow the chart out of its centre while fading in every dataset." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="165.03,-50.95 95.58,-50.95 95.58,-31 165.03,-31 165.03,-50.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="130.3" y="-37.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">RadarReveal</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge12" class="edge">
+<ns0:title>Animation-&gt;RadarReveal</ns0:title>
+<ns0:path fill="none" stroke="black" d="M45.72,-93.19C56.37,-83.13 74.07,-67.51 91.45,-56.97 93.39,-55.8 95.44,-54.66 97.54,-53.58" />
+<ns0:polygon fill="black" stroke="black" points="98.06,-55.27 101.79,-51.51 96.53,-52.13 98.06,-55.27" />
+</ns0:g>
+
+<ns0:g id="node28" class="node">
+<ns0:title>Shockwave</ns0:title>
+<ns0:g id="a_node28"><ns0:a ns1:href="../reference/radar/animations.Shockwave.html#manim_extensions.radar.animations.Shockwave" ns1:title="An expanding (or imploding) ring." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="161.65,-19.95 98.95,-19.95 98.95,0 161.65,0 161.65,-19.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="130.3" y="-6.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">Shockwave</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge17" class="edge">
+<ns0:title>Animation-&gt;Shockwave</ns0:title>
+<ns0:path fill="none" stroke="black" d="M40.56,-93.14C48.9,-77.07 67.43,-45.09 91.45,-25.97 92.72,-24.96 94.06,-24.01 95.46,-23.1" />
+<ns0:polygon fill="black" stroke="black" points="96.28,-24.65 99.72,-20.62 94.52,-21.62 96.28,-24.65" />
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>CameraRig</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="../reference/radar/camera.CameraRig.html#manim_extensions.radar.camera.CameraRig" ns1:title="Small fluent wrapper around a moving-camera frame." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="65.33,-174.95 4.13,-174.95 4.13,-155 65.33,-155 65.33,-174.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="34.73" y="-161.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">CameraRig</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>DeepSpace</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="../reference/radar/backdrop.DeepSpace.html#manim_extensions.radar.backdrop.DeepSpace" ns1:title="Animated starfield + glow used behind a radar chart." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="339.3,-321.95 277.35,-321.95 277.35,-302 339.3,-302 339.3,-321.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="308.32" y="-308.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">DeepSpace</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>VGroup</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VGroup.html#manim.mobject.types.vectorized_mobject.VGroup" ns1:title="A group of vectorized mobjects." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="239.6,-259.95 196.4,-259.95 196.4,-240 239.6,-240 239.6,-259.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="218" y="-246.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">VGroup</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>VGroup-&gt;DeepSpace</ns0:title>
+<ns0:path fill="none" stroke="black" d="M227.26,-259.95C236.15,-270.14 251.14,-285.88 266.85,-295.98 268.74,-297.19 270.74,-298.34 272.79,-299.42" />
+<ns0:polygon fill="black" stroke="black" points="271.71,-300.84 276.97,-301.46 273.25,-297.69 271.71,-300.84" />
+</ns0:g>
+
+<ns0:g id="node8" class="node">
+<ns0:title>RadarChart</ns0:title>
+<ns0:g id="a_node8"><ns0:a ns1:href="../reference/radar/chart.RadarChart.html#manim_extensions.radar.chart.RadarChart" ns1:title="An animated radar (spider) chart that morphs into other radar charts." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="339.3,-290.95 277.35,-290.95 277.35,-271 339.3,-271 339.3,-290.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="308.32" y="-277.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">RadarChart</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge9" class="edge">
+<ns0:title>VGroup-&gt;RadarChart</ns0:title>
+<ns0:path fill="none" stroke="black" d="M239.49,-257.16C249.47,-260.67 261.74,-264.98 273.09,-268.96" />
+<ns0:polygon fill="black" stroke="black" points="272.2,-270.5 277.49,-270.51 273.36,-267.2 272.2,-270.5" />
+</ns0:g>
+
+<ns0:g id="node10" class="node">
+<ns0:title>PolyRadarChart</ns0:title>
+<ns0:g id="a_node10"><ns0:a ns1:href="../reference/radar/poly.PolyRadarChart.html#manim_extensions.radar.poly.PolyRadarChart" ns1:title="A twelve-axis radar drawn on a rotating dodecahedron." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="349.8,-259.95 266.85,-259.95 266.85,-240 349.8,-240 349.8,-259.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="308.32" y="-246.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">PolyRadarChart</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge5" class="edge">
+<ns0:title>VGroup-&gt;PolyRadarChart</ns0:title>
+<ns0:path fill="none" stroke="black" d="M239.49,-249.97C245.94,-249.97 253.34,-249.97 260.84,-249.97" />
+<ns0:polygon fill="black" stroke="black" points="260.62,-251.73 265.62,-249.98 260.62,-248.23 260.62,-251.73" />
+</ns0:g>
+
+<ns0:g id="node26" class="node">
+<ns0:title>RollingNumber</ns0:title>
+<ns0:g id="a_node26"><ns0:a ns1:href="../reference/radar/numbers.RollingNumber.html#manim_extensions.radar.numbers.RollingNumber" ns1:title="A value read-out that rolls like a mechanical counter." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="348.3,-228.95 268.35,-228.95 268.35,-209 348.3,-209 348.3,-228.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="308.32" y="-215.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">RollingNumber</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge16" class="edge">
+<ns0:title>VGroup-&gt;RollingNumber</ns0:title>
+<ns0:path fill="none" stroke="black" d="M239.49,-242.79C249.47,-239.28 261.74,-234.97 273.09,-230.99" />
+<ns0:polygon fill="black" stroke="black" points="273.36,-232.75 277.49,-229.44 272.2,-229.45 273.36,-232.75" />
+</ns0:g>
+
+<ns0:g id="node6" class="node">
+<ns0:title>Mobject</ns0:title>
+<ns0:g id="a_node6"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.mobject.Mobject.html#manim.mobject.mobject.Mobject" ns1:title="Mathematical Object: base class for objects that can be displayed on screen." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="57.83,-236.95 11.63,-236.95 11.63,-217 57.83,-217 57.83,-236.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="34.73" y="-223.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">Mobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node13" class="node">
+<ns0:title>VMobject</ns0:title>
+<ns0:g id="a_node13"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html#manim.mobject.types.vectorized_mobject.VMobject" ns1:title="A vectorized mobject." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="156.78,-236.95 103.83,-236.95 103.83,-217 156.78,-217 156.78,-236.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="130.3" y="-223.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">VMobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge19" class="edge">
+<ns0:title>Mobject-&gt;VMobject</ns0:title>
+<ns0:path fill="none" stroke="black" d="M57.43,-226.97C69.4,-226.97 84.48,-226.97 97.73,-226.97" />
+<ns0:polygon fill="black" stroke="black" points="97.56,-228.73 102.56,-226.98 97.56,-225.23 97.56,-228.73" />
+</ns0:g>
+
+<ns0:g id="node7" class="node">
+<ns0:title>OverflowRadarChart</ns0:title>
+<ns0:g id="a_node7"><ns0:a ns1:href="../reference/radar/overflow.OverflowRadarChart.html#manim_extensions.radar.overflow.OverflowRadarChart" ns1:title="A radar chart whose data may break through the outer ring." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="477.25,-290.95 371.8,-290.95 371.8,-271 477.25,-271 477.25,-290.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="424.52" y="-277.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">OverflowRadarChart</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>RadarChart-&gt;OverflowRadarChart</ns0:title>
+<ns0:path fill="none" stroke="black" d="M339.03,-280.98C347.19,-280.98 356.33,-280.98 365.51,-280.98" />
+<ns0:polygon fill="black" stroke="black" points="365.34,-282.73 370.34,-280.98 365.34,-279.23 365.34,-282.73" />
+</ns0:g>
+
+<ns0:g id="node11" class="node">
+<ns0:title>Polygon</ns0:title>
+<ns0:g id="a_node11"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.geometry.polygram.Polygon.html#manim.mobject.geometry.polygram.Polygon" ns1:title="A shape consisting of one closed loop of vertices." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="331.43,-197.95 285.22,-197.95 285.22,-178 331.43,-178 331.43,-197.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="308.32" y="-184.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">Polygon</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node25" class="node">
+<ns0:title>Ring</ns0:title>
+<ns0:g id="a_node25"><ns0:a ns1:href="../reference/radar/animations.Ring.html#manim_extensions.radar.animations.Ring" ns1:title="A ring whose radius, stroke width and opacity change every frame." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="439,-197.95 410.05,-197.95 410.05,-178 439,-178 439,-197.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="424.52" y="-184.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">Ring</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge15" class="edge">
+<ns0:title>Polygon-&gt;Ring</ns0:title>
+<ns0:path fill="none" stroke="black" d="M331.34,-187.97C352.31,-187.97 383.57,-187.97 403.76,-187.97" />
+<ns0:polygon fill="black" stroke="black" points="403.63,-189.73 408.63,-187.98 403.63,-186.23 403.63,-189.73" />
+</ns0:g>
+
+<ns0:g id="node12" class="node">
+<ns0:title>Polygram</ns0:title>
+<ns0:g id="a_node12"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.geometry.polygram.Polygram.html#manim.mobject.geometry.polygram.Polygram" ns1:title="A generalized :class:`Polygon`, allowing for disconnected sets of edges." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="244.85,-213.95 191.15,-213.95 191.15,-194 244.85,-194 244.85,-213.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="218" y="-200.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">Polygram</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge6" class="edge">
+<ns0:title>Polygram-&gt;Polygon</ns0:title>
+<ns0:path fill="none" stroke="black" d="M244.55,-199.35C255.37,-197.39 268.01,-195.1 279.1,-193.09" />
+<ns0:polygon fill="black" stroke="black" points="279.33,-194.83 283.94,-192.21 278.71,-191.38 279.33,-194.83" />
+</ns0:g>
+
+<ns0:g id="edge18" class="edge">
+<ns0:title>VMobject-&gt;VGroup</ns0:title>
+<ns0:path fill="none" stroke="black" d="M156.55,-233.75C167.2,-236.61 179.6,-239.94 190.39,-242.83" />
+<ns0:polygon fill="black" stroke="black" points="189.79,-244.48 195.07,-244.09 190.7,-241.1 189.79,-244.48" />
+</ns0:g>
+
+<ns0:g id="edge7" class="edge">
+<ns0:title>VMobject-&gt;Polygram</ns0:title>
+<ns0:path fill="none" stroke="black" d="M156.55,-220.2C165.54,-217.79 175.78,-215.04 185.25,-212.5" />
+<ns0:polygon fill="black" stroke="black" points="185.5,-214.24 189.88,-211.25 184.59,-210.86 185.5,-214.24" />
+</ns0:g>
+
+<ns0:g id="node15" class="node">
+<ns0:title>RadarConfig</ns0:title>
+<ns0:g id="a_node15"><ns0:a ns1:href="../reference/radar/config.RadarConfig.html#manim_extensions.radar.config.RadarConfig" ns1:title="All structural options of a :class:`~manim_extensions.radar.chart.RadarChart`." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="67.95,-267.95 1.5,-267.95 1.5,-248 67.95,-248 67.95,-267.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="34.73" y="-254.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">RadarConfig</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node16" class="node">
+<ns0:title>RadarData</ns0:title>
+<ns0:g id="a_node16"><ns0:a ns1:href="../reference/radar/data.RadarData.html#manim_extensions.radar.data.RadarData" ns1:title="One radar snapshot: the axis names plus the value on each axis." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="64.2,-298.95 5.25,-298.95 5.25,-279 64.2,-279 64.2,-298.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="34.73" y="-285.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">RadarData</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node19" class="node">
+<ns0:title>RadarReel</ns0:title>
+<ns0:g id="a_node19"><ns0:a ns1:href="../reference/radar/reel.RadarReel.html#manim_extensions.radar.reel.RadarReel" ns1:title="Play a whole list of snapshots with a single command." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="63.45,-329.95 6,-329.95 6,-310 63.45,-310 63.45,-329.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="34.73" y="-316.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">RadarReel</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node21" class="node">
+<ns0:title>RadarTheme</ns0:title>
+<ns0:g id="a_node21"><ns0:a ns1:href="../reference/radar/theme.RadarTheme.html#manim_extensions.radar.theme.RadarTheme" ns1:title="A palette for one radar look." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="69.45,-360.95 0,-360.95 0,-341 69.45,-341 69.45,-360.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="34.73" y="-347.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">RadarTheme</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node22" class="node">
+<ns0:title>RadarV1Scene</ns0:title>
+<ns0:g id="a_node22"><ns0:a ns1:href="../reference/radar/legacy.RadarV1Scene.html#manim_extensions.radar.legacy.RadarV1Scene" ns1:title="The **1.0** generation: plain, angular, snap-in numbers." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="169.15,-407.95 91.45,-407.95 91.45,-388 169.15,-388 169.15,-407.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="130.3" y="-394.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">RadarV1Scene</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node23" class="node">
+<ns0:title>Scene</ns0:title>
+<ns0:g id="a_node23"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.scene.scene.Scene.html#manim.scene.scene.Scene" ns1:title="A Scene is the canvas of your animation." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="52.95,-391.95 16.5,-391.95 16.5,-372 52.95,-372 52.95,-391.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="34.73" y="-378.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">Scene</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge13" class="edge">
+<ns0:title>Scene-&gt;RadarV1Scene</ns0:title>
+<ns0:path fill="none" stroke="black" d="M52.89,-384.91C62.06,-386.48 73.81,-388.49 85.33,-390.46" />
+<ns0:polygon fill="black" stroke="black" points="84.97,-392.17 90.2,-391.29 85.56,-388.72 84.97,-392.17" />
+</ns0:g>
+
+<ns0:g id="node24" class="node">
+<ns0:title>RadarV2Scene</ns0:title>
+<ns0:g id="a_node24"><ns0:a ns1:href="../reference/radar/legacy.RadarV2Scene.html#manim_extensions.radar.legacy.RadarV2Scene" ns1:title="The **2.0** generation: rainbow outline, glow, sweep, shockwaves." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="169.15,-376.95 91.45,-376.95 91.45,-357 169.15,-357 169.15,-376.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="130.3" y="-363.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">RadarV2Scene</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge14" class="edge">
+<ns0:title>Scene-&gt;RadarV2Scene</ns0:title>
+<ns0:path fill="none" stroke="black" d="M52.89,-379.22C62.06,-377.75 73.81,-375.87 85.33,-374.02" />
+<ns0:polygon fill="black" stroke="black" points="85.54,-375.76 90.2,-373.24 84.98,-372.31 85.54,-375.76" />
+</ns0:g>
+
+<ns0:g id="node27" class="node">
+<ns0:title>Series</ns0:title>
+<ns0:g id="a_node27"><ns0:a ns1:href="../reference/radar/chart.Series.html#manim_extensions.radar.chart.Series" ns1:title="One dataset: its polygon family, its live tween state, its numbers." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="53.33,-422.95 16.13,-422.95 16.13,-403 53.33,-403 53.33,-422.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="34.73" y="-409.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">Series</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node29" class="node">
+<ns0:title>TextKwargs</ns0:title>
+<ns0:g id="a_node29"><ns0:a ns1:href="../reference/radar/config.TextKwargs.html#manim_extensions.radar.config.TextKwargs" ns1:title="Keyword arguments forwarded to :class:`~manim.mobject.text.text_mobject.Text`." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="66.45,-453.95 3,-453.95 3,-434 66.45,-434 66.45,-453.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="34.73" y="-440.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">TextKwargs</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+</ns0:g>
+</ns0:svg>

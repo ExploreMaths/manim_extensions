@@ -1,0 +1,188 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="505pt" height="260pt" viewBox="0.00 0.00 505.00 260.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 255.95)">
+<ns0:title>inheritanceb778a8cf38</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>EllipsoidSurface</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="../reference/three_d/core.EllipsoidSurface.html#manim_extensions.three_d.core.EllipsoidSurface" ns1:title="Configuration for an ellipsoid, the first closed parametric surface." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="99.45,-65.95 14.25,-65.95 14.25,-46 99.45,-46 99.45,-65.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="56.85" y="-52.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">EllipsoidSurface</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>EllipsoidSurfaceScene</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="../reference/three_d/core.EllipsoidSurfaceScene.html#manim_extensions.three_d.core.EllipsoidSurfaceScene" ns1:title="Ellipsoid scene with an inflated formation and uniformly scaled axes." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="482.55,-174.95 368.1,-174.95 368.1,-155 482.55,-155 482.55,-174.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="425.32" y="-161.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">EllipsoidSurfaceScene</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>GraphSurfaceScene</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="../reference/three_d/core.GraphSurfaceScene.html#manim_extensions.three_d.core.GraphSurfaceScene" ns1:title="Shared beat skeleton for graph and closed surfaces." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="331.85,-96.95 229.4,-96.95 229.4,-77 331.85,-77 331.85,-96.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="280.62" y="-83.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">GraphSurfaceScene</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>GraphSurfaceScene-&gt;EllipsoidSurfaceScene</ns0:title>
+<ns0:path fill="none" stroke="black" d="M289.92,-96.59C302.37,-110.38 327.28,-135.6 353.85,-148.97 356.79,-150.46 359.87,-151.8 363.03,-153.02" />
+<ns0:polygon fill="black" stroke="black" points="362.06,-154.54 367.36,-154.58 363.25,-151.24 362.06,-154.54" />
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>GaussianSurfaceScene</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="../reference/three_d/core.GaussianSurfaceScene.html#manim_extensions.three_d.core.GaussianSurfaceScene" ns1:title="Animated demo of the Gaussian surface :math:`z=e^{-x^2-y^2}`." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="484.42,-143.95 366.22,-143.95 366.22,-124 484.42,-124 484.42,-143.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="425.32" y="-130.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">GaussianSurfaceScene</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>GraphSurfaceScene-&gt;GaussianSurfaceScene</ns0:title>
+<ns0:path fill="none" stroke="black" d="M301.79,-96.81C316.07,-103.48 335.81,-112.11 353.85,-117.97 358.74,-119.56 363.87,-121.05 369.03,-122.44" />
+<ns0:polygon fill="black" stroke="black" points="368.36,-124.07 373.64,-123.63 369.24,-120.68 368.36,-124.07" />
+</ns0:g>
+
+<ns0:g id="node8" class="node">
+<ns0:title>HyperboloidOneSheetScene</ns0:title>
+<ns0:g id="a_node8"><ns0:a ns1:href="../reference/three_d/core.HyperboloidOneSheetScene.html#manim_extensions.three_d.core.HyperboloidOneSheetScene" ns1:title="One-sheet hyperboloid scene with an inflated formation." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="496.8,-112.95 353.85,-112.95 353.85,-93 496.8,-93 496.8,-112.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="425.32" y="-99.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">HyperboloidOneSheetScene</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge4" class="edge">
+<ns0:title>GraphSurfaceScene-&gt;HyperboloidOneSheetScene</ns0:title>
+<ns0:path fill="none" stroke="black" d="M331.53,-92.57C336.73,-93.15 342.1,-93.76 347.51,-94.36" />
+<ns0:polygon fill="black" stroke="black" points="347.2,-96.09 352.37,-94.91 347.59,-92.61 347.2,-96.09" />
+</ns0:g>
+
+<ns0:g id="node10" class="node">
+<ns0:title>ParaboloidSurfaceScene</ns0:title>
+<ns0:g id="a_node10"><ns0:a ns1:href="../reference/three_d/core.ParaboloidSurfaceScene.html#manim_extensions.three_d.core.ParaboloidSurfaceScene" ns1:title="Animated demo of the paraboloid :math:`z=x^2+y^2`." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="487.42,-81.95 363.22,-81.95 363.22,-62 487.42,-62 487.42,-81.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="425.32" y="-68.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">ParaboloidSurfaceScene</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge5" class="edge">
+<ns0:title>GraphSurfaceScene-&gt;ParaboloidSurfaceScene</ns0:title>
+<ns0:path fill="none" stroke="black" d="M331.53,-81.73C339.81,-80.86 348.52,-79.94 357.14,-79.04" />
+<ns0:polygon fill="black" stroke="black" points="357.1,-80.8 361.89,-78.54 356.73,-77.32 357.1,-80.8" />
+</ns0:g>
+
+<ns0:g id="node12" class="node">
+<ns0:title>SaddleSurfaceScene</ns0:title>
+<ns0:g id="a_node12"><ns0:a ns1:href="../reference/three_d/core.SaddleSurfaceScene.html#manim_extensions.three_d.core.SaddleSurfaceScene" ns1:title="Animated demo of the saddle surface :math:`z=x^2-y^2`." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="478.42,-50.95 372.22,-50.95 372.22,-31 478.42,-31 478.42,-50.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="425.32" y="-37.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">SaddleSurfaceScene</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge6" class="edge">
+<ns0:title>GraphSurfaceScene-&gt;SaddleSurfaceScene</ns0:title>
+<ns0:path fill="none" stroke="black" d="M302.76,-77.07C316.97,-70.7 336.26,-62.58 353.85,-56.97 358.83,-55.39 364.06,-53.89 369.33,-52.5" />
+<ns0:polygon fill="black" stroke="black" points="369.63,-54.23 374.04,-51.29 368.76,-50.84 369.63,-54.23" />
+</ns0:g>
+
+<ns0:g id="node15" class="node">
+<ns0:title>TorusSurfaceScene</ns0:title>
+<ns0:g id="a_node15"><ns0:a ns1:href="../reference/three_d/core.TorusSurfaceScene.html#manim_extensions.three_d.core.TorusSurfaceScene" ns1:title="Torus scene with an inflated formation and uniformly scaled axes." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="474.67,-19.95 375.97,-19.95 375.97,0 474.67,0 474.67,-19.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="425.32" y="-6.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">TorusSurfaceScene</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge8" class="edge">
+<ns0:title>GraphSurfaceScene-&gt;TorusSurfaceScene</ns0:title>
+<ns0:path fill="none" stroke="black" d="M290.37,-77.07C303,-63.41 327.7,-39 353.85,-25.97 358.96,-23.43 364.49,-21.28 370.11,-19.47" />
+<ns0:polygon fill="black" stroke="black" points="370.5,-21.18 374.79,-18.07 369.5,-17.83 370.5,-21.18" />
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>GaussianSurface</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="../reference/three_d/core.GaussianSurface.html#manim_extensions.three_d.core.GaussianSurface" ns1:title="Tunable parameters for a Gaussian surface, generalized to :math:`z=f(x, y)`." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="101.32,-127.95 12.37,-127.95 12.37,-108 101.32,-108 101.32,-127.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="56.85" y="-114.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">GaussianSurface</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node6" class="node">
+<ns0:title>ThreeDScene</ns0:title>
+<ns0:g id="a_node6"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.scene.three_d_scene.ThreeDScene.html#manim.scene.three_d_scene.ThreeDScene" ns1:title="This is a Scene, with special configurations and properties that" target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="207.4,-96.95 135.7,-96.95 135.7,-77 207.4,-77 207.4,-96.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="171.55" y="-83.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">ThreeDScene</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>ThreeDScene-&gt;GraphSurfaceScene</ns0:title>
+<ns0:path fill="none" stroke="black" d="M207.31,-86.97C212.41,-86.97 217.76,-86.97 223.15,-86.97" />
+<ns0:polygon fill="black" stroke="black" points="222.97,-88.73 227.97,-86.98 222.97,-85.23 222.97,-88.73" />
+</ns0:g>
+
+<ns0:g id="node7" class="node">
+<ns0:title>HyperboloidOneSheet</ns0:title>
+<ns0:g id="a_node7"><ns0:a ns1:href="../reference/three_d/core.HyperboloidOneSheet.html#manim_extensions.three_d.core.HyperboloidOneSheet" ns1:title="Configuration for a one-sheet hyperboloid, recognizable by its waist." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="113.7,-158.95 0,-158.95 0,-139 113.7,-139 113.7,-158.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="56.85" y="-145.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">HyperboloidOneSheet</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node9" class="node">
+<ns0:title>ParaboloidSurface</ns0:title>
+<ns0:g id="a_node9"><ns0:a ns1:href="../reference/three_d/core.ParaboloidSurface.html#manim_extensions.three_d.core.ParaboloidSurface" ns1:title="Tunable presentation for the fixed paraboloid :math:`z = x^{2} + y^{2}`." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="104.32,-189.95 9.37,-189.95 9.37,-170 104.32,-170 104.32,-189.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="56.85" y="-176.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">ParaboloidSurface</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node11" class="node">
+<ns0:title>SaddleSurface</ns0:title>
+<ns0:g id="a_node11"><ns0:a ns1:href="../reference/three_d/core.SaddleSurface.html#manim_extensions.three_d.core.SaddleSurface" ns1:title="Tunable presentation for the fixed saddle surface :math:`z = x^{2} - y^{2}`." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="95.32,-220.95 18.37,-220.95 18.37,-201 95.32,-201 95.32,-220.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="56.85" y="-207.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">SaddleSurface</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node13" class="node">
+<ns0:title>Scene</ns0:title>
+<ns0:g id="a_node13"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.scene.scene.Scene.html#manim.scene.scene.Scene" ns1:title="A Scene is the canvas of your animation." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="75.07,-96.95 38.62,-96.95 38.62,-77 75.07,-77 75.07,-96.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="56.85" y="-83.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">Scene</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge7" class="edge">
+<ns0:title>Scene-&gt;ThreeDScene</ns0:title>
+<ns0:path fill="none" stroke="black" d="M74.97,-86.97C89.46,-86.97 110.83,-86.97 129.69,-86.97" />
+<ns0:polygon fill="black" stroke="black" points="129.46,-88.73 134.46,-86.98 129.46,-85.23 129.46,-88.73" />
+</ns0:g>
+
+<ns0:g id="node14" class="node">
+<ns0:title>TorusSurface</ns0:title>
+<ns0:g id="a_node14"><ns0:a ns1:href="../reference/three_d/core.TorusSurface.html#manim_extensions.three_d.core.TorusSurface" ns1:title="Configuration for a torus with a 4:1 major-to-minor radius ratio." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="91.57,-251.95 22.12,-251.95 22.12,-232 91.57,-232 91.57,-251.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="56.85" y="-238.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">TorusSurface</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+</ns0:g>
+</ns0:svg>

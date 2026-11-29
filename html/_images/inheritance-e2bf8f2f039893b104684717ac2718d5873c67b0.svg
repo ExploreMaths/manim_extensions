@@ -1,0 +1,59 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="263pt" height="28pt" viewBox="0.00 0.00 263.00 28.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 23.95)">
+<ns0:title>inheritance25123fc7e1</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>Mobject</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.mobject.Mobject.html#manim.mobject.mobject.Mobject" ns1:title="Mathematical Object: base class for objects that can be displayed on screen." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="46.2,-19.95 0,-19.95 0,0 46.2,0 46.2,-19.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="23.1" y="-6.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">Mobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>VMobject</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html#manim.mobject.types.vectorized_mobject.VMobject" ns1:title="A vectorized mobject." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="121.15,-19.95 68.2,-19.95 68.2,0 121.15,0 121.15,-19.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="94.67" y="-6.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">VMobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>Mobject-&gt;VMobject</ns0:title>
+<ns0:path fill="none" stroke="black" d="M46.11,-9.98C51.26,-9.98 56.85,-9.98 62.32,-9.98" />
+<ns0:polygon fill="black" stroke="black" points="62.14,-11.73 67.14,-9.98 62.14,-8.23 62.14,-11.73" />
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>QRCode</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="../reference/qr_codes/qr.QRCode.html#manim_extensions.qr_codes.qr.QRCode" ns1:title="A QR code rendered as a Manim group." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="254.55,-19.95 208.35,-19.95 208.35,0 254.55,0 254.55,-19.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="231.45" y="-6.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">QRCode</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>VGroup</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VGroup.html#manim.mobject.types.vectorized_mobject.VGroup" ns1:title="A group of vectorized mobjects." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="186.35,-19.95 143.15,-19.95 143.15,0 186.35,0 186.35,-19.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="164.75" y="-6.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">VGroup</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>VGroup-&gt;QRCode</ns0:title>
+<ns0:path fill="none" stroke="black" d="M186.22,-9.98C191.33,-9.98 196.9,-9.98 202.31,-9.98" />
+<ns0:polygon fill="black" stroke="black" points="202.03,-11.73 207.03,-9.98 202.03,-8.23 202.03,-11.73" />
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>VMobject-&gt;VGroup</ns0:title>
+<ns0:path fill="none" stroke="black" d="M121.02,-9.98C126.23,-9.98 131.73,-9.98 136.99,-9.98" />
+<ns0:polygon fill="black" stroke="black" points="136.97,-11.73 141.97,-9.98 136.97,-8.23 136.97,-11.73" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

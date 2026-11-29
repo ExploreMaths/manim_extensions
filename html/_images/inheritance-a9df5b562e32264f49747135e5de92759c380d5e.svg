@@ -1,0 +1,131 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="356pt" height="167pt" viewBox="0.00 0.00 356.00 167.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 162.95)">
+<ns0:title>inheritance6dabbd421e</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>Array</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="../reference/algorithm/array.Array.html#manim_extensions.algorithm.array.Array" ns1:title="A horizontal array of nodes rendered as a single Manim mobject." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="209.97,-112.95 176.53,-112.95 176.53,-93 209.97,-93 209.97,-112.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="193.25" y="-99.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">Array</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>VMobject</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html#manim.mobject.types.vectorized_mobject.VMobject" ns1:title="A vectorized mobject." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="149.65,-65.95 96.7,-65.95 96.7,-46 149.65,-46 149.65,-65.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="123.18" y="-52.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">VMobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>VMobject-&gt;Array</ns0:title>
+<ns0:path fill="none" stroke="black" d="M138.61,-65.94C148.54,-72.8 161.84,-81.98 172.72,-89.49" />
+<ns0:polygon fill="black" stroke="black" points="171.48,-90.76 176.59,-92.16 173.47,-87.88 171.48,-90.76" />
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>Node</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="../reference/algorithm/node.Node.html#manim_extensions.algorithm.node.Node" ns1:title="A visual node used in algorithm animations." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="209.6,-81.95 176.9,-81.95 176.9,-62 209.6,-62 209.6,-81.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="193.25" y="-68.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">Node</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>VMobject-&gt;Node</ns0:title>
+<ns0:path fill="none" stroke="black" d="M149.52,-61.93C156.59,-63.59 164.18,-65.38 170.98,-66.98" />
+<ns0:polygon fill="black" stroke="black" points="170.23,-68.6 175.49,-68.04 171.03,-65.19 170.23,-68.6" />
+</ns0:g>
+
+<ns0:g id="node9" class="node">
+<ns0:title>VGroup</ns0:title>
+<ns0:g id="a_node9"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VGroup.html#manim.mobject.types.vectorized_mobject.VGroup" ns1:title="A group of vectorized mobjects." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="214.85,-50.95 171.65,-50.95 171.65,-31 214.85,-31 214.85,-50.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="193.25" y="-37.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">VGroup</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge5" class="edge">
+<ns0:title>VMobject-&gt;VGroup</ns0:title>
+<ns0:path fill="none" stroke="black" d="M149.52,-50.39C154.85,-49.22 160.48,-47.98 165.84,-46.79" />
+<ns0:polygon fill="black" stroke="black" points="166,-48.55 170.5,-45.77 165.24,-45.13 166,-48.55" />
+</ns0:g>
+
+<ns0:g id="node10" class="node">
+<ns0:title>Queue</ns0:title>
+<ns0:g id="a_node10"><ns0:a ns1:href="../reference/algorithm/queue.Queue.html#manim_extensions.algorithm.queue.Queue" ns1:title="Visual queue data structure for algorithm demonstrations." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="212.6,-19.95 173.9,-19.95 173.9,0 212.6,0 212.6,-19.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="193.25" y="-6.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">Queue</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge4" class="edge">
+<ns0:title>VMobject-&gt;Queue</ns0:title>
+<ns0:path fill="none" stroke="black" d="M138.61,-46.22C148.54,-39.51 161.84,-30.52 172.72,-23.17" />
+<ns0:polygon fill="black" stroke="black" points="173.42,-24.81 176.58,-20.56 171.46,-21.91 173.42,-24.81" />
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>Mobject</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.mobject.Mobject.html#manim.mobject.mobject.Mobject" ns1:title="Mathematical Object: base class for objects that can be displayed on screen." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="60.45,-65.95 14.25,-65.95 14.25,-46 60.45,-46 60.45,-65.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="37.35" y="-52.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">Mobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge6" class="edge">
+<ns0:title>Mobject-&gt;VMobject</ns0:title>
+<ns0:path fill="none" stroke="black" d="M60.37,-55.98C69.53,-55.98 80.33,-55.98 90.31,-55.98" />
+<ns0:polygon fill="black" stroke="black" points="90.22,-57.73 95.22,-55.98 90.22,-54.23 90.22,-57.73" />
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>NodeConfig</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="../reference/algorithm/node.NodeConfig.html#manim_extensions.algorithm.node.NodeConfig" ns1:title="Default visual settings shared by algorithm nodes." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="69.08,-96.95 5.63,-96.95 5.63,-77 69.08,-77 69.08,-96.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="37.35" y="-83.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">NodeConfig</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node6" class="node">
+<ns0:title>NodeSolt</ns0:title>
+<ns0:g id="a_node6"><ns0:a ns1:href="../reference/algorithm/node.NodeSolt.html#manim_extensions.algorithm.node.NodeSolt" ns1:title="Convenience container for slot positions around a node." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="63.08,-127.95 11.63,-127.95 11.63,-108 63.08,-108 63.08,-127.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="37.35" y="-114.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">NodeSolt</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node7" class="node">
+<ns0:title>NumpyHelper</ns0:title>
+<ns0:g id="a_node7"><ns0:a ns1:href="../reference/algorithm/utils/numpy_helper.NumpyHelper.html#manim_extensions.algorithm.utils.numpy_helper.NumpyHelper" ns1:title="Static helper methods for common NumPy vector operations." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="74.7,-158.95 0,-158.95 0,-139 74.7,-139 74.7,-158.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="37.35" y="-145.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">NumpyHelper</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node8" class="node">
+<ns0:title>ParagraphLineIndices</ns0:title>
+<ns0:g id="a_node8"><ns0:a ns1:href="../reference/algorithm/utils/debug.ParagraphLineIndices.html#manim_extensions.algorithm.utils.debug.ParagraphLineIndices" ns1:title="Integer labels placed below each paragraph line." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="347.55,-50.95 236.85,-50.95 236.85,-31 347.55,-31 347.55,-50.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="292.2" y="-37.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">ParagraphLineIndices</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>VGroup-&gt;ParagraphLineIndices</ns0:title>
+<ns0:path fill="none" stroke="black" d="M214.81,-40.98C219.71,-40.98 225.18,-40.98 230.89,-40.98" />
+<ns0:polygon fill="black" stroke="black" points="230.65,-42.73 235.65,-40.98 230.65,-39.23 230.65,-42.73" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

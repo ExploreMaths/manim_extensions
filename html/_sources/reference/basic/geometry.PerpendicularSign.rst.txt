@@ -5,5 +5,5 @@
 PerpendicularSign
 =================
 
-.. autoclass:: manim_extensions.mobjects.PerpendicularSign
+.. autoclass:: manim_extensions.geometry.PerpendicularSign
    :show-inheritance:

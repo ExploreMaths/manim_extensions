@@ -1,0 +1,269 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="643pt" height="245pt" viewBox="0.00 0.00 643.00 245.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 240.95)">
+<ns0:title>inheritance0e56cef9f8</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>AngleDimension3Point</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="../reference/cad_drawing_utils/dimensions.AngleDimension3Point.html#manim_extensions.cad_drawing_utils.dimensions.AngleDimension3Point" ns1:title="An angular dimension defined by three points." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="505,-236.95 386.8,-236.95 386.8,-217 505,-217 505,-236.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="445.9" y="-223.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">AngleDimension3Point</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>AngleDimensionMob</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="../reference/cad_drawing_utils/dimensions.AngleDimensionMob.html#manim_extensions.cad_drawing_utils.dimensions.AngleDimensionMob" ns1:title="An angular dimension measured between two mobject points." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="635.45,-236.95 527,-236.95 527,-217 635.45,-217 635.45,-236.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="581.23" y="-223.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">AngleDimensionMob</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>AngleDimension3Point-&gt;AngleDimensionMob</ns0:title>
+<ns0:path fill="none" stroke="black" d="M504.99,-226.97C510.34,-226.97 515.76,-226.97 521.11,-226.97" />
+<ns0:polygon fill="black" stroke="black" points="520.85,-228.73 525.85,-226.98 520.85,-225.23 520.85,-228.73" />
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>_VDictAddMixin</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:title="A :class:`~manim.mobject.types.vectorized_mobject.VDict` accepting any Mobject value.">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="355.43,-205.95 270.98,-205.95 270.98,-186 355.43,-186 355.43,-205.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="313.2" y="-192.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">_VDictAddMixin</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>_VDictAddMixin-&gt;AngleDimension3Point</ns0:title>
+<ns0:path fill="none" stroke="black" d="M355.2,-205.7C368.44,-208.84 383.24,-212.35 396.94,-215.6" />
+<ns0:polygon fill="black" stroke="black" points="396.41,-217.27 401.68,-216.72 397.22,-213.87 396.41,-217.27" />
+</ns0:g>
+
+<ns0:g id="node13" class="node">
+<ns0:title>LinearDimension</ns0:title>
+<ns0:g id="a_node13"><ns0:a ns1:href="../reference/cad_drawing_utils/dimensions.LinearDimension.html#manim_extensions.cad_drawing_utils.dimensions.LinearDimension" ns1:title="A linear dimension with arrows and a measurement label." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="490.75,-205.95 401.05,-205.95 401.05,-186 490.75,-186 490.75,-205.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="445.9" y="-192.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">LinearDimension</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge9" class="edge">
+<ns0:title>_VDictAddMixin-&gt;LinearDimension</ns0:title>
+<ns0:path fill="none" stroke="black" d="M355.2,-195.97C367.81,-195.97 381.83,-195.97 394.97,-195.97" />
+<ns0:polygon fill="black" stroke="black" points="394.82,-197.73 399.82,-195.98 394.82,-194.23 394.82,-197.73" />
+</ns0:g>
+
+<ns0:g id="node17" class="node">
+<ns0:title>PointerLabelFree</ns0:title>
+<ns0:g id="a_node17"><ns0:a ns1:href="../reference/cad_drawing_utils/dimensions.PointerLabelFree.html#manim_extensions.cad_drawing_utils.dimensions.PointerLabelFree" ns1:title="A labelled pointer that is not attached to a mobject." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="490.38,-174.95 401.43,-174.95 401.43,-155 490.38,-155 490.38,-174.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="445.9" y="-161.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">PointerLabelFree</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge12" class="edge">
+<ns0:title>_VDictAddMixin-&gt;PointerLabelFree</ns0:title>
+<ns0:path fill="none" stroke="black" d="M355.2,-186.25C368.44,-183.11 383.24,-179.6 396.94,-176.35" />
+<ns0:polygon fill="black" stroke="black" points="397.22,-178.08 401.68,-175.23 396.41,-174.68 397.22,-178.08" />
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>BezierHandlebars</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="../reference/cad_drawing_utils/utils.BezierHandlebars.html#manim_extensions.cad_drawing_utils.utils.BezierHandlebars" ns1:title="Creates circles (dots) and lines on the points of another mobject." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="359.93,-174.95 266.48,-174.95 266.48,-155 359.93,-155 359.93,-174.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="313.2" y="-161.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">BezierHandlebars</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>VDict</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VDict.html#manim.mobject.types.vectorized_mobject.VDict" ns1:title="A VGroup-like class, also offering submobject access by" target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="208.1,-159.95 174.65,-159.95 174.65,-140 208.1,-140 208.1,-159.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="191.38" y="-146.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">VDict</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge17" class="edge">
+<ns0:title>VDict-&gt;_VDictAddMixin</ns0:title>
+<ns0:path fill="none" stroke="black" d="M207.86,-157.23C221.77,-163.61 242.83,-172.96 261.6,-179.97 265.28,-181.35 269.14,-182.71 273.02,-184.03" />
+<ns0:polygon fill="black" stroke="black" points="272.37,-185.65 277.66,-185.57 273.47,-182.33 272.37,-185.65" />
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>VDict-&gt;BezierHandlebars</ns0:title>
+<ns0:path fill="none" stroke="black" d="M208.04,-151.94C221.38,-153.61 241.32,-156.1 260.2,-158.47" />
+<ns0:polygon fill="black" stroke="black" points="259.87,-160.19 265.05,-159.07 260.31,-156.72 259.87,-160.19" />
+</ns0:g>
+
+<ns0:g id="node10" class="node">
+<ns0:title>DashedLineMobject</ns0:title>
+<ns0:g id="a_node10"><ns0:a ns1:href="../reference/cad_drawing_utils/path_mapper.DashedLineMobject.html#manim_extensions.cad_drawing_utils.path_mapper.DashedLineMobject" ns1:title="A dashed copy of a target mobject." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="364.8,-143.95 261.6,-143.95 261.6,-124 364.8,-124 364.8,-143.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="313.2" y="-130.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">DashedLineMobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge7" class="edge">
+<ns0:title>VDict-&gt;DashedLineMobject</ns0:title>
+<ns0:path fill="none" stroke="black" d="M208.04,-147.88C220.24,-146.25 237.98,-143.89 255.37,-141.56" />
+<ns0:polygon fill="black" stroke="black" points="255.53,-143.31 260.25,-140.91 255.06,-139.84 255.53,-143.31" />
+</ns0:g>
+
+<ns0:g id="node6" class="node">
+<ns0:title>CADArrowHead</ns0:title>
+<ns0:g id="a_node6"><ns0:a ns1:href="../reference/cad_drawing_utils/dimensions.CADArrowHead.html#manim_extensions.cad_drawing_utils.dimensions.CADArrowHead" ns1:title="An arrow head that follows a target curve." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="354.3,-112.95 272.1,-112.95 272.1,-93 354.3,-93 354.3,-112.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="313.2" y="-99.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">CADArrowHead</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node7" class="node">
+<ns0:title>CurveWarp</ns0:title>
+<ns0:g id="a_node7"><ns0:a ns1:href="../reference/cad_drawing_utils/path_mapper.CurveWarp.html#manim_extensions.cad_drawing_utils.path_mapper.CurveWarp" ns1:title="Wrap a source path onto another curve at an anchor point." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="221.6,-112.95 161.15,-112.95 161.15,-93 221.6,-93 221.6,-112.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="191.38" y="-99.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">CurveWarp</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge4" class="edge">
+<ns0:title>CurveWarp-&gt;CADArrowHead</ns0:title>
+<ns0:path fill="none" stroke="black" d="M221.38,-102.97C234.71,-102.97 250.86,-102.97 265.82,-102.97" />
+<ns0:polygon fill="black" stroke="black" points="265.63,-104.73 270.63,-102.98 265.63,-101.23 265.63,-104.73" />
+</ns0:g>
+
+<ns0:g id="node8" class="node">
+<ns0:title>VMobject</ns0:title>
+<ns0:g id="a_node8"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html#manim.mobject.types.vectorized_mobject.VMobject" ns1:title="A vectorized mobject." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="121.15,-81.95 68.2,-81.95 68.2,-62 121.15,-62 121.15,-81.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="94.68" y="-68.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">VMobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge14" class="edge">
+<ns0:title>VMobject-&gt;VDict</ns0:title>
+<ns0:path fill="none" stroke="black" d="M104.69,-81.64C113.92,-91.32 128.9,-106.39 143.15,-117.97 151.55,-124.8 161.39,-131.64 169.9,-137.22" />
+<ns0:polygon fill="black" stroke="black" points="168.59,-138.46 173.74,-139.71 170.49,-135.52 168.59,-138.46" />
+</ns0:g>
+
+<ns0:g id="edge5" class="edge">
+<ns0:title>VMobject-&gt;CurveWarp</ns0:title>
+<ns0:path fill="none" stroke="black" d="M121.05,-80.28C131.5,-83.7 143.78,-87.72 155.08,-91.42" />
+<ns0:polygon fill="black" stroke="black" points="154.5,-93.07 159.8,-92.97 155.59,-89.75 154.5,-93.07" />
+</ns0:g>
+
+<ns0:g id="node12" class="node">
+<ns0:title>VGroup</ns0:title>
+<ns0:g id="a_node12"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VGroup.html#manim.mobject.types.vectorized_mobject.VGroup" ns1:title="A group of vectorized mobjects." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="212.98,-81.95 169.78,-81.95 169.78,-62 212.98,-62 212.98,-81.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="191.38" y="-68.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">VGroup</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge15" class="edge">
+<ns0:title>VMobject-&gt;VGroup</ns0:title>
+<ns0:path fill="none" stroke="black" d="M121.05,-71.97C134.24,-71.97 150.34,-71.97 163.71,-71.97" />
+<ns0:polygon fill="black" stroke="black" points="163.51,-73.73 168.51,-71.98 163.51,-70.23 163.51,-73.73" />
+</ns0:g>
+
+<ns0:g id="node15" class="node">
+<ns0:title>PathMapper</ns0:title>
+<ns0:g id="a_node15"><ns0:a ns1:href="../reference/cad_drawing_utils/path_mapper.PathMapper.html#manim_extensions.cad_drawing_utils.path_mapper.PathMapper" ns1:title="Map arc length and proportion along an arbitrary path." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="223.85,-50.95 158.9,-50.95 158.9,-31 223.85,-31 223.85,-50.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="191.38" y="-37.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">PathMapper</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge10" class="edge">
+<ns0:title>VMobject-&gt;PathMapper</ns0:title>
+<ns0:path fill="none" stroke="black" d="M121.05,-63.67C131.22,-60.34 143.13,-56.44 154.18,-52.82" />
+<ns0:polygon fill="black" stroke="black" points="154.57,-54.54 158.77,-51.32 153.48,-51.21 154.57,-54.54" />
+</ns0:g>
+
+<ns0:g id="node16" class="node">
+<ns0:title>PathOffsetMobject</ns0:title>
+<ns0:g id="a_node16"><ns0:a ns1:href="../reference/cad_drawing_utils/path_mapper.PathOffsetMobject.html#manim_extensions.cad_drawing_utils.path_mapper.PathOffsetMobject" ns1:title="Offset a path along its normal vectors by a scalar function." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="239.6,-19.95 143.15,-19.95 143.15,0 239.6,0 239.6,-19.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="191.38" y="-6.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">PathOffsetMobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge11" class="edge">
+<ns0:title>VMobject-&gt;PathOffsetMobject</ns0:title>
+<ns0:path fill="none" stroke="black" d="M103.44,-62.22C112.12,-51.9 127.09,-35.78 143.15,-25.97 145.31,-24.66 147.59,-23.43 149.95,-22.29" />
+<ns0:polygon fill="black" stroke="black" points="150.29,-24.05 154.14,-20.41 148.86,-20.86 150.29,-24.05" />
+</ns0:g>
+
+<ns0:g id="node9" class="node">
+<ns0:title>DashDotMobject</ns0:title>
+<ns0:g id="a_node9"><ns0:a ns1:href="../reference/cad_drawing_utils/path_mapper.DashDotMobject.html#manim_extensions.cad_drawing_utils.path_mapper.DashDotMobject" ns1:title="A dash-dot copy of a target mobject." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="490,-143.95 401.8,-143.95 401.8,-124 490,-124 490,-143.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="445.9" y="-130.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">DashDotMobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge6" class="edge">
+<ns0:title>DashedLineMobject-&gt;DashDotMobject</ns0:title>
+<ns0:path fill="none" stroke="black" d="M364.73,-133.97C374.96,-133.97 385.71,-133.97 395.89,-133.97" />
+<ns0:polygon fill="black" stroke="black" points="395.63,-135.73 400.63,-133.98 395.63,-132.23 395.63,-135.73" />
+</ns0:g>
+
+<ns0:g id="node11" class="node">
+<ns0:title>HatchLines</ns0:title>
+<ns0:g id="a_node11"><ns0:a ns1:href="../reference/cad_drawing_utils/hatch.HatchLines.html#manim_extensions.cad_drawing_utils.hatch.HatchLines" ns1:title="Hatch lines clipped to the interior of a target mobject." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="343.8,-81.95 282.6,-81.95 282.6,-62 343.8,-62 343.8,-81.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="313.2" y="-68.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">HatchLines</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge8" class="edge">
+<ns0:title>VGroup-&gt;HatchLines</ns0:title>
+<ns0:path fill="none" stroke="black" d="M212.97,-71.97C230.44,-71.97 255.88,-71.97 276.63,-71.97" />
+<ns0:polygon fill="black" stroke="black" points="276.39,-73.73 281.39,-71.98 276.39,-70.23 276.39,-73.73" />
+</ns0:g>
+
+<ns0:g id="node14" class="node">
+<ns0:title>Mobject</ns0:title>
+<ns0:g id="a_node14"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.mobject.Mobject.html#manim.mobject.mobject.Mobject" ns1:title="Mathematical Object: base class for objects that can be displayed on screen." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="46.2,-81.95 0,-81.95 0,-62 46.2,-62 46.2,-81.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="23.1" y="-68.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">Mobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge16" class="edge">
+<ns0:title>Mobject-&gt;VMobject</ns0:title>
+<ns0:path fill="none" stroke="black" d="M46.11,-71.97C51.26,-71.97 56.85,-71.97 62.32,-71.97" />
+<ns0:polygon fill="black" stroke="black" points="62.14,-73.73 67.14,-71.98 62.14,-70.23 62.14,-73.73" />
+</ns0:g>
+
+<ns0:g id="node18" class="node">
+<ns0:title>PointerToMob</ns0:title>
+<ns0:g id="a_node18"><ns0:a ns1:href="../reference/cad_drawing_utils/dimensions.PointerToMob.html#manim_extensions.cad_drawing_utils.dimensions.PointerToMob" ns1:title="A labelled pointer attached to a point on a mobject." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="617.83,-174.95 544.62,-174.95 544.62,-155 617.83,-155 617.83,-174.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="581.23" y="-161.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">PointerToMob</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge13" class="edge">
+<ns0:title>PointerLabelFree-&gt;PointerToMob</ns0:title>
+<ns0:path fill="none" stroke="black" d="M490.19,-164.97C505.62,-164.97 522.97,-164.97 538.29,-164.97" />
+<ns0:polygon fill="black" stroke="black" points="538.21,-166.73 543.21,-164.98 538.21,-163.23 538.21,-166.73" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

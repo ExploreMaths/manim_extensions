@@ -21,6 +21,11 @@ reveal and morph animations, and a reusable radar reel.
 The code is bundled inside ``manim_extensions`` as the
 :mod:`~manim_extensions.radar` subpackage.
 
+
+.. inheritance-diagram:: manim_extensions.radar.animations.GlitchFlash manim_extensions.radar.animations.RadarBurstIn manim_extensions.radar.animations.RadarFade manim_extensions.radar.animations.RadarMorph manim_extensions.radar.animations.RadarReveal manim_extensions.radar.animations.Ring manim_extensions.radar.animations.Shockwave manim_extensions.radar.backdrop.DeepSpace manim_extensions.radar.camera.CameraRig manim_extensions.radar.chart.RadarChart manim_extensions.radar.chart.Series manim_extensions.radar.config.RadarConfig manim_extensions.radar.config.TextKwargs manim_extensions.radar.data.RadarData manim_extensions.radar.legacy.RadarV1Scene manim_extensions.radar.legacy.RadarV2Scene manim_extensions.radar.numbers.RollingNumber manim_extensions.radar.overflow.OverflowRadarChart manim_extensions.radar.poly.PolyMorph manim_extensions.radar.poly.PolyRadarChart manim_extensions.radar.reel.RadarReel manim_extensions.radar.theme.RadarTheme
+   :parts: 1
+   :private-bases:
+
 Features
 --------
 

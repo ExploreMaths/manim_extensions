@@ -25,6 +25,11 @@ registers a ``manim-rubikscube`` command (equivalent to
 ``python -m manim_extensions.rubikscube``) that prints the bundled
 version.
 
+
+.. inheritance-diagram:: manim_extensions.rubikscube.cube.RubiksCube manim_extensions.rubikscube.cube_animations.CubeMove manim_extensions.rubikscube.cubie.Cubie
+   :parts: 1
+   :private-bases:
+
 Command-line entry point
 ------------------------
 

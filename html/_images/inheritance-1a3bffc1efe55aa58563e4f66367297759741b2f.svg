@@ -1,0 +1,128 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="595pt" height="59pt" viewBox="0.00 0.00 595.00 59.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 54.95)">
+<ns0:title>inheritance404bc0bfac</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>ArabicTemplate</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="../reference/arabic/text.ArabicTemplate.html#manim_extensions.arabic.text.ArabicTemplate" ns1:title="A :class:`~manim.utils.tex.TexTemplate` configured for Arabic text rendering using XeLaTeX." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="173.65,-19.95 90.7,-19.95 90.7,0 173.65,0 173.65,-19.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="132.18" y="-6.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">ArabicTemplate</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>TexTemplate</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.utils.tex.TexTemplate.html#manim.utils.tex.TexTemplate" ns1:title="TeX templates are used to create ``Tex`` and ``MathTex`` objects." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="68.7,-19.95 0,-19.95 0,0 68.7,0 68.7,-19.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="34.35" y="-6.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">TexTemplate</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>TexTemplate-&gt;ArabicTemplate</ns0:title>
+<ns0:path fill="none" stroke="black" d="M68.6,-9.98C73.72,-9.98 79.1,-9.98 84.46,-9.98" />
+<ns0:polygon fill="black" stroke="black" points="84.21,-11.73 89.21,-9.98 84.21,-8.23 84.21,-11.73" />
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>ArabicText</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="../reference/arabic/text.ArabicText.html#manim_extensions.arabic.text.ArabicText" ns1:title="A :class:`~manim.mobject.text.tex_mobject.Tex` object rendered with Arabic text." target="_top">
+<ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="587.4,-50.95 529.2,-50.95 529.2,-31 587.4,-31 587.4,-50.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="558.3" y="-37.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">ArabicText</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>Tex</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.text.tex_mobject.Tex.html#manim.mobject.text.tex_mobject.Tex" ns1:title="A string compiled with LaTeX in normal mode." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="507.2,-50.95 483.5,-50.95 483.5,-31 507.2,-31 507.2,-50.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="495.35" y="-37.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">Tex</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>Tex-&gt;ArabicText</ns0:title>
+<ns0:path fill="none" stroke="black" d="M506.97,-40.98C511.53,-40.98 517.13,-40.98 522.93,-40.98" />
+<ns0:polygon fill="black" stroke="black" points="522.75,-42.73 527.75,-40.98 522.75,-39.23 522.75,-42.73" />
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>MathTex</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.text.tex_mobject.MathTex.html#manim.mobject.text.tex_mobject.MathTex" ns1:title="A string compiled with LaTeX in math mode." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="461.5,-50.95 413.05,-50.95 413.05,-31 461.5,-31 461.5,-50.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="437.27" y="-37.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">MathTex</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge6" class="edge">
+<ns0:title>MathTex-&gt;Tex</ns0:title>
+<ns0:path fill="none" stroke="black" d="M461.41,-40.98C466.72,-40.98 472.27,-40.98 477.27,-40.98" />
+<ns0:polygon fill="black" stroke="black" points="477.16,-42.73 482.16,-40.98 477.16,-39.23 477.16,-42.73" />
+</ns0:g>
+
+<ns0:g id="node6" class="node">
+<ns0:title>SingleStringMathTex</ns0:title>
+<ns0:g id="a_node6"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.text.tex_mobject.SingleStringMathTex.html#manim.mobject.text.tex_mobject.SingleStringMathTex" ns1:title="Elementary building block for rendering text with LaTeX." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="391.05,-50.95 284.1,-50.95 284.1,-31 391.05,-31 391.05,-50.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="337.57" y="-37.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">SingleStringMathTex</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>SingleStringMathTex-&gt;MathTex</ns0:title>
+<ns0:path fill="none" stroke="black" d="M390.86,-40.98C396.34,-40.98 401.77,-40.98 406.86,-40.98" />
+<ns0:polygon fill="black" stroke="black" points="406.6,-42.73 411.6,-40.98 406.6,-39.23 406.6,-42.73" />
+</ns0:g>
+
+<ns0:g id="node7" class="node">
+<ns0:title>Mobject</ns0:title>
+<ns0:g id="a_node7"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.mobject.Mobject.html#manim.mobject.mobject.Mobject" ns1:title="Mathematical Object: base class for objects that can be displayed on screen." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="57.45,-50.95 11.25,-50.95 11.25,-31 57.45,-31 57.45,-50.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="34.35" y="-37.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">Mobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node9" class="node">
+<ns0:title>VMobject</ns0:title>
+<ns0:g id="a_node9"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html#manim.mobject.types.vectorized_mobject.VMobject" ns1:title="A vectorized mobject." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="158.65,-50.95 105.7,-50.95 105.7,-31 158.65,-31 158.65,-50.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="132.18" y="-37.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">VMobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge7" class="edge">
+<ns0:title>Mobject-&gt;VMobject</ns0:title>
+<ns0:path fill="none" stroke="black" d="M57.09,-40.98C69.64,-40.98 85.64,-40.98 99.56,-40.98" />
+<ns0:polygon fill="black" stroke="black" points="99.27,-42.73 104.27,-40.98 99.27,-39.23 99.27,-42.73" />
+</ns0:g>
+
+<ns0:g id="node8" class="node">
+<ns0:title>SVGMobject</ns0:title>
+<ns0:g id="a_node8"><ns0:a ns1:href="https://docs.manim.community/en/stable/reference/manim.mobject.svg.svg_mobject.SVGMobject.html#manim.mobject.svg.svg_mobject.SVGMobject" ns1:title="A vectorized mobject created from importing an SVG file." target="_top">
+<ns0:polygon fill="#dae8ff" stroke="black" stroke-width="0" points="262.1,-50.95 195.65,-50.95 195.65,-31 262.1,-31 262.1,-50.95" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="228.88" y="-37.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#448aff">SVGMobject</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge5" class="edge">
+<ns0:title>SVGMobject-&gt;SingleStringMathTex</ns0:title>
+<ns0:path fill="none" stroke="black" d="M261.89,-40.98C267.01,-40.98 272.44,-40.98 277.95,-40.98" />
+<ns0:polygon fill="black" stroke="black" points="277.92,-42.73 282.92,-40.98 277.92,-39.23 277.92,-42.73" />
+</ns0:g>
+
+<ns0:g id="edge4" class="edge">
+<ns0:title>VMobject-&gt;SVGMobject</ns0:title>
+<ns0:path fill="none" stroke="black" d="M158.55,-40.98C168.08,-40.98 179.13,-40.98 189.58,-40.98" />
+<ns0:polygon fill="black" stroke="black" points="189.47,-42.73 194.47,-40.98 189.47,-39.23 189.47,-42.73" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

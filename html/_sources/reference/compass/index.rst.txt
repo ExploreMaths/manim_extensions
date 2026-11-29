@@ -20,6 +20,11 @@ Manim. It includes :class:`~manim_extensions.compass.compass.compass.Compass`, :
 animation classes. The code is bundled inside ``manim_extensions`` as the
 :mod:`~manim_extensions.compass` subpackage.
 
+
+.. inheritance-diagram:: manim_extensions.compass.animations.animation_compass.DrawArc manim_extensions.compass.animations.animation_compass.MoveNiddleTipTo manim_extensions.compass.animations.animation_compass.PutCompass manim_extensions.compass.animations.animation_compass.PutCompassAway manim_extensions.compass.animations.animation_compass.RotateCompass manim_extensions.compass.animations.animation_compass.SplitCompass manim_extensions.compass.animations.animation_pencil.DrawPath manim_extensions.compass.animations.animation_pencil.MovePencilAlongPath manim_extensions.compass.animations.animation_pencil.MovePencilTipTo manim_extensions.compass.animations.animation_pencil.PutPencilAway manim_extensions.compass.animations.animation_ruler.PutRuler manim_extensions.compass.animations.animation_ruler.PutRulerAway manim_extensions.compass.compass.compass.Compass manim_extensions.compass.compass.pencil.Pencil manim_extensions.compass.compass.ruler.Ruler manim_extensions.compass.scene.compass_scene.CompassScene manim_extensions.compass.scene.ruler_scene.SingleRulerScene manim_extensions.compass.utils.geometry_method.ArcFromCenter
+   :parts: 1
+   :private-bases:
+
 Features
 --------
 

@@ -1,6 +1,6 @@
 <ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="922pt" height="3041pt" viewBox="0.00 0.00 922.00 3041.00">
 <ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 3036.95)">
-<ns0:title>inheritance52d2eb72d3</ns0:title>
+<ns0:title>inheritancee9087b534f</ns0:title>
 
 <ns0:g id="node1" class="node">
 <ns0:title>ABC</ns0:title>
@@ -1468,7 +1468,7 @@
 
 <ns0:g id="node133" class="node">
 <ns0:title>PerpendicularSign</ns0:title>
-<ns0:g id="a_node133"><ns0:a ns1:href="../reference/basic/mobjects.PerpendicularSign.html#manim_extensions.mobjects.PerpendicularSign" ns1:title="A right&#8209;angle (perpendicular) sign." target="_top">
+<ns0:g id="a_node133"><ns0:a ns1:href="../reference/basic/geometry.PerpendicularSign.html#manim_extensions.geometry.PerpendicularSign" ns1:title="A right&#8209;angle (perpendicular) sign." target="_top">
 <ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="425.6,-1127.95 330.65,-1127.95 330.65,-1108 425.6,-1108 425.6,-1127.95" />
 <ns0:text xml:space="preserve" text-anchor="middle" x="378.13" y="-1114.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">PerpendicularSign</ns0:text>
 </ns0:a>
@@ -2578,7 +2578,7 @@
 
 <ns0:g id="node132" class="node">
 <ns0:title>PerpendicularLine</ns0:title>
-<ns0:g id="a_node132"><ns0:a ns1:href="../reference/basic/mobjects.PerpendicularLine.html#manim_extensions.mobjects.PerpendicularLine" ns1:title="A perpendicular line segment from a point to a given line." target="_top">
+<ns0:g id="a_node132"><ns0:a ns1:href="../reference/basic/geometry.PerpendicularLine.html#manim_extensions.geometry.PerpendicularLine" ns1:title="A perpendicular line segment from a point to a given line." target="_top">
 <ns0:polygon fill="#ccf2ed" stroke="black" stroke-width="0" points="118.58,-3001.95 24.38,-3001.95 24.38,-2982 118.58,-2982 118.58,-3001.95" />
 <ns0:text xml:space="preserve" text-anchor="middle" x="71.48" y="-2988.85" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00" fill="#00bfa5">PerpendicularLine</ns0:text>
 </ns0:a>

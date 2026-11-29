@@ -26,6 +26,11 @@ above, which renders SVGs through the ``svgelements`` library.
 The code is bundled inside ``manim_extensions`` as the
 :mod:`~manim_extensions.tikz` subpackage.
 
+
+.. inheritance-diagram:: manim_extensions.tikz.template.TikzTemplate manim_extensions.tikz.tikz.Tikz
+   :parts: 1
+   :private-bases:
+
 Features
 --------
 
