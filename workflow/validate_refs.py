@@ -214,7 +214,7 @@ def _mod_path_for(py_file: Path, base: Path) -> str:
 def build_name_maps():
     """Scan ``manim_extensions`` + installed ``manim`` and return
     ``(classes_map, functions_map, attr_map, contexts, project_classes_map,
-    ambiguous_classes)``."""
+    ambiguous_classes, class_fqn_set)``."""
 
     classes_map: dict[str, str] = {}
     functions_map: dict[str, str] = {}
@@ -282,6 +282,7 @@ def build_name_maps():
     ambiguous_classes = {
         name: sorted(fqns) for name, fqns in class_fqns.items() if len(fqns) > 1
     }
+    all_class_fqns = {fqn for fqns in class_fqns.values() for fqn in fqns}
 
     return (
         classes_map,
@@ -290,6 +291,7 @@ def build_name_maps():
         contexts,
         project_classes_map,
         ambiguous_classes,
+        all_class_fqns,
     )
 
 
@@ -510,8 +512,27 @@ def _unqualified(target: str) -> str | None:
     return name
 
 
+def _page_module(filepath: Path) -> str:
+    """Return the module an ``automodule`` page documents, if any.
+
+    ``autosummary`` resolves entries against the page's module, so a page
+    that renders ``.. automodule:: pkg.mod`` may safely use the bare class
+    name of *that* module even when other packages define the same name.
+    """
+    if filepath.suffix != ".rst":
+        return ""
+    with open(filepath, "r", encoding="utf-8", errors="replace") as f:
+        for line in f:
+            if line.strip().startswith(".. automodule::"):
+                return line.split("::", 1)[1].strip()
+    return ""
+
+
 def _find_ambiguous_refs(
-    filepath: Path, ambiguous_classes: dict[str, list[str]]
+    filepath: Path,
+    ambiguous_classes: dict[str, list[str]],
+    all_class_fqns: set[str],
+    page_module: str = "",
 ) -> list[dict]:
     """Return cross-reference targets that cannot resolve to one object.
 
@@ -541,6 +562,8 @@ def _find_ambiguous_refs(
                 elif not stripped.startswith(":"):
                     entry = stripped
                     name = entry[1:] if entry.startswith("~") else entry
+                    if page_module and f"{page_module}.{name}" in all_class_fqns:
+                        continue
                     if name in ambiguous_classes:
                         results.append(
                             {
@@ -819,6 +842,7 @@ def main() -> int:
         contexts,
         project_classes_map,
         ambiguous_classes,
+        all_class_fqns,
     ) = build_name_maps()
 
     broken_refs: list[dict] = []
@@ -873,7 +897,10 @@ def main() -> int:
             ambiguous.append({"file": rel, **item})
 
         # --- cross-references that match several classes ---
-        for item in _find_ambiguous_refs(filepath, ambiguous_classes):
+        page_module = _page_module(filepath)
+        for item in _find_ambiguous_refs(
+            filepath, ambiguous_classes, all_class_fqns, page_module
+        ):
             ambiguous_refs.append({"file": rel, **item})
 
         # --- plain-word class mentions (not written as a reference) ---

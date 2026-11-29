@@ -14,7 +14,7 @@ Classes
    :nosignatures:
 
    ~StyleSpec
-   ~manim_extensions.mindmap.nodes.node.Node
+   ~Node
    ~NodeState
    ~NodeStyle
 
