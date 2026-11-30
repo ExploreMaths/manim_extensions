@@ -1524,7 +1524,7 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section id="geoline">
+          <style>div.nbinput.container div.prompt,div.nboutput.container div.prompt{width:8ch}div.nbcell-files.container{padding-left:8ch}</style><section id="geoline">
 <h1>GeoLine<a class="headerlink" href="#geoline" title="Link to this heading">¶</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoLine">
@@ -1562,7 +1562,7 @@ perpendicular construction, without changing the original constructor.</p>
 <p class="rubric">Examples</p>
 <div id="geolinemidpointscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoLineMidpointScene <a class="headerlink" href="#geolinemidpointscene">¶</a></p><img alt="../../_images/GeoLineMidpointScene-8333e7b5.png" class="align-center" src="../../_images/GeoLineMidpointScene-8333e7b5.png" />
+<p class="admonition-title">Example: GeoLineMidpointScene <a class="headerlink" href="#geolinemidpointscene">¶</a></p><img alt="../../_images/GeoLineMidpointScene-c93ce436.png" class="align-center" src="../../_images/GeoLineMidpointScene-c93ce436.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoLine</span>
 
@@ -1570,11 +1570,29 @@ perpendicular construction, without changing the original constructor.</p>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">line</span> <span class="o">=</span> <span class="n">GeoLine</span><span class="p">(</span><span class="n">LEFT</span> <span class="o">*</span> <span class="mf">2.5</span><span class="p">,</span> <span class="n">RIGHT</span> <span class="o">*</span> <span class="mf">2.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
         <span class="n">tick</span> <span class="o">=</span> <span class="n">Line</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">midpoint</span> <span class="o">+</span> <span class="n">UP</span> <span class="o">*</span> <span class="mf">1.2</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">midpoint</span> <span class="o">+</span> <span class="n">DOWN</span> <span class="o">*</span> <span class="mf">1.2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"midpoint = (</span><span class="si">{</span><span class="n">line</span><span class="o">.</span><span class="n">midpoint</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">line</span><span class="o">.</span><span class="n">midpoint</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">tick</span><span class="p">,</span> <span class="n">Dot</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">midpoint</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">),</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">tick</span><span class="p">,</span> <span class="n">Dot</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">midpoint</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">))</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [1]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">line</span> <span class="o">=</span> <span class="n">GeoLine</span><span class="p">(</span><span class="n">LEFT</span> <span class="o">*</span> <span class="mf">2.5</span><span class="p">,</span> <span class="n">RIGHT</span> <span class="o">*</span> <span class="mf">2.5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">midpoint</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[1]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[0. 0. 0.]
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoLine.division_points">
@@ -1588,14 +1606,13 @@ perpendicular construction, without changing the original constructor.</p>
 <dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.manim.community/en/stable/reference/manim.typing.html#manim.typing.Point3D" title="(in Manim)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Point3D</span></code></a>]</span></p>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The division points ordered from start to end; empty when fewer
-than two parts are requested.</p>
+<dd class="field-odd"><p>The division points ordered from start to end, empty below two parts.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div id="geolinedivisionpointsscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoLineDivisionPointsScene <a class="headerlink" href="#geolinedivisionpointsscene">¶</a></p><img alt="../../_images/GeoLineDivisionPointsScene-86c8f20f.png" class="align-center" src="../../_images/GeoLineDivisionPointsScene-86c8f20f.png" />
+<p class="admonition-title">Example: GeoLineDivisionPointsScene <a class="headerlink" href="#geolinedivisionpointsscene">¶</a></p><img alt="../../_images/GeoLineDivisionPointsScene-e1ad5733.png" class="align-center" src="../../_images/GeoLineDivisionPointsScene-e1ad5733.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoLine</span>
 
@@ -1603,11 +1620,29 @@ than two parts are requested.</p>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">line</span> <span class="o">=</span> <span class="n">GeoLine</span><span class="p">(</span><span class="n">LEFT</span> <span class="o">*</span> <span class="mf">2.5</span><span class="p">,</span> <span class="n">RIGHT</span> <span class="o">*</span> <span class="mf">2.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
         <span class="n">tick</span> <span class="o">=</span> <span class="n">Line</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">midpoint</span> <span class="o">+</span> <span class="n">UP</span> <span class="o">*</span> <span class="mf">1.2</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">midpoint</span> <span class="o">+</span> <span class="n">DOWN</span> <span class="o">*</span> <span class="mf">1.2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"division points = </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">division_points</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">tick</span><span class="p">,</span> <span class="n">VGroup</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">Dot</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">line</span><span class="o">.</span><span class="n">division_points</span><span class="p">(</span><span class="mi">4</span><span class="p">)]),</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">tick</span><span class="p">,</span> <span class="n">VGroup</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">Dot</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">line</span><span class="o">.</span><span class="n">division_points</span><span class="p">(</span><span class="mi">4</span><span class="p">)]))</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [2]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">line</span> <span class="o">=</span> <span class="n">GeoLine</span><span class="p">(</span><span class="n">LEFT</span> <span class="o">*</span> <span class="mf">2.5</span><span class="p">,</span> <span class="n">RIGHT</span> <span class="o">*</span> <span class="mf">2.5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">division_points</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[2]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[array([-1.25,  0.  ,  0.  ]), array([0., 0., 0.]), array([1.25, 0.  , 0.  ])]
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoLine.perpendicular_at">
@@ -1621,8 +1656,7 @@ than two parts are requested.</p>
 <dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.manim.community/en/stable/reference/manim.mobject.geometry.line.Line.html#manim.mobject.geometry.line.Line" title="(in Manim)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Line</span></code></a></span></p>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A line centred on the given point, with the same length as this
-segment.</p>
+<dd class="field-odd"><p>A line centred on the given point, as long as this segment.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>

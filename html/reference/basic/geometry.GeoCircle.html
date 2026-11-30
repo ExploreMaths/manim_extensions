@@ -1524,7 +1524,7 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section id="geocircle">
+          <style>div.nbinput.container div.prompt,div.nboutput.container div.prompt{width:8ch}div.nbcell-files.container{padding-left:8ch}</style><section id="geocircle">
 <h1>GeoCircle<a class="headerlink" href="#geocircle" title="Link to this heading">¶</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoCircle">
@@ -1559,18 +1559,36 @@
 <p class="rubric">Examples</p>
 <div id="geocirclediameterscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoCircleDiameterScene <a class="headerlink" href="#geocirclediameterscene">¶</a></p><img alt="../../_images/GeoCircleDiameterScene-e8524175.png" class="align-center" src="../../_images/GeoCircleDiameterScene-e8524175.png" />
+<p class="admonition-title">Example: GeoCircleDiameterScene <a class="headerlink" href="#geocirclediameterscene">¶</a></p><img alt="../../_images/GeoCircleDiameterScene-9457975f.png" class="align-center" src="../../_images/GeoCircleDiameterScene-9457975f.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoCircle</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoCircleDiameterScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">circle</span> <span class="o">=</span> <span class="n">GeoCircle</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"diameter = </span><span class="si">{</span><span class="n">circle</span><span class="o">.</span><span class="n">diameter</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">circle</span><span class="p">,</span> <span class="n">Line</span><span class="p">(</span><span class="n">circle</span><span class="o">.</span><span class="n">get_left</span><span class="p">(),</span> <span class="n">circle</span><span class="o">.</span><span class="n">get_right</span><span class="p">(),</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">),</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">circle</span><span class="p">,</span> <span class="n">Line</span><span class="p">(</span><span class="n">circle</span><span class="o">.</span><span class="n">get_left</span><span class="p">(),</span> <span class="n">circle</span><span class="o">.</span><span class="n">get_right</span><span class="p">(),</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">))</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [1]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">circle</span> <span class="o">=</span> <span class="n">GeoCircle</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">circle</span><span class="o">.</span><span class="n">diameter</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[1]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>3.000
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoCircle.circumference">
@@ -1584,18 +1602,36 @@
 <p class="rubric">Examples</p>
 <div id="geocirclecircumferencescene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoCircleCircumferenceScene <a class="headerlink" href="#geocirclecircumferencescene">¶</a></p><img alt="../../_images/GeoCircleCircumferenceScene-dd163c91.png" class="align-center" src="../../_images/GeoCircleCircumferenceScene-dd163c91.png" />
+<p class="admonition-title">Example: GeoCircleCircumferenceScene <a class="headerlink" href="#geocirclecircumferencescene">¶</a></p><img alt="../../_images/GeoCircleCircumferenceScene-8b3222e3.png" class="align-center" src="../../_images/GeoCircleCircumferenceScene-8b3222e3.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoCircle</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoCircleCircumferenceScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">circle</span> <span class="o">=</span> <span class="n">GeoCircle</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"circumference = </span><span class="si">{</span><span class="n">circle</span><span class="o">.</span><span class="n">circumference</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">circle</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">circle</span><span class="p">)</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [2]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">circle</span> <span class="o">=</span> <span class="n">GeoCircle</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">circle</span><span class="o">.</span><span class="n">circumference</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[2]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>9.425
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoCircle.area">
@@ -1609,18 +1645,36 @@
 <p class="rubric">Examples</p>
 <div id="geocircleareascene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoCircleAreaScene <a class="headerlink" href="#geocircleareascene">¶</a></p><img alt="../../_images/GeoCircleAreaScene-ca9df8b2.png" class="align-center" src="../../_images/GeoCircleAreaScene-ca9df8b2.png" />
+<p class="admonition-title">Example: GeoCircleAreaScene <a class="headerlink" href="#geocircleareascene">¶</a></p><img alt="../../_images/GeoCircleAreaScene-732d5b75.png" class="align-center" src="../../_images/GeoCircleAreaScene-732d5b75.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoCircle</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoCircleAreaScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">circle</span> <span class="o">=</span> <span class="n">GeoCircle</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"area = </span><span class="si">{</span><span class="n">circle</span><span class="o">.</span><span class="n">area</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">circle</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">circle</span><span class="p">)</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [3]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">circle</span> <span class="o">=</span> <span class="n">GeoCircle</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">circle</span><span class="o">.</span><span class="n">area</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[3]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>7.069
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoCircle.chord_length">
@@ -1643,7 +1697,7 @@
 <p class="rubric">Examples</p>
 <div id="geocirclechordlengthscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoCircleChordLengthScene <a class="headerlink" href="#geocirclechordlengthscene">¶</a></p><img alt="../../_images/GeoCircleChordLengthScene-d6997e92.png" class="align-center" src="../../_images/GeoCircleChordLengthScene-d6997e92.png" />
+<p class="admonition-title">Example: GeoCircleChordLengthScene <a class="headerlink" href="#geocirclechordlengthscene">¶</a></p><img alt="../../_images/GeoCircleChordLengthScene-9361dfdb.png" class="align-center" src="../../_images/GeoCircleChordLengthScene-9361dfdb.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoCircle</span>
 
@@ -1654,11 +1708,29 @@
         <span class="n">p1</span> <span class="o">=</span> <span class="n">center</span> <span class="o">+</span> <span class="n">circle</span><span class="o">.</span><span class="n">radius</span> <span class="o">*</span> <span class="n">RIGHT</span>
         <span class="n">p2</span> <span class="o">=</span> <span class="n">center</span> <span class="o">+</span> <span class="n">circle</span><span class="o">.</span><span class="n">radius</span> <span class="o">*</span> <span class="n">UP</span>
         <span class="n">chord</span> <span class="o">=</span> <span class="n">Line</span><span class="p">(</span><span class="n">p1</span><span class="p">,</span> <span class="n">p2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"chord length = </span><span class="si">{</span><span class="n">circle</span><span class="o">.</span><span class="n">chord_length</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">PI</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">circle</span><span class="p">,</span> <span class="n">chord</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">circle</span><span class="p">,</span> <span class="n">chord</span><span class="p">)</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [4]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">circle</span> <span class="o">=</span> <span class="n">GeoCircle</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">circle</span><span class="o">.</span><span class="n">chord_length</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">PI</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[4]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>2.121
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoCircle.chord_distance">
@@ -1672,14 +1744,13 @@
 <dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span></p>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The perpendicular distance; clamped to zero when the chord exceeds
-the diameter.</p>
+<dd class="field-odd"><p>The perpendicular distance, zero when the chord exceeds the diameter.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div id="geocirclechorddistancescene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoCircleChordDistanceScene <a class="headerlink" href="#geocirclechorddistancescene">¶</a></p><img alt="../../_images/GeoCircleChordDistanceScene-e0a58feb.png" class="align-center" src="../../_images/GeoCircleChordDistanceScene-e0a58feb.png" />
+<p class="admonition-title">Example: GeoCircleChordDistanceScene <a class="headerlink" href="#geocirclechorddistancescene">¶</a></p><img alt="../../_images/GeoCircleChordDistanceScene-8e0aa8b0.png" class="align-center" src="../../_images/GeoCircleChordDistanceScene-8e0aa8b0.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoCircle</span>
 
@@ -1690,11 +1761,29 @@ the diameter.</p>
         <span class="n">p1</span> <span class="o">=</span> <span class="n">center</span> <span class="o">+</span> <span class="n">circle</span><span class="o">.</span><span class="n">radius</span> <span class="o">*</span> <span class="n">RIGHT</span>
         <span class="n">p2</span> <span class="o">=</span> <span class="n">center</span> <span class="o">+</span> <span class="n">circle</span><span class="o">.</span><span class="n">radius</span> <span class="o">*</span> <span class="n">UP</span>
         <span class="n">chord</span> <span class="o">=</span> <span class="n">Line</span><span class="p">(</span><span class="n">p1</span><span class="p">,</span> <span class="n">p2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"chord distance = </span><span class="si">{</span><span class="n">circle</span><span class="o">.</span><span class="n">chord_distance</span><span class="p">(</span><span class="n">circle</span><span class="o">.</span><span class="n">chord_length</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">PI</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">))</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">circle</span><span class="p">,</span> <span class="n">chord</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">circle</span><span class="p">,</span> <span class="n">chord</span><span class="p">)</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [5]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">circle</span> <span class="o">=</span> <span class="n">GeoCircle</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">circle</span><span class="o">.</span><span class="n">chord_distance</span><span class="p">(</span><span class="n">circle</span><span class="o">.</span><span class="n">chord_length</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">PI</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">))</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[5]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>1.061
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoCircle.tangent_at">

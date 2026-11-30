@@ -1524,7 +1524,7 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section id="geoellipse">
+          <style>div.nbinput.container div.prompt,div.nboutput.container div.prompt{width:8ch}div.nbcell-files.container{padding-left:8ch}</style><section id="geoellipse">
 <h1>GeoEllipse<a class="headerlink" href="#geoellipse" title="Link to this heading">¶</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoEllipse">
@@ -1558,18 +1558,36 @@
 <p class="rubric">Examples</p>
 <div id="geoellipsesemimajorscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoEllipseSemiMajorScene <a class="headerlink" href="#geoellipsesemimajorscene">¶</a></p><img alt="../../_images/GeoEllipseSemiMajorScene-70033f12.png" class="align-center" src="../../_images/GeoEllipseSemiMajorScene-70033f12.png" />
+<p class="admonition-title">Example: GeoEllipseSemiMajorScene <a class="headerlink" href="#geoellipsesemimajorscene">¶</a></p><img alt="../../_images/GeoEllipseSemiMajorScene-3ce1f0ec.png" class="align-center" src="../../_images/GeoEllipseSemiMajorScene-3ce1f0ec.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoEllipse</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoEllipseSemiMajorScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">ellipse</span> <span class="o">=</span> <span class="n">GeoEllipse</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"a = </span><span class="si">{</span><span class="n">ellipse</span><span class="o">.</span><span class="n">semi_major</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">,</span> <span class="n">Line</span><span class="p">(</span><span class="n">ellipse</span><span class="o">.</span><span class="n">get_left</span><span class="p">(),</span> <span class="n">ellipse</span><span class="o">.</span><span class="n">get_right</span><span class="p">(),</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">),</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">,</span> <span class="n">Line</span><span class="p">(</span><span class="n">ellipse</span><span class="o">.</span><span class="n">get_left</span><span class="p">(),</span> <span class="n">ellipse</span><span class="o">.</span><span class="n">get_right</span><span class="p">(),</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">))</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [1]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ellipse</span> <span class="o">=</span> <span class="n">GeoEllipse</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ellipse</span><span class="o">.</span><span class="n">semi_major</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[1]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>2.000
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoEllipse.semi_minor">
@@ -1583,18 +1601,36 @@
 <p class="rubric">Examples</p>
 <div id="geoellipsesemiminorscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoEllipseSemiMinorScene <a class="headerlink" href="#geoellipsesemiminorscene">¶</a></p><img alt="../../_images/GeoEllipseSemiMinorScene-9741cca8.png" class="align-center" src="../../_images/GeoEllipseSemiMinorScene-9741cca8.png" />
+<p class="admonition-title">Example: GeoEllipseSemiMinorScene <a class="headerlink" href="#geoellipsesemiminorscene">¶</a></p><img alt="../../_images/GeoEllipseSemiMinorScene-ead9e5a7.png" class="align-center" src="../../_images/GeoEllipseSemiMinorScene-ead9e5a7.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoEllipse</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoEllipseSemiMinorScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">ellipse</span> <span class="o">=</span> <span class="n">GeoEllipse</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"b = </span><span class="si">{</span><span class="n">ellipse</span><span class="o">.</span><span class="n">semi_minor</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">,</span> <span class="n">Line</span><span class="p">(</span><span class="n">ellipse</span><span class="o">.</span><span class="n">get_top</span><span class="p">(),</span> <span class="n">ellipse</span><span class="o">.</span><span class="n">get_bottom</span><span class="p">(),</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">),</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">,</span> <span class="n">Line</span><span class="p">(</span><span class="n">ellipse</span><span class="o">.</span><span class="n">get_top</span><span class="p">(),</span> <span class="n">ellipse</span><span class="o">.</span><span class="n">get_bottom</span><span class="p">(),</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">))</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [2]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ellipse</span> <span class="o">=</span> <span class="n">GeoEllipse</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ellipse</span><span class="o">.</span><span class="n">semi_minor</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[2]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>1.000
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoEllipse.focal_distance">
@@ -1608,18 +1644,36 @@
 <p class="rubric">Examples</p>
 <div id="geoellipsefocaldistancescene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoEllipseFocalDistanceScene <a class="headerlink" href="#geoellipsefocaldistancescene">¶</a></p><img alt="../../_images/GeoEllipseFocalDistanceScene-4936acc5.png" class="align-center" src="../../_images/GeoEllipseFocalDistanceScene-4936acc5.png" />
+<p class="admonition-title">Example: GeoEllipseFocalDistanceScene <a class="headerlink" href="#geoellipsefocaldistancescene">¶</a></p><img alt="../../_images/GeoEllipseFocalDistanceScene-6c5404b6.png" class="align-center" src="../../_images/GeoEllipseFocalDistanceScene-6c5404b6.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoEllipse</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoEllipseFocalDistanceScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">ellipse</span> <span class="o">=</span> <span class="n">GeoEllipse</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"c = </span><span class="si">{</span><span class="n">ellipse</span><span class="o">.</span><span class="n">focal_distance</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">,</span> <span class="n">VGroup</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">Dot</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">ellipse</span><span class="o">.</span><span class="n">foci</span><span class="p">]),</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">,</span> <span class="n">VGroup</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">Dot</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">ellipse</span><span class="o">.</span><span class="n">foci</span><span class="p">]))</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [3]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ellipse</span> <span class="o">=</span> <span class="n">GeoEllipse</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ellipse</span><span class="o">.</span><span class="n">focal_distance</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[3]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>1.732
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoEllipse.eccentricity">
@@ -1633,18 +1687,36 @@
 <p class="rubric">Examples</p>
 <div id="geoellipseeccentricityscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoEllipseEccentricityScene <a class="headerlink" href="#geoellipseeccentricityscene">¶</a></p><img alt="../../_images/GeoEllipseEccentricityScene-e980453f.png" class="align-center" src="../../_images/GeoEllipseEccentricityScene-e980453f.png" />
+<p class="admonition-title">Example: GeoEllipseEccentricityScene <a class="headerlink" href="#geoellipseeccentricityscene">¶</a></p><img alt="../../_images/GeoEllipseEccentricityScene-6314c06c.png" class="align-center" src="../../_images/GeoEllipseEccentricityScene-6314c06c.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoEllipse</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoEllipseEccentricityScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">ellipse</span> <span class="o">=</span> <span class="n">GeoEllipse</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"e = </span><span class="si">{</span><span class="n">ellipse</span><span class="o">.</span><span class="n">eccentricity</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">)</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [4]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ellipse</span> <span class="o">=</span> <span class="n">GeoEllipse</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ellipse</span><span class="o">.</span><span class="n">eccentricity</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[4]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>0.866
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoEllipse.foci">
@@ -1658,18 +1730,36 @@
 <p class="rubric">Examples</p>
 <div id="geoellipsefociscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoEllipseFociScene <a class="headerlink" href="#geoellipsefociscene">¶</a></p><img alt="../../_images/GeoEllipseFociScene-9f5d3331.png" class="align-center" src="../../_images/GeoEllipseFociScene-9f5d3331.png" />
+<p class="admonition-title">Example: GeoEllipseFociScene <a class="headerlink" href="#geoellipsefociscene">¶</a></p><img alt="../../_images/GeoEllipseFociScene-892a2e08.png" class="align-center" src="../../_images/GeoEllipseFociScene-892a2e08.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoEllipse</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoEllipseFociScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">ellipse</span> <span class="o">=</span> <span class="n">GeoEllipse</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"foci = (</span><span class="si">{</span><span class="n">ellipse</span><span class="o">.</span><span class="n">foci</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">ellipse</span><span class="o">.</span><span class="n">foci</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">) and (</span><span class="si">{</span><span class="n">ellipse</span><span class="o">.</span><span class="n">foci</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">ellipse</span><span class="o">.</span><span class="n">foci</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">22</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">,</span> <span class="n">VGroup</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">Dot</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">ellipse</span><span class="o">.</span><span class="n">foci</span><span class="p">]),</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">,</span> <span class="n">VGroup</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">Dot</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">ellipse</span><span class="o">.</span><span class="n">foci</span><span class="p">]))</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [5]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ellipse</span> <span class="o">=</span> <span class="n">GeoEllipse</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ellipse</span><span class="o">.</span><span class="n">foci</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[5]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[array([-1.73205081,  0.        ,  0.        ]), array([1.73205081, 0.        , 0.        ])]
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoEllipse.area">
@@ -1683,18 +1773,36 @@
 <p class="rubric">Examples</p>
 <div id="geoellipseareascene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoEllipseAreaScene <a class="headerlink" href="#geoellipseareascene">¶</a></p><img alt="../../_images/GeoEllipseAreaScene-b2853c0f.png" class="align-center" src="../../_images/GeoEllipseAreaScene-b2853c0f.png" />
+<p class="admonition-title">Example: GeoEllipseAreaScene <a class="headerlink" href="#geoellipseareascene">¶</a></p><img alt="../../_images/GeoEllipseAreaScene-73e35966.png" class="align-center" src="../../_images/GeoEllipseAreaScene-73e35966.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoEllipse</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoEllipseAreaScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">ellipse</span> <span class="o">=</span> <span class="n">GeoEllipse</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"area = </span><span class="si">{</span><span class="n">ellipse</span><span class="o">.</span><span class="n">area</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">)</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [6]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ellipse</span> <span class="o">=</span> <span class="n">GeoEllipse</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ellipse</span><span class="o">.</span><span class="n">area</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[6]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>6.283
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoEllipse.circumference_approx">
@@ -1708,18 +1816,36 @@
 <p class="rubric">Examples</p>
 <div id="geoellipsecircumferenceapproxscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoEllipseCircumferenceApproxScene <a class="headerlink" href="#geoellipsecircumferenceapproxscene">¶</a></p><img alt="../../_images/GeoEllipseCircumferenceApproxScene-3ab35bae.png" class="align-center" src="../../_images/GeoEllipseCircumferenceApproxScene-3ab35bae.png" />
+<p class="admonition-title">Example: GeoEllipseCircumferenceApproxScene <a class="headerlink" href="#geoellipsecircumferenceapproxscene">¶</a></p><img alt="../../_images/GeoEllipseCircumferenceApproxScene-03551362.png" class="align-center" src="../../_images/GeoEllipseCircumferenceApproxScene-03551362.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoEllipse</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoEllipseCircumferenceApproxScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">ellipse</span> <span class="o">=</span> <span class="n">GeoEllipse</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"perimeter = </span><span class="si">{</span><span class="n">ellipse</span><span class="o">.</span><span class="n">circumference_approx</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ellipse</span><span class="p">)</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [7]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ellipse</span> <span class="o">=</span> <span class="n">GeoEllipse</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ellipse</span><span class="o">.</span><span class="n">circumference_approx</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[7]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>9.688
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 </dd></dl>
 

@@ -1524,7 +1524,7 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section id="georegularpolygon">
+          <style>div.nbinput.container div.prompt,div.nboutput.container div.prompt{width:9ch}div.nbcell-files.container{padding-left:9ch}</style><section id="georegularpolygon">
 <h1>GeoRegularPolygon<a class="headerlink" href="#georegularpolygon" title="Link to this heading">¶</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoRegularPolygon">
@@ -1558,18 +1558,41 @@
 <p class="rubric">Examples</p>
 <div id="georegularpolygonverticesscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoRegularPolygonVerticesScene <a class="headerlink" href="#georegularpolygonverticesscene">¶</a></p><img alt="../../_images/GeoRegularPolygonVerticesScene-1ae29de4.png" class="align-center" src="../../_images/GeoRegularPolygonVerticesScene-1ae29de4.png" />
+<p class="admonition-title">Example: GeoRegularPolygonVerticesScene <a class="headerlink" href="#georegularpolygonverticesscene">¶</a></p><img alt="../../_images/GeoRegularPolygonVerticesScene-6d4362ca.png" class="align-center" src="../../_images/GeoRegularPolygonVerticesScene-6d4362ca.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRegularPolygon</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoRegularPolygonVerticesScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"vertices = </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">VGroup</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">Dot</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">]),</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">VGroup</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">Dot</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">]))</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [1]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[1]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[[ 1.30000000e+00  0.00000000e+00  0.00000000e+00]
+ [ 6.50000000e-01  1.12583302e+00  0.00000000e+00]
+ [-6.50000000e-01  1.12583302e+00  0.00000000e+00]
+ [-1.30000000e+00  1.59204084e-16  0.00000000e+00]
+ [-6.50000000e-01 -1.12583302e+00  0.00000000e+00]
+ [ 6.50000000e-01 -1.12583302e+00  0.00000000e+00]]
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoRegularPolygon.circumradius">
@@ -1583,18 +1606,36 @@
 <p class="rubric">Examples</p>
 <div id="georegularpolygoncircumradiusscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoRegularPolygonCircumradiusScene <a class="headerlink" href="#georegularpolygoncircumradiusscene">¶</a></p><img alt="../../_images/GeoRegularPolygonCircumradiusScene-bb7fccd4.png" class="align-center" src="../../_images/GeoRegularPolygonCircumradiusScene-bb7fccd4.png" />
+<p class="admonition-title">Example: GeoRegularPolygonCircumradiusScene <a class="headerlink" href="#georegularpolygoncircumradiusscene">¶</a></p><img alt="../../_images/GeoRegularPolygonCircumradiusScene-7014b820.png" class="align-center" src="../../_images/GeoRegularPolygonCircumradiusScene-7014b820.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRegularPolygon</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoRegularPolygonCircumradiusScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"R = </span><span class="si">{</span><span class="n">polygon</span><span class="o">.</span><span class="n">circumradius</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">Line</span><span class="p">(</span><span class="n">polygon</span><span class="o">.</span><span class="n">get_center</span><span class="p">(),</span> <span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">),</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">Line</span><span class="p">(</span><span class="n">polygon</span><span class="o">.</span><span class="n">get_center</span><span class="p">(),</span> <span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">))</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [2]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">polygon</span><span class="o">.</span><span class="n">circumradius</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[2]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>1.300
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoRegularPolygon.inradius">
@@ -1608,18 +1649,36 @@
 <p class="rubric">Examples</p>
 <div id="georegularpolygoninradiusscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoRegularPolygonInradiusScene <a class="headerlink" href="#georegularpolygoninradiusscene">¶</a></p><img alt="../../_images/GeoRegularPolygonInradiusScene-4502a83f.png" class="align-center" src="../../_images/GeoRegularPolygonInradiusScene-4502a83f.png" />
+<p class="admonition-title">Example: GeoRegularPolygonInradiusScene <a class="headerlink" href="#georegularpolygoninradiusscene">¶</a></p><img alt="../../_images/GeoRegularPolygonInradiusScene-51bacf51.png" class="align-center" src="../../_images/GeoRegularPolygonInradiusScene-51bacf51.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRegularPolygon</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoRegularPolygonInradiusScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"r = </span><span class="si">{</span><span class="n">polygon</span><span class="o">.</span><span class="n">inradius</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">Line</span><span class="p">(</span><span class="n">polygon</span><span class="o">.</span><span class="n">get_center</span><span class="p">(),</span> <span class="p">(</span><span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">),</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">Line</span><span class="p">(</span><span class="n">polygon</span><span class="o">.</span><span class="n">get_center</span><span class="p">(),</span> <span class="p">(</span><span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">))</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [3]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">polygon</span><span class="o">.</span><span class="n">inradius</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[3]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>1.126
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoRegularPolygon.side_length">
@@ -1633,18 +1692,36 @@
 <p class="rubric">Examples</p>
 <div id="georegularpolygonsidelengthscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoRegularPolygonSideLengthScene <a class="headerlink" href="#georegularpolygonsidelengthscene">¶</a></p><img alt="../../_images/GeoRegularPolygonSideLengthScene-13592b3f.png" class="align-center" src="../../_images/GeoRegularPolygonSideLengthScene-13592b3f.png" />
+<p class="admonition-title">Example: GeoRegularPolygonSideLengthScene <a class="headerlink" href="#georegularpolygonsidelengthscene">¶</a></p><img alt="../../_images/GeoRegularPolygonSideLengthScene-b19811b8.png" class="align-center" src="../../_images/GeoRegularPolygonSideLengthScene-b19811b8.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRegularPolygon</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoRegularPolygonSideLengthScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"side = </span><span class="si">{</span><span class="n">polygon</span><span class="o">.</span><span class="n">side_length</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">Line</span><span class="p">(</span><span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">),</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">Line</span><span class="p">(</span><span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">))</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [4]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">polygon</span><span class="o">.</span><span class="n">side_length</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[4]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>1.300
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoRegularPolygon.interior_angle">
@@ -1658,18 +1735,36 @@
 <p class="rubric">Examples</p>
 <div id="georegularpolygoninterioranglescene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoRegularPolygonInteriorAngleScene <a class="headerlink" href="#georegularpolygoninterioranglescene">¶</a></p><img alt="../../_images/GeoRegularPolygonInteriorAngleScene-2abc1099.png" class="align-center" src="../../_images/GeoRegularPolygonInteriorAngleScene-2abc1099.png" />
+<p class="admonition-title">Example: GeoRegularPolygonInteriorAngleScene <a class="headerlink" href="#georegularpolygoninterioranglescene">¶</a></p><img alt="../../_images/GeoRegularPolygonInteriorAngleScene-fc07c247.png" class="align-center" src="../../_images/GeoRegularPolygonInteriorAngleScene-fc07c247.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRegularPolygon</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoRegularPolygonInteriorAngleScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"interior angle = </span><span class="si">{</span><span class="n">polygon</span><span class="o">.</span><span class="n">interior_angle</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> rad"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">)</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [5]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">polygon</span><span class="o">.</span><span class="n">interior_angle</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[5]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>2.094
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoRegularPolygon.exterior_angle">
@@ -1683,18 +1778,36 @@
 <p class="rubric">Examples</p>
 <div id="georegularpolygonexterioranglescene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoRegularPolygonExteriorAngleScene <a class="headerlink" href="#georegularpolygonexterioranglescene">¶</a></p><img alt="../../_images/GeoRegularPolygonExteriorAngleScene-accbf2f4.png" class="align-center" src="../../_images/GeoRegularPolygonExteriorAngleScene-accbf2f4.png" />
+<p class="admonition-title">Example: GeoRegularPolygonExteriorAngleScene <a class="headerlink" href="#georegularpolygonexterioranglescene">¶</a></p><img alt="../../_images/GeoRegularPolygonExteriorAngleScene-8944e4ad.png" class="align-center" src="../../_images/GeoRegularPolygonExteriorAngleScene-8944e4ad.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRegularPolygon</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoRegularPolygonExteriorAngleScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"exterior angle = </span><span class="si">{</span><span class="n">polygon</span><span class="o">.</span><span class="n">exterior_angle</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> rad"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">)</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [6]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">polygon</span><span class="o">.</span><span class="n">exterior_angle</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[6]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>1.047
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoRegularPolygon.central_angle">
@@ -1708,18 +1821,36 @@
 <p class="rubric">Examples</p>
 <div id="georegularpolygoncentralanglescene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoRegularPolygonCentralAngleScene <a class="headerlink" href="#georegularpolygoncentralanglescene">¶</a></p><img alt="../../_images/GeoRegularPolygonCentralAngleScene-0a81490a.png" class="align-center" src="../../_images/GeoRegularPolygonCentralAngleScene-0a81490a.png" />
+<p class="admonition-title">Example: GeoRegularPolygonCentralAngleScene <a class="headerlink" href="#georegularpolygoncentralanglescene">¶</a></p><img alt="../../_images/GeoRegularPolygonCentralAngleScene-0122601d.png" class="align-center" src="../../_images/GeoRegularPolygonCentralAngleScene-0122601d.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRegularPolygon</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoRegularPolygonCentralAngleScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"central angle = </span><span class="si">{</span><span class="n">polygon</span><span class="o">.</span><span class="n">central_angle</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> rad"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">VGroup</span><span class="p">(</span><span class="n">Line</span><span class="p">(</span><span class="n">polygon</span><span class="o">.</span><span class="n">get_center</span><span class="p">(),</span> <span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">),</span> <span class="n">Line</span><span class="p">(</span><span class="n">polygon</span><span class="o">.</span><span class="n">get_center</span><span class="p">(),</span> <span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)),</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">VGroup</span><span class="p">(</span><span class="n">Line</span><span class="p">(</span><span class="n">polygon</span><span class="o">.</span><span class="n">get_center</span><span class="p">(),</span> <span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">),</span> <span class="n">Line</span><span class="p">(</span><span class="n">polygon</span><span class="o">.</span><span class="n">get_center</span><span class="p">(),</span> <span class="n">polygon</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">YELLOW</span><span class="p">)))</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [7]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">polygon</span><span class="o">.</span><span class="n">central_angle</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[7]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>1.047
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoRegularPolygon.diagonal_count">
@@ -1733,47 +1864,79 @@
 <p class="rubric">Examples</p>
 <div id="georegularpolygondiagonalcountscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoRegularPolygonDiagonalCountScene <a class="headerlink" href="#georegularpolygondiagonalcountscene">¶</a></p><img alt="../../_images/GeoRegularPolygonDiagonalCountScene-36185ebd.png" class="align-center" src="../../_images/GeoRegularPolygonDiagonalCountScene-36185ebd.png" />
+<p class="admonition-title">Example: GeoRegularPolygonDiagonalCountScene <a class="headerlink" href="#georegularpolygondiagonalcountscene">¶</a></p><img alt="../../_images/GeoRegularPolygonDiagonalCountScene-e18dc7c9.png" class="align-center" src="../../_images/GeoRegularPolygonDiagonalCountScene-e18dc7c9.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRegularPolygon</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoRegularPolygonDiagonalCountScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"diagonals = </span><span class="si">{</span><span class="n">polygon</span><span class="o">.</span><span class="n">diagonal_count</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">)</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [8]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">polygon</span><span class="o">.</span><span class="n">diagonal_count</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[8]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>9
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoRegularPolygon.diagonal_lengths">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">diagonal_lengths</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#manim_extensions.geometry.GeoRegularPolygon.diagonal_lengths" title="Link to this definition">¶</a></dt>
 <dd><p>The distinct diagonal lengths.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><ul class="simple">
-<li><p><em>One length per skip distance, ordered by how many vertices each</em></p></li>
-<li><p><em>diagonal skips.</em></p></li>
-</ul>
-</p>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>One length per skip distance, ordered by how many vertices it skips.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div id="georegularpolygondiagonallengthsscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoRegularPolygonDiagonalLengthsScene <a class="headerlink" href="#georegularpolygondiagonallengthsscene">¶</a></p><img alt="../../_images/GeoRegularPolygonDiagonalLengthsScene-be432d2b.png" class="align-center" src="../../_images/GeoRegularPolygonDiagonalLengthsScene-be432d2b.png" />
+<p class="admonition-title">Example: GeoRegularPolygonDiagonalLengthsScene <a class="headerlink" href="#georegularpolygondiagonallengthsscene">¶</a></p><img alt="../../_images/GeoRegularPolygonDiagonalLengthsScene-34e437f3.png" class="align-center" src="../../_images/GeoRegularPolygonDiagonalLengthsScene-34e437f3.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRegularPolygon</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoRegularPolygonDiagonalLengthsScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"diagonals = </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">'</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">polygon</span><span class="o">.</span><span class="n">diagonal_lengths</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">)</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [9]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">polygon</span><span class="o">.</span><span class="n">diagonal_lengths</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[9]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[2.25166604983954, 2.6]
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoRegularPolygon.area">
@@ -1787,18 +1950,36 @@
 <p class="rubric">Examples</p>
 <div id="georegularpolygonareascene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoRegularPolygonAreaScene <a class="headerlink" href="#georegularpolygonareascene">¶</a></p><img alt="../../_images/GeoRegularPolygonAreaScene-312e8633.png" class="align-center" src="../../_images/GeoRegularPolygonAreaScene-312e8633.png" />
+<p class="admonition-title">Example: GeoRegularPolygonAreaScene <a class="headerlink" href="#georegularpolygonareascene">¶</a></p><img alt="../../_images/GeoRegularPolygonAreaScene-bd7be43e.png" class="align-center" src="../../_images/GeoRegularPolygonAreaScene-bd7be43e.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoRegularPolygon</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoRegularPolygonAreaScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"area = </span><span class="si">{</span><span class="n">polygon</span><span class="o">.</span><span class="n">area</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">polygon</span><span class="p">)</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [10]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">polygon</span> <span class="o">=</span> <span class="n">GeoRegularPolygon</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">polygon</span><span class="o">.</span><span class="n">area</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[10]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>4.391
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 </dd></dl>
 

@@ -1524,7 +1524,7 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section id="geosector">
+          <style>div.nbinput.container div.prompt,div.nboutput.container div.prompt{width:8ch}div.nbcell-files.container{padding-left:8ch}</style><section id="geosector">
 <h1>GeoSector<a class="headerlink" href="#geosector" title="Link to this heading">¶</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoSector">
@@ -1559,7 +1559,7 @@
 <p class="rubric">Examples</p>
 <div id="geosectorarclengthscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoSectorArcLengthScene <a class="headerlink" href="#geosectorarclengthscene">¶</a></p><img alt="../../_images/GeoSectorArcLengthScene-f7eaf386.png" class="align-center" src="../../_images/GeoSectorArcLengthScene-f7eaf386.png" />
+<p class="admonition-title">Example: GeoSectorArcLengthScene <a class="headerlink" href="#geosectorarclengthscene">¶</a></p><img alt="../../_images/GeoSectorArcLengthScene-8343a46b.png" class="align-center" src="../../_images/GeoSectorArcLengthScene-8343a46b.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoSector</span>
 
@@ -1567,11 +1567,29 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">sector</span> <span class="o">=</span> <span class="n">GeoSector</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
         <span class="n">sector</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.9</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"arc length = </span><span class="si">{</span><span class="n">sector</span><span class="o">.</span><span class="n">arc_length</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">sector</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">sector</span><span class="p">)</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [1]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sector</span> <span class="o">=</span> <span class="n">GeoSector</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="mf">1.2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">sector</span><span class="o">.</span><span class="n">arc_length</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[1]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>1.680
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoSector.area">
@@ -1585,7 +1603,7 @@
 <p class="rubric">Examples</p>
 <div id="geosectorareascene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoSectorAreaScene <a class="headerlink" href="#geosectorareascene">¶</a></p><img alt="../../_images/GeoSectorAreaScene-76293d0e.png" class="align-center" src="../../_images/GeoSectorAreaScene-76293d0e.png" />
+<p class="admonition-title">Example: GeoSectorAreaScene <a class="headerlink" href="#geosectorareascene">¶</a></p><img alt="../../_images/GeoSectorAreaScene-dfab5e9f.png" class="align-center" src="../../_images/GeoSectorAreaScene-dfab5e9f.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoSector</span>
 
@@ -1593,11 +1611,29 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">sector</span> <span class="o">=</span> <span class="n">GeoSector</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
         <span class="n">sector</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.9</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"area = </span><span class="si">{</span><span class="n">sector</span><span class="o">.</span><span class="n">area</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">sector</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">sector</span><span class="p">)</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [2]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sector</span> <span class="o">=</span> <span class="n">GeoSector</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="mf">1.2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">sector</span><span class="o">.</span><span class="n">area</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[2]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>1.176
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 </dd></dl>
 

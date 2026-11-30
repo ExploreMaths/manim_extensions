@@ -2656,8 +2656,12 @@
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   line = GeoLine(LEFT * 2.5, RIGHT * 2.5, color=BLUE)</span>
 <span class="sd">                   tick = Line(line.midpoint + UP * 1.2, line.midpoint + DOWN * 1.2, color=YELLOW)</span>
-<span class="sd">                   label = Text(f"midpoint = ({line.midpoint[0]:.2f}, {line.midpoint[1]:.2f})", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(line, tick, Dot(line.midpoint, color=YELLOW), label)</span>
+<span class="sd">                   self.add(line, tick, Dot(line.midpoint, color=YELLOW))</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           line = GeoLine(LEFT * 2.5, RIGHT * 2.5)</span>
+<span class="sd">           print(line.midpoint)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_point3</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">get_start</span><span class="p">()</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_end</span><span class="p">())</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span>
 
@@ -2673,8 +2677,7 @@
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">            The division points ordered from start to end; empty when fewer</span>
-<span class="sd">            than two parts are requested.</span>
+<span class="sd">            The division points ordered from start to end, empty below two parts.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -2688,8 +2691,12 @@
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   line = GeoLine(LEFT * 2.5, RIGHT * 2.5, color=BLUE)</span>
 <span class="sd">                   tick = Line(line.midpoint + UP * 1.2, line.midpoint + DOWN * 1.2, color=YELLOW)</span>
-<span class="sd">                   label = Text(f"division points = {len(line.division_points(4))}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(line, tick, VGroup(*[Dot(p, color=YELLOW) for p in line.division_points(4)]), label)</span>
+<span class="sd">                   self.add(line, tick, VGroup(*[Dot(p, color=YELLOW) for p in line.division_points(4)]))</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           line = GeoLine(LEFT * 2.5, RIGHT * 2.5)</span>
+<span class="sd">           print(line.division_points(4))</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
             <span class="k">return</span> <span class="p">[]</span>
@@ -2710,8 +2717,7 @@
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">            A line centred on the given point, with the same length as this</span>
-<span class="sd">            segment.</span>
+<span class="sd">            A line centred on the given point, as long as this segment.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -2779,8 +2785,12 @@
 <span class="sd">           class GeoCircleDiameterScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   circle = GeoCircle(radius=1.5, color=BLUE)</span>
-<span class="sd">                   label = Text(f"diameter = {circle.diameter:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(circle, Line(circle.get_left(), circle.get_right(), color=YELLOW), label)</span>
+<span class="sd">                   self.add(circle, Line(circle.get_left(), circle.get_right(), color=YELLOW))</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           circle = GeoCircle(radius=1.5)</span>
+<span class="sd">           print(f"{circle.diameter:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">)</span>
 
@@ -2803,8 +2813,12 @@
 <span class="sd">           class GeoCircleCircumferenceScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   circle = GeoCircle(radius=1.5, color=BLUE)</span>
-<span class="sd">                   label = Text(f"circumference = {circle.circumference:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(circle, label)</span>
+<span class="sd">                   self.add(circle)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           circle = GeoCircle(radius=1.5)</span>
+<span class="sd">           print(f"{circle.circumference:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">)</span>
 
@@ -2827,8 +2841,12 @@
 <span class="sd">           class GeoCircleAreaScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   circle = GeoCircle(radius=1.5, color=BLUE)</span>
-<span class="sd">                   label = Text(f"area = {circle.area:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(circle, label)</span>
+<span class="sd">                   self.add(circle)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           circle = GeoCircle(radius=1.5)</span>
+<span class="sd">           print(f"{circle.area:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
 
@@ -2863,8 +2881,12 @@
 <span class="sd">                   p1 = center + circle.radius * RIGHT</span>
 <span class="sd">                   p2 = center + circle.radius * UP</span>
 <span class="sd">                   chord = Line(p1, p2, color=YELLOW)</span>
-<span class="sd">                   label = Text(f"chord length = {circle.chord_length(0, PI / 2):.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(circle, chord, label)</span>
+<span class="sd">                   self.add(circle, chord)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           circle = GeoCircle(radius=1.5)</span>
+<span class="sd">           print(f"{circle.chord_length(0, PI / 2):.3f}")</span>
 <span class="sd">        """</span>
         <span class="n">delta</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">angle_2</span> <span class="o">-</span> <span class="n">angle_1</span><span class="p">)</span>
         <span class="k">return</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">)</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">delta</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">))</span></div>
@@ -2882,8 +2904,7 @@
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">            The perpendicular distance; clamped to zero when the chord exceeds</span>
-<span class="sd">            the diameter.</span>
+<span class="sd">            The perpendicular distance, zero when the chord exceeds the diameter.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -2900,8 +2921,12 @@
 <span class="sd">                   p1 = center + circle.radius * RIGHT</span>
 <span class="sd">                   p2 = center + circle.radius * UP</span>
 <span class="sd">                   chord = Line(p1, p2, color=YELLOW)</span>
-<span class="sd">                   label = Text(f"chord distance = {circle.chord_distance(circle.chord_length(0, PI / 2)):.2f}", font_size=24, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(circle, chord, label)</span>
+<span class="sd">                   self.add(circle, chord)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           circle = GeoCircle(radius=1.5)</span>
+<span class="sd">           print(f"{circle.chord_distance(circle.chord_length(0, PI / 2)):.3f}")</span>
 <span class="sd">        """</span>
         <span class="n">squared</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="p">(</span><span class="n">chord_len</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">squared</span><span class="p">)</span></div>
@@ -2987,8 +3012,12 @@
 <span class="sd">           class GeoEllipseSemiMajorScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   ellipse = GeoEllipse(width=4, height=2, color=BLUE)</span>
-<span class="sd">                   label = Text(f"a = {ellipse.semi_major:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(ellipse, Line(ellipse.get_left(), ellipse.get_right(), color=YELLOW), label)</span>
+<span class="sd">                   self.add(ellipse, Line(ellipse.get_left(), ellipse.get_right(), color=YELLOW))</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           ellipse = GeoEllipse(width=4, height=2)</span>
+<span class="sd">           print(f"{ellipse.semi_major:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">))</span> <span class="o">/</span> <span class="mf">2.0</span>
 
@@ -3011,8 +3040,12 @@
 <span class="sd">           class GeoEllipseSemiMinorScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   ellipse = GeoEllipse(width=4, height=2, color=BLUE)</span>
-<span class="sd">                   label = Text(f"b = {ellipse.semi_minor:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(ellipse, Line(ellipse.get_top(), ellipse.get_bottom(), color=YELLOW), label)</span>
+<span class="sd">                   self.add(ellipse, Line(ellipse.get_top(), ellipse.get_bottom(), color=YELLOW))</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           ellipse = GeoEllipse(width=4, height=2)</span>
+<span class="sd">           print(f"{ellipse.semi_minor:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">))</span> <span class="o">/</span> <span class="mf">2.0</span>
 
@@ -3035,8 +3068,12 @@
 <span class="sd">           class GeoEllipseFocalDistanceScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   ellipse = GeoEllipse(width=4, height=2, color=BLUE)</span>
-<span class="sd">                   label = Text(f"c = {ellipse.focal_distance:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(ellipse, VGroup(*[Dot(f, color=YELLOW) for f in ellipse.foci]), label)</span>
+<span class="sd">                   self.add(ellipse, VGroup(*[Dot(f, color=YELLOW) for f in ellipse.foci]))</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           ellipse = GeoEllipse(width=4, height=2)</span>
+<span class="sd">           print(f"{ellipse.focal_distance:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">semi_major</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">semi_minor</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
 
@@ -3059,8 +3096,12 @@
 <span class="sd">           class GeoEllipseEccentricityScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   ellipse = GeoEllipse(width=4, height=2, color=BLUE)</span>
-<span class="sd">                   label = Text(f"e = {ellipse.eccentricity:.3f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(ellipse, label)</span>
+<span class="sd">                   self.add(ellipse)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           ellipse = GeoEllipse(width=4, height=2)</span>
+<span class="sd">           print(f"{ellipse.eccentricity:.3f}")</span>
 <span class="sd">        """</span>
         <span class="n">major</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">semi_major</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">focal_distance</span> <span class="o">/</span> <span class="n">major</span> <span class="k">if</span> <span class="n">major</span> <span class="o">&gt;</span> <span class="n">_EPS</span> <span class="k">else</span> <span class="mf">0.0</span>
@@ -3084,8 +3125,12 @@
 <span class="sd">           class GeoEllipseFociScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   ellipse = GeoEllipse(width=4, height=2, color=BLUE)</span>
-<span class="sd">                   label = Text(f"foci = ({ellipse.foci[0][0]:.2f}, {ellipse.foci[0][1]:.2f}) and ({ellipse.foci[1][0]:.2f}, {ellipse.foci[1][1]:.2f})", font_size=22, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(ellipse, VGroup(*[Dot(f, color=YELLOW) for f in ellipse.foci]), label)</span>
+<span class="sd">                   self.add(ellipse, VGroup(*[Dot(f, color=YELLOW) for f in ellipse.foci]))</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           ellipse = GeoEllipse(width=4, height=2)</span>
+<span class="sd">           print(ellipse.foci)</span>
 <span class="sd">        """</span>
         <span class="n">center</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_center</span><span class="p">()</span>
         <span class="n">focal</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">focal_distance</span>
@@ -3118,8 +3163,12 @@
 <span class="sd">           class GeoEllipseAreaScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   ellipse = GeoEllipse(width=4, height=2, color=BLUE)</span>
-<span class="sd">                   label = Text(f"area = {ellipse.area:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(ellipse, label)</span>
+<span class="sd">                   self.add(ellipse)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           ellipse = GeoEllipse(width=4, height=2)</span>
+<span class="sd">           print(f"{ellipse.area:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">semi_major</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">semi_minor</span>
 
@@ -3142,8 +3191,12 @@
 <span class="sd">           class GeoEllipseCircumferenceApproxScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   ellipse = GeoEllipse(width=4, height=2, color=BLUE)</span>
-<span class="sd">                   label = Text(f"perimeter = {ellipse.circumference_approx:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(ellipse, label)</span>
+<span class="sd">                   self.add(ellipse)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           ellipse = GeoEllipse(width=4, height=2)</span>
+<span class="sd">           print(f"{ellipse.circumference_approx:.3f}")</span>
 <span class="sd">        """</span>
         <span class="n">a</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">semi_major</span>
         <span class="n">b</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">semi_minor</span>
@@ -3191,8 +3244,12 @@
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   arc = GeoArc(radius=2.0, angle=1.4, color=BLUE)</span>
 <span class="sd">                   arc.scale(2.6)</span>
-<span class="sd">                   label = Text(f"arc length = {arc.arc_length:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(arc, label)</span>
+<span class="sd">                   self.add(arc)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           arc = GeoArc(radius=2.0, angle=1.4)</span>
+<span class="sd">           print(f"{arc.arc_length:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">)</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angle</span><span class="p">)</span>
 
@@ -3216,8 +3273,12 @@
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   arc = GeoArc(radius=2.0, angle=1.4, color=BLUE)</span>
 <span class="sd">                   arc.scale(2.6)</span>
-<span class="sd">                   label = Text(f"sector area = {arc.sector_area:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(arc, label)</span>
+<span class="sd">                   self.add(arc)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           arc = GeoArc(radius=2.0, angle=1.4)</span>
+<span class="sd">           print(f"{arc.sector_area:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angle</span><span class="p">)</span>
 
@@ -3241,8 +3302,12 @@
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   arc = GeoArc(radius=2.0, angle=1.4, color=BLUE)</span>
 <span class="sd">                   arc.scale(2.6)</span>
-<span class="sd">                   label = Text(f"segment area = {arc.segment_area:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(arc, label)</span>
+<span class="sd">                   self.add(arc)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           arc = GeoArc(radius=2.0, angle=1.4)</span>
+<span class="sd">           print(f"{arc.segment_area:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">sector_area</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span>
             <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angle</span><span class="p">)</span>
@@ -3290,8 +3355,12 @@
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   sector = GeoSector(radius=1.4, angle=1.2, color=BLUE)</span>
 <span class="sd">                   sector.scale(1.9)</span>
-<span class="sd">                   label = Text(f"arc length = {sector.arc_length:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(sector, label)</span>
+<span class="sd">                   self.add(sector)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           sector = GeoSector(radius=1.4, angle=1.2)</span>
+<span class="sd">           print(f"{sector.arc_length:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">outer_radius</span><span class="p">)</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angle</span><span class="p">)</span>
 
@@ -3315,8 +3384,12 @@
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   sector = GeoSector(radius=1.4, angle=1.2, color=BLUE)</span>
 <span class="sd">                   sector.scale(1.9)</span>
-<span class="sd">                   label = Text(f"area = {sector.area:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(sector, label)</span>
+<span class="sd">                   self.add(sector)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           sector = GeoSector(radius=1.4, angle=1.2)</span>
+<span class="sd">           print(f"{sector.area:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">outer_radius</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angle</span><span class="p">)</span></div>
 
@@ -3360,8 +3433,12 @@
 <span class="sd">           class GeoAnnulusAreaScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   ring = GeoAnnulus(inner_radius=0.6, outer_radius=1.2, color=BLUE)</span>
-<span class="sd">                   label = Text(f"area = {ring.area:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(ring, label)</span>
+<span class="sd">                   self.add(ring)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           ring = GeoAnnulus(inner_radius=0.6, outer_radius=1.2)</span>
+<span class="sd">           print(f"{ring.area:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">outer_radius</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inner_radius</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span></div>
 
@@ -3407,8 +3484,12 @@
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   sector = GeoAnnularSector(inner_radius=0.7, outer_radius=1.4, angle=1.0, color=BLUE)</span>
 <span class="sd">                   sector.scale(2.4)</span>
-<span class="sd">                   label = Text(f"central angle = {sector.central_angle:.2f} rad", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(sector, label)</span>
+<span class="sd">                   self.add(sector)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           sector = GeoAnnularSector(inner_radius=0.7, outer_radius=1.4, angle=1.0)</span>
+<span class="sd">           print(f"{sector.central_angle:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angle</span><span class="p">)</span>
 
@@ -3432,8 +3513,12 @@
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   sector = GeoAnnularSector(inner_radius=0.7, outer_radius=1.4, angle=1.0, color=BLUE)</span>
 <span class="sd">                   sector.scale(2.4)</span>
-<span class="sd">                   label = Text(f"inner arc = {sector.inner_arc_length:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(sector, label)</span>
+<span class="sd">                   self.add(sector)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           sector = GeoAnnularSector(inner_radius=0.7, outer_radius=1.4, angle=1.0)</span>
+<span class="sd">           print(f"{sector.inner_arc_length:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inner_radius</span><span class="p">)</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angle</span><span class="p">)</span>
 
@@ -3457,8 +3542,12 @@
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   sector = GeoAnnularSector(inner_radius=0.7, outer_radius=1.4, angle=1.0, color=BLUE)</span>
 <span class="sd">                   sector.scale(2.4)</span>
-<span class="sd">                   label = Text(f"outer arc = {sector.outer_arc_length:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(sector, label)</span>
+<span class="sd">                   self.add(sector)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           sector = GeoAnnularSector(inner_radius=0.7, outer_radius=1.4, angle=1.0)</span>
+<span class="sd">           print(f"{sector.outer_arc_length:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">outer_radius</span><span class="p">)</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angle</span><span class="p">)</span>
 
@@ -3482,8 +3571,12 @@
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   sector = GeoAnnularSector(inner_radius=0.7, outer_radius=1.4, angle=1.0, color=BLUE)</span>
 <span class="sd">                   sector.scale(2.4)</span>
-<span class="sd">                   label = Text(f"area = {sector.area:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(sector, label)</span>
+<span class="sd">                   self.add(sector)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           sector = GeoAnnularSector(inner_radius=0.7, outer_radius=1.4, angle=1.0)</span>
+<span class="sd">           print(f"{sector.area:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="p">(</span>
             <span class="mf">0.5</span>
@@ -3599,8 +3692,12 @@
 <span class="sd">           class GeoPolygonVerticesScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0], color=BLUE)</span>
-<span class="sd">                   label = Text(f"vertices = {len(polygon.vertices)}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(polygon, VGroup(*[Dot(v, color=YELLOW) for v in polygon.vertices]), label)</span>
+<span class="sd">                   self.add(polygon, VGroup(*[Dot(v, color=YELLOW) for v in polygon.vertices]))</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0])</span>
+<span class="sd">           print(polygon.vertices)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_vertices</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
 
@@ -3623,8 +3720,12 @@
 <span class="sd">           class GeoPolygonSideLengthsScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0], color=BLUE)</span>
-<span class="sd">                   label = Text(f"side lengths = {', '.join(f'{x:.2f}' for x in polygon.side_lengths)}", font_size=24, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(polygon, label)</span>
+<span class="sd">                   self.add(polygon)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0])</span>
+<span class="sd">           print(polygon.side_lengths)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_side_lengths</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
 
@@ -3647,8 +3748,12 @@
 <span class="sd">           class GeoPolygonPerimeterScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0], color=BLUE)</span>
-<span class="sd">                   label = Text(f"perimeter = {polygon.perimeter:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(polygon, label)</span>
+<span class="sd">                   self.add(polygon)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0])</span>
+<span class="sd">           print(f"{polygon.perimeter:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">side_lengths</span><span class="p">)</span>
 
@@ -3671,8 +3776,12 @@
 <span class="sd">           class GeoPolygonInteriorAnglesScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0], color=BLUE)</span>
-<span class="sd">                   label = Text(f"interior angles = {', '.join(f'{a:.2f}' for a in polygon.interior_angles)}", font_size=24, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(polygon, label)</span>
+<span class="sd">                   self.add(polygon)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0])</span>
+<span class="sd">           print(polygon.interior_angles)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_interior_angles</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
 
@@ -3695,8 +3804,12 @@
 <span class="sd">           class GeoPolygonAreaScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0], color=BLUE)</span>
-<span class="sd">                   label = Text(f"area = {polygon.area:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(polygon, label)</span>
+<span class="sd">                   self.add(polygon)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0])</span>
+<span class="sd">           print(f"{polygon.area:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_polygon_area</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
 
@@ -3706,8 +3819,7 @@
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">            Convexity flag; ``True`` when every turn shares the same</span>
-<span class="sd">            orientation.</span>
+<span class="sd">            Convexity flag; ``True`` when every turn keeps its orientation.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -3720,8 +3832,12 @@
 <span class="sd">           class GeoPolygonIsConvexScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0], color=BLUE)</span>
-<span class="sd">                   label = Text(f"convex = {polygon.is_convex}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(polygon, label)</span>
+<span class="sd">                   self.add(polygon)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           polygon = GeoPolygon([-2, -1, 0], [2, -1, 0], [1, 1, 0], [-1, 1, 0])</span>
+<span class="sd">           print(polygon.is_convex)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_is_convex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span></div>
 
@@ -3765,8 +3881,12 @@
 <span class="sd">           class GeoTriangleVerticesScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
-<span class="sd">                   label = Text(f"vertices = {len(triangle.vertices)}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(triangle, VGroup(*[Dot(v, color=YELLOW) for v in triangle.vertices]), label)</span>
+<span class="sd">                   self.add(triangle, VGroup(*[Dot(v, color=YELLOW) for v in triangle.vertices]))</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           triangle = GeoTriangle()</span>
+<span class="sd">           print(triangle.vertices)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_vertices</span><span class="p">()[:</span><span class="mi">3</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
 
@@ -3776,8 +3896,7 @@
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">            One length per side, ordered opposite vertices ``A``, ``B`` and</span>
-<span class="sd">            ``C``.</span>
+<span class="sd">            One length per side, ordered opposite vertices ``A``, ``B``, ``C``.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -3790,8 +3909,12 @@
 <span class="sd">           class GeoTriangleSideLengthsScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
-<span class="sd">                   label = Text(f"side lengths = {', '.join(f'{x:.2f}' for x in triangle.side_lengths)}", font_size=24, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(triangle, label)</span>
+<span class="sd">                   self.add(triangle)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           triangle = GeoTriangle()</span>
+<span class="sd">           print(triangle.side_lengths)</span>
 <span class="sd">        """</span>
         <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">vertices</span>
         <span class="k">return</span> <span class="p">[</span><span class="n">_distance</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">),</span> <span class="n">_distance</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">a</span><span class="p">),</span> <span class="n">_distance</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)]</span>
@@ -3815,8 +3938,12 @@
 <span class="sd">           class GeoTrianglePerimeterScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
-<span class="sd">                   label = Text(f"perimeter = {triangle.perimeter:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(triangle, label)</span>
+<span class="sd">                   self.add(triangle)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           triangle = GeoTriangle()</span>
+<span class="sd">           print(f"{triangle.perimeter:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">side_lengths</span><span class="p">)</span>
 
@@ -3839,8 +3966,12 @@
 <span class="sd">           class GeoTriangleAnglesScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
-<span class="sd">                   label = Text(f"angles = {', '.join(f'{a:.2f}' for a in triangle.angles)}", font_size=24, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(triangle, label)</span>
+<span class="sd">                   self.add(triangle)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           triangle = GeoTriangle()</span>
+<span class="sd">           print(triangle.angles)</span>
 <span class="sd">        """</span>
         <span class="n">side_bc</span><span class="p">,</span> <span class="n">side_ca</span><span class="p">,</span> <span class="n">side_ab</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">side_lengths</span>
 
@@ -3877,8 +4008,12 @@
 <span class="sd">           class GeoTriangleAreaScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
-<span class="sd">                   label = Text(f"area = {triangle.area:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(triangle, label)</span>
+<span class="sd">                   self.add(triangle)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           triangle = GeoTriangle()</span>
+<span class="sd">           print(f"{triangle.area:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_polygon_area</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
 
@@ -3901,8 +4036,12 @@
 <span class="sd">           class GeoTriangleCentroidPointScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
-<span class="sd">                   label = Text(f"centroid = ({triangle.centroid_point[0]:.2f}, {triangle.centroid_point[1]:.2f})", font_size=24, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(triangle, Dot(triangle.centroid_point, color=YELLOW), label)</span>
+<span class="sd">                   self.add(triangle, Dot(triangle.centroid_point, color=YELLOW))</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           triangle = GeoTriangle()</span>
+<span class="sd">           print(triangle.centroid_point)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_point3</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
 
@@ -3925,8 +4064,12 @@
 <span class="sd">           class GeoTriangleCircumcenterScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
-<span class="sd">                   label = Text(f"circumcenter = ({triangle.circumcenter[0]:.2f}, {triangle.circumcenter[1]:.2f})", font_size=22, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(triangle, Dot(triangle.circumcenter, color=YELLOW), label)</span>
+<span class="sd">                   self.add(triangle, Dot(triangle.circumcenter, color=YELLOW))</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           triangle = GeoTriangle()</span>
+<span class="sd">           print(triangle.circumcenter)</span>
 <span class="sd">        """</span>
         <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">vertices</span>
         <span class="k">return</span> <span class="n">_circumcenter</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
@@ -3950,8 +4093,12 @@
 <span class="sd">           class GeoTriangleIncenterScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
-<span class="sd">                   label = Text(f"incenter = ({triangle.incenter[0]:.2f}, {triangle.incenter[1]:.2f})", font_size=24, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(triangle, Dot(triangle.incenter, color=YELLOW), label)</span>
+<span class="sd">                   self.add(triangle, Dot(triangle.incenter, color=YELLOW))</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           triangle = GeoTriangle()</span>
+<span class="sd">           print(triangle.incenter)</span>
 <span class="sd">        """</span>
         <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">vertices</span>
         <span class="n">side_bc</span><span class="p">,</span> <span class="n">side_ca</span><span class="p">,</span> <span class="n">side_ab</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">side_lengths</span>
@@ -3977,8 +4124,12 @@
 <span class="sd">           class GeoTriangleOrthocenterScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
-<span class="sd">                   label = Text(f"orthocenter = ({triangle.orthocenter[0]:.2f}, {triangle.orthocenter[1]:.2f})", font_size=22, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(triangle, Dot(triangle.orthocenter, color=YELLOW), label)</span>
+<span class="sd">                   self.add(triangle, Dot(triangle.orthocenter, color=YELLOW))</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           triangle = GeoTriangle()</span>
+<span class="sd">           print(triangle.orthocenter)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_point3</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">-</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">circumcenter</span><span class="p">)</span>
 
@@ -4196,8 +4347,12 @@
 <span class="sd">           class GeoTriangleCircumradiusScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
-<span class="sd">                   label = Text(f"R = {triangle.circumradius:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(triangle, Dot(triangle.circumcenter, color=YELLOW), label)</span>
+<span class="sd">                   self.add(triangle, Dot(triangle.circumcenter, color=YELLOW))</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           triangle = GeoTriangle()</span>
+<span class="sd">           print(f"{triangle.circumradius:.3f}")</span>
 <span class="sd">        """</span>
         <span class="n">side_bc</span><span class="p">,</span> <span class="n">side_ca</span><span class="p">,</span> <span class="n">side_ab</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">side_lengths</span>
         <span class="n">area</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">area</span>
@@ -4250,8 +4405,12 @@
 <span class="sd">           class GeoTriangleInradiusScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
-<span class="sd">                   label = Text(f"r = {triangle.inradius:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(triangle, Dot(triangle.incenter, color=YELLOW), label)</span>
+<span class="sd">                   self.add(triangle, Dot(triangle.incenter, color=YELLOW))</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           triangle = GeoTriangle()</span>
+<span class="sd">           print(f"{triangle.inradius:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">area</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">perimeter</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">perimeter</span> <span class="o">&gt;</span> <span class="n">_EPS</span> <span class="k">else</span> <span class="mf">0.0</span>
 
@@ -4302,8 +4461,12 @@
 <span class="sd">           class GeoTriangleShapeKindScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   triangle = GeoTriangle().scale(1.6)</span>
-<span class="sd">                   label = Text(f"shape = {triangle.shape_kind}", font_size=26, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(triangle, label)</span>
+<span class="sd">                   self.add(triangle)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           triangle = GeoTriangle()</span>
+<span class="sd">           print(triangle.shape_kind)</span>
 <span class="sd">        """</span>
         <span class="n">largest_angle</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angles</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">largest_angle</span> <span class="o">&gt;</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">2.0</span> <span class="o">+</span> <span class="n">_EPS</span><span class="p">:</span>
@@ -4362,8 +4525,12 @@
 <span class="sd">           class GeoRegularPolygonVerticesScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)</span>
-<span class="sd">                   label = Text(f"vertices = {len(polygon.vertices)}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(polygon, VGroup(*[Dot(v, color=YELLOW) for v in polygon.vertices]), label)</span>
+<span class="sd">                   self.add(polygon, VGroup(*[Dot(v, color=YELLOW) for v in polygon.vertices]))</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           polygon = GeoRegularPolygon(n=6, radius=1.3)</span>
+<span class="sd">           print(polygon.vertices)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_vertices</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
 
@@ -4386,8 +4553,12 @@
 <span class="sd">           class GeoRegularPolygonCircumradiusScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)</span>
-<span class="sd">                   label = Text(f"R = {polygon.circumradius:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(polygon, Line(polygon.get_center(), polygon.vertices[0], color=YELLOW), label)</span>
+<span class="sd">                   self.add(polygon, Line(polygon.get_center(), polygon.vertices[0], color=YELLOW))</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           polygon = GeoRegularPolygon(n=6, radius=1.3)</span>
+<span class="sd">           print(f"{polygon.circumradius:.3f}")</span>
 <span class="sd">        """</span>
         <span class="n">center</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_center</span><span class="p">()</span>
         <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">center</span><span class="p">))</span>
@@ -4411,8 +4582,12 @@
 <span class="sd">           class GeoRegularPolygonInradiusScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)</span>
-<span class="sd">                   label = Text(f"r = {polygon.inradius:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(polygon, Line(polygon.get_center(), (polygon.vertices[0] + polygon.vertices[1]) / 2, color=YELLOW), label)</span>
+<span class="sd">                   self.add(polygon, Line(polygon.get_center(), (polygon.vertices[0] + polygon.vertices[1]) / 2, color=YELLOW))</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           polygon = GeoRegularPolygon(n=6, radius=1.3)</span>
+<span class="sd">           print(f"{polygon.inradius:.3f}")</span>
 <span class="sd">        """</span>
         <span class="n">count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">circumradius</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">count</span><span class="p">)</span>
@@ -4436,8 +4611,12 @@
 <span class="sd">           class GeoRegularPolygonSideLengthScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)</span>
-<span class="sd">                   label = Text(f"side = {polygon.side_length:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(polygon, Line(polygon.vertices[0], polygon.vertices[1], color=YELLOW), label)</span>
+<span class="sd">                   self.add(polygon, Line(polygon.vertices[0], polygon.vertices[1], color=YELLOW))</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           polygon = GeoRegularPolygon(n=6, radius=1.3)</span>
+<span class="sd">           print(f"{polygon.side_length:.3f}")</span>
 <span class="sd">        """</span>
         <span class="n">count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
         <span class="k">return</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">circumradius</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">count</span><span class="p">)</span>
@@ -4461,8 +4640,12 @@
 <span class="sd">           class GeoRegularPolygonInteriorAngleScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)</span>
-<span class="sd">                   label = Text(f"interior angle = {polygon.interior_angle:.2f} rad", font_size=24, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(polygon, label)</span>
+<span class="sd">                   self.add(polygon)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           polygon = GeoRegularPolygon(n=6, radius=1.3)</span>
+<span class="sd">           print(f"{polygon.interior_angle:.3f}")</span>
 <span class="sd">        """</span>
         <span class="n">count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
         <span class="k">return</span> <span class="p">(</span><span class="n">count</span> <span class="o">-</span> <span class="mf">2.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">count</span>
@@ -4486,8 +4669,12 @@
 <span class="sd">           class GeoRegularPolygonExteriorAngleScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)</span>
-<span class="sd">                   label = Text(f"exterior angle = {polygon.exterior_angle:.2f} rad", font_size=24, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(polygon, label)</span>
+<span class="sd">                   self.add(polygon)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           polygon = GeoRegularPolygon(n=6, radius=1.3)</span>
+<span class="sd">           print(f"{polygon.exterior_angle:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
 
@@ -4510,8 +4697,12 @@
 <span class="sd">           class GeoRegularPolygonCentralAngleScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)</span>
-<span class="sd">                   label = Text(f"central angle = {polygon.central_angle:.2f} rad", font_size=24, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(polygon, VGroup(Line(polygon.get_center(), polygon.vertices[0], color=YELLOW), Line(polygon.get_center(), polygon.vertices[1], color=YELLOW)), label)</span>
+<span class="sd">                   self.add(polygon, VGroup(Line(polygon.get_center(), polygon.vertices[0], color=YELLOW), Line(polygon.get_center(), polygon.vertices[1], color=YELLOW)))</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           polygon = GeoRegularPolygon(n=6, radius=1.3)</span>
+<span class="sd">           print(f"{polygon.central_angle:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">exterior_angle</span>
 
@@ -4534,8 +4725,12 @@
 <span class="sd">           class GeoRegularPolygonDiagonalCountScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)</span>
-<span class="sd">                   label = Text(f"diagonals = {polygon.diagonal_count}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(polygon, label)</span>
+<span class="sd">                   self.add(polygon)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           polygon = GeoRegularPolygon(n=6, radius=1.3)</span>
+<span class="sd">           print(polygon.diagonal_count)</span>
 <span class="sd">        """</span>
         <span class="n">count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">count</span> <span class="o">*</span> <span class="p">(</span><span class="n">count</span> <span class="o">-</span> <span class="mi">3</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
@@ -4546,8 +4741,7 @@
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">            One length per skip distance, ordered by how many vertices each</span>
-<span class="sd">            diagonal skips.</span>
+<span class="sd">            One length per skip distance, ordered by how many vertices it skips.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -4560,8 +4754,12 @@
 <span class="sd">           class GeoRegularPolygonDiagonalLengthsScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)</span>
-<span class="sd">                   label = Text(f"diagonals = {', '.join(f'{x:.2f}' for x in polygon.diagonal_lengths)}", font_size=24, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(polygon, label)</span>
+<span class="sd">                   self.add(polygon)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           polygon = GeoRegularPolygon(n=6, radius=1.3)</span>
+<span class="sd">           print(polygon.diagonal_lengths)</span>
 <span class="sd">        """</span>
         <span class="n">count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
         <span class="n">radius</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">circumradius</span>
@@ -4589,8 +4787,12 @@
 <span class="sd">           class GeoRegularPolygonAreaScene(Scene):</span>
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   polygon = GeoRegularPolygon(n=6, radius=1.3, color=BLUE)</span>
-<span class="sd">                   label = Text(f"area = {polygon.area:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(polygon, label)</span>
+<span class="sd">                   self.add(polygon)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           polygon = GeoRegularPolygon(n=6, radius=1.3)</span>
+<span class="sd">           print(f"{polygon.area:.3f}")</span>
 <span class="sd">        """</span>
         <span class="n">count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
         <span class="k">return</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">count</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">circumradius</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">count</span><span class="p">)</span></div>
@@ -4637,8 +4839,12 @@
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   rectangle = GeoRectangle(width=3.4, height=1.8, color=BLUE)</span>
 <span class="sd">                   rectangle.scale(1.25)</span>
-<span class="sd">                   label = Text(f"diagonal = {rectangle.diagonal_length:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(rectangle, Line(rectangle.get_corner(UL), rectangle.get_corner(DR), color=YELLOW), label)</span>
+<span class="sd">                   self.add(rectangle, Line(rectangle.get_corner(UL), rectangle.get_corner(DR), color=YELLOW))</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           rectangle = GeoRectangle(width=3.4, height=1.8)</span>
+<span class="sd">           print(f"{rectangle.diagonal_length:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
 
@@ -4662,8 +4868,12 @@
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   rectangle = GeoRectangle(width=3.4, height=1.8, color=BLUE)</span>
 <span class="sd">                   rectangle.scale(1.25)</span>
-<span class="sd">                   label = Text(f"diagonal angle = {rectangle.diagonal_angle:.2f} rad", font_size=24, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(rectangle, VGroup(Line(rectangle.get_corner(UL), rectangle.get_corner(DR), color=YELLOW), Line(rectangle.get_corner(UR), rectangle.get_corner(DL), color=YELLOW)), label)</span>
+<span class="sd">                   self.add(rectangle, VGroup(Line(rectangle.get_corner(UL), rectangle.get_corner(DR), color=YELLOW), Line(rectangle.get_corner(UR), rectangle.get_corner(DL), color=YELLOW)))</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           rectangle = GeoRectangle(width=3.4, height=1.8)</span>
+<span class="sd">           print(f"{rectangle.diagonal_angle:.3f}")</span>
 <span class="sd">        """</span>
         <span class="n">long_side</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">))</span>
         <span class="n">short_side</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">))</span>
@@ -4689,8 +4899,12 @@
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   rectangle = GeoRectangle(width=3.4, height=1.8, color=BLUE)</span>
 <span class="sd">                   rectangle.scale(1.25)</span>
-<span class="sd">                   label = Text(f"area = {rectangle.area:.2f}", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(rectangle, label)</span>
+<span class="sd">                   self.add(rectangle)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           rectangle = GeoRectangle(width=3.4, height=1.8)</span>
+<span class="sd">           print(f"{rectangle.area:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">)</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">)</span></div>
 
@@ -4713,9 +4927,7 @@
 <span class="sd">           def construct(self):</span>
 <span class="sd">               square = GeoSquare(side_length=2.0, color=BLUE)</span>
 <span class="sd">               square.scale(1.6)</span>
-<span class="sd">               label = Text(f"diagonal = {square.diagonal_length:.2f}", font_size=28, font="DejaVu Sans Mono")</span>
-<span class="sd">               label.to_edge(DOWN, buff=0.4)</span>
-<span class="sd">               self.add(square, label)</span>
+<span class="sd">               self.add(square)</span>
 <span class="sd">    """</span></div>
 
 
@@ -4760,8 +4972,12 @@
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   angle = GeoAngle(Line(ORIGIN, RIGHT * 2), Line(ORIGIN, UP * 2), color=BLUE)</span>
 <span class="sd">                   angle.scale(5.0)</span>
-<span class="sd">                   label = Text(f"measure = {angle.measure:.2f} rad", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(angle, label)</span>
+<span class="sd">                   self.add(angle)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           angle = GeoAngle(Line(ORIGIN, RIGHT * 2), Line(ORIGIN, UP * 2))</span>
+<span class="sd">           print(f"{angle.measure:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_value</span><span class="p">())</span>
 
@@ -4785,8 +5001,12 @@
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   angle = GeoAngle(Line(ORIGIN, RIGHT * 2), Line(ORIGIN, UP * 2), color=BLUE)</span>
 <span class="sd">                   angle.scale(5.0)</span>
-<span class="sd">                   label = Text(f"supplement = {angle.supplement:.2f} rad", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(angle, label)</span>
+<span class="sd">                   self.add(angle)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           angle = GeoAngle(Line(ORIGIN, RIGHT * 2), Line(ORIGIN, UP * 2))</span>
+<span class="sd">           print(f"{angle.supplement:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">measure</span>
 
@@ -4810,8 +5030,12 @@
 <span class="sd">               def construct(self):</span>
 <span class="sd">                   angle = GeoAngle(Line(ORIGIN, RIGHT * 2), Line(ORIGIN, UP * 2), color=BLUE)</span>
 <span class="sd">                   angle.scale(5.0)</span>
-<span class="sd">                   label = Text(f"complement = {angle.complement:.2f} rad", font_size=28, font="DejaVu Sans Mono").to_edge(DOWN, buff=0.4)</span>
-<span class="sd">                   self.add(angle, label)</span>
+<span class="sd">                   self.add(angle)</span>
+
+<span class="sd">        .. nbcell::</span>
+
+<span class="sd">           angle = GeoAngle(Line(ORIGIN, RIGHT * 2), Line(ORIGIN, UP * 2))</span>
+<span class="sd">           print(f"{angle.complement:.3f}")</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">2.0</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">measure</span></div>
 

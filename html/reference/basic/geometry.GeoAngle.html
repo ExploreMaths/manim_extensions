@@ -1524,7 +1524,7 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section id="geoangle">
+          <style>div.nbinput.container div.prompt,div.nboutput.container div.prompt{width:8ch}div.nbcell-files.container{padding-left:8ch}</style><section id="geoangle">
 <h1>GeoAngle<a class="headerlink" href="#geoangle" title="Link to this heading">¶</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoAngle">
@@ -1559,7 +1559,7 @@
 <p class="rubric">Examples</p>
 <div id="geoanglemeasurescene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoAngleMeasureScene <a class="headerlink" href="#geoanglemeasurescene">¶</a></p><img alt="../../_images/GeoAngleMeasureScene-3ac21906.png" class="align-center" src="../../_images/GeoAngleMeasureScene-3ac21906.png" />
+<p class="admonition-title">Example: GeoAngleMeasureScene <a class="headerlink" href="#geoanglemeasurescene">¶</a></p><img alt="../../_images/GeoAngleMeasureScene-0bcce818.png" class="align-center" src="../../_images/GeoAngleMeasureScene-0bcce818.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoAngle</span>
 
@@ -1567,11 +1567,29 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">angle</span> <span class="o">=</span> <span class="n">GeoAngle</span><span class="p">(</span><span class="n">Line</span><span class="p">(</span><span class="n">ORIGIN</span><span class="p">,</span> <span class="n">RIGHT</span> <span class="o">*</span> <span class="mi">2</span><span class="p">),</span> <span class="n">Line</span><span class="p">(</span><span class="n">ORIGIN</span><span class="p">,</span> <span class="n">UP</span> <span class="o">*</span> <span class="mi">2</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
         <span class="n">angle</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">5.0</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"measure = </span><span class="si">{</span><span class="n">angle</span><span class="o">.</span><span class="n">measure</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> rad"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">angle</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [1]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">angle</span> <span class="o">=</span> <span class="n">GeoAngle</span><span class="p">(</span><span class="n">Line</span><span class="p">(</span><span class="n">ORIGIN</span><span class="p">,</span> <span class="n">RIGHT</span> <span class="o">*</span> <span class="mi">2</span><span class="p">),</span> <span class="n">Line</span><span class="p">(</span><span class="n">ORIGIN</span><span class="p">,</span> <span class="n">UP</span> <span class="o">*</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">angle</span><span class="o">.</span><span class="n">measure</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[1]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>1.571
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoAngle.supplement">
@@ -1585,7 +1603,7 @@
 <p class="rubric">Examples</p>
 <div id="geoanglesupplementscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoAngleSupplementScene <a class="headerlink" href="#geoanglesupplementscene">¶</a></p><img alt="../../_images/GeoAngleSupplementScene-3dc42773.png" class="align-center" src="../../_images/GeoAngleSupplementScene-3dc42773.png" />
+<p class="admonition-title">Example: GeoAngleSupplementScene <a class="headerlink" href="#geoanglesupplementscene">¶</a></p><img alt="../../_images/GeoAngleSupplementScene-d9fd036e.png" class="align-center" src="../../_images/GeoAngleSupplementScene-d9fd036e.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoAngle</span>
 
@@ -1593,11 +1611,29 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">angle</span> <span class="o">=</span> <span class="n">GeoAngle</span><span class="p">(</span><span class="n">Line</span><span class="p">(</span><span class="n">ORIGIN</span><span class="p">,</span> <span class="n">RIGHT</span> <span class="o">*</span> <span class="mi">2</span><span class="p">),</span> <span class="n">Line</span><span class="p">(</span><span class="n">ORIGIN</span><span class="p">,</span> <span class="n">UP</span> <span class="o">*</span> <span class="mi">2</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
         <span class="n">angle</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">5.0</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"supplement = </span><span class="si">{</span><span class="n">angle</span><span class="o">.</span><span class="n">supplement</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> rad"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">angle</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [2]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">angle</span> <span class="o">=</span> <span class="n">GeoAngle</span><span class="p">(</span><span class="n">Line</span><span class="p">(</span><span class="n">ORIGIN</span><span class="p">,</span> <span class="n">RIGHT</span> <span class="o">*</span> <span class="mi">2</span><span class="p">),</span> <span class="n">Line</span><span class="p">(</span><span class="n">ORIGIN</span><span class="p">,</span> <span class="n">UP</span> <span class="o">*</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">angle</span><span class="o">.</span><span class="n">supplement</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[2]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>1.571
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="manim_extensions.geometry.GeoAngle.complement">
@@ -1611,7 +1647,7 @@
 <p class="rubric">Examples</p>
 <div id="geoanglecomplementscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: GeoAngleComplementScene <a class="headerlink" href="#geoanglecomplementscene">¶</a></p><img alt="../../_images/GeoAngleComplementScene-56378a4b.png" class="align-center" src="../../_images/GeoAngleComplementScene-56378a4b.png" />
+<p class="admonition-title">Example: GeoAngleComplementScene <a class="headerlink" href="#geoanglecomplementscene">¶</a></p><img alt="../../_images/GeoAngleComplementScene-88511516.png" class="align-center" src="../../_images/GeoAngleComplementScene-88511516.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoAngle</span>
 
@@ -1619,11 +1655,29 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">angle</span> <span class="o">=</span> <span class="n">GeoAngle</span><span class="p">(</span><span class="n">Line</span><span class="p">(</span><span class="n">ORIGIN</span><span class="p">,</span> <span class="n">RIGHT</span> <span class="o">*</span> <span class="mi">2</span><span class="p">),</span> <span class="n">Line</span><span class="p">(</span><span class="n">ORIGIN</span><span class="p">,</span> <span class="n">UP</span> <span class="o">*</span> <span class="mi">2</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
         <span class="n">angle</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">5.0</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"complement = </span><span class="si">{</span><span class="n">angle</span><span class="o">.</span><span class="n">complement</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> rad"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"DejaVu Sans Mono"</span><span class="p">)</span><span class="o">.</span><span class="n">to_edge</span><span class="p">(</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">angle</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
 </pre></div>
 </div>
-</div></dd></dl>
+</div><div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>In [3]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">angle</span> <span class="o">=</span> <span class="n">GeoAngle</span><span class="p">(</span><span class="n">Line</span><span class="p">(</span><span class="n">ORIGIN</span><span class="p">,</span> <span class="n">RIGHT</span> <span class="o">*</span> <span class="mi">2</span><span class="p">),</span> <span class="n">Line</span><span class="p">(</span><span class="n">ORIGIN</span><span class="p">,</span> <span class="n">UP</span> <span class="o">*</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">angle</span><span class="o">.</span><span class="n">complement</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Out[3]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>0.000
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 </dd></dl>
 
