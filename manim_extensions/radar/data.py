@@ -143,8 +143,7 @@ class RadarData:
 
         Returns
         -------
-            ``max_value`` when supplied, otherwise the ceiling of the largest
-            value with a floor of one.
+            ``max_value`` when supplied, else the largest value, floored at one.
         """
 
         if self.max_value is not None:

@@ -285,8 +285,7 @@ class LayoutConfig:
 
         Returns
         -------
-            A mapping with ``direction``, ``node_spacing`` and
-            ``level_spacing``.
+            A mapping holding ``direction``, ``node_spacing`` and ``level_spacing``.
         """
         return {
             "direction": self.layout_direction,

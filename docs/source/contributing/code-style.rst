@@ -308,6 +308,11 @@ Raw docstrings for example code
 
 If a docstring embeds example code whose string literals contain ``\n`` escapes (e.g. MOL/SDF file blocks), the docstring **must** use an ``r"""`` raw prefix. Without it, Python interprets the escapes and Sphinx renders mangled, unrunnable code.
 
+Property ``Returns`` descriptions stay on one line
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The ``Returns`` description of a ``@property`` must fit on a **single line**. Napoleon splits a nameless Returns section into one entry per line for properties, so a wrapped description renders as a bullet list of fragments (``... opposite vertices A, B and`` / ``C.``) instead of one sentence. Shorten the wording rather than wrapping it. Plain methods may wrap; ``workflow/validate_doc_sections.py`` rejects only the property case (``WRAPPED_PROPERTY_RETURNS``).
+
 Interactive examples use ``.. nbcell::``, not doctest prompts
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

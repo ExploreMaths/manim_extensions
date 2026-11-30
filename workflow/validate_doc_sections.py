@@ -1002,6 +1002,33 @@ def check_return_literals(doc, qualname, lineno, returns_none, violations):
                     return
 
 
+def check_property_return_wrap(doc, qualname, lineno, node, violations):
+    """A ``@property`` Returns description must stay on a single line.
+
+    Napoleon splits the body of a nameless Returns section into one entry
+    per line when the documented object is a property, so a wrapped
+    description renders as a bullet list of fragments (``... vertices A,
+    B and`` / ``C.``) instead of one sentence.  Keep it on one line, or
+    shorten the wording.
+    """
+    if "property" not in {
+        ast.unparse(dec).rsplit(".", 1)[-1] for dec in node.decorator_list
+    }:
+        return
+    body = [text for text, _indent, _item_indent in _section_body(doc, "Returns")]
+    if len(body) > 1:
+        violations.append(
+            {
+                "line": lineno,
+                "qualname": qualname,
+                "type": "WRAPPED_PROPERTY_RETURNS",
+                "message": "property Returns description wraps over "
+                f"{len(body)} lines; napoleon turns each line into a "
+                "separate bullet, so keep it on one line",
+            }
+        )
+
+
 def check_return_type_lines(doc, qualname, lineno, violations):
     """Returns/Yields entries must not hand-write a type line.
 
@@ -1603,6 +1630,7 @@ def check_file(filepath: Path) -> list:
         check_section_spacing(doc, qualname, node.lineno, violations)
         check_no_manual_types(doc, qualname, node.lineno, violations)
         check_return_type_lines(doc, qualname, node.lineno, violations)
+        check_property_return_wrap(doc, qualname, node.lineno, node, violations)
         check_return_literals(
             doc, qualname, node.lineno, annotation_is_none(node.returns), violations
         )

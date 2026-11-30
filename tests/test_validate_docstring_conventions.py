@@ -90,3 +90,70 @@ def test_precise_return_annotations_pass(tmp_path: Path, monkeypatch) -> None:
     )
     monkeypatch.setattr(returns, "PACKAGE", tmp_path)
     assert returns.main() == 0
+
+
+def _property_node(source: str):
+    import ast
+
+    return ast.parse(source).body[0].body[0]
+
+
+def test_wrapped_property_returns_is_rejected() -> None:
+    """A property Returns description split over two lines is rejected."""
+    node = _property_node(
+        "class Demo:\n"
+        "    @property\n"
+        "    def value(self) -> float:\n"
+        '        """Return the value.\n'
+        "\n"
+        "        Returns\n"
+        "        -------\n"
+        "            The value, clamped to zero when the input is\n"
+        "            negative.\n"
+        '        """\n'
+        "        return 0.0\n"
+    )
+    doc = __import__("ast").get_docstring(node) or ""
+    violations: list = []
+    sections.check_property_return_wrap(doc, "Demo.value", 3, node, violations)
+    assert [v["type"] for v in violations] == ["WRAPPED_PROPERTY_RETURNS"]
+
+
+def test_single_line_property_returns_passes() -> None:
+    """A one-line property Returns description is accepted."""
+    node = _property_node(
+        "class Demo:\n"
+        "    @property\n"
+        "    def value(self) -> float:\n"
+        '        """Return the value.\n'
+        "\n"
+        "        Returns\n"
+        "        -------\n"
+        "            The value, clamped at zero.\n"
+        '        """\n'
+        "        return 0.0\n"
+    )
+    doc = __import__("ast").get_docstring(node) or ""
+    violations: list = []
+    sections.check_property_return_wrap(doc, "Demo.value", 3, node, violations)
+    assert violations == []
+
+
+def test_method_returns_may_wrap() -> None:
+    """A wrapped Returns is allowed on a plain method, not a property."""
+    node = _property_node(
+        "class Demo:\n"
+        "    def compute(self) -> float:\n"
+        '        """Return the value.\n'
+        "\n"
+        "        Returns\n"
+        "        -------\n"
+        "            The value, clamped to zero when the input is\n"
+        "            negative.\n"
+        '        """\n'
+        "        return 0.0\n"
+    )
+    doc = __import__("ast").get_docstring(node) or ""
+    violations: list = []
+    sections.check_property_return_wrap(doc, "Demo.compute", 3, node, violations)
+    assert violations == []
