@@ -52,6 +52,7 @@ Outputs a structured JSON report (``_refs_report.json``) consumable by
 
 import ast
 import importlib
+import importlib.util
 import json
 import re
 import sys
@@ -300,20 +301,34 @@ def build_name_maps():
 # ---------------------------------------------------------------------------
 
 
+def _module_spec(name: str):
+    """Return the module spec for ``name`` without importing it, or ``None``."""
+    try:
+        return importlib.util.find_spec(name)
+    except (ImportError, ModuleNotFoundError, ValueError):
+        return None
+
+
 def validate_reference(target: str) -> tuple[bool, str]:
     """Try to import / walk the target. Returns ``(ok, message)``.
 
-    Only flags references whose *module* cannot be imported or whose
-    *class* (first non-module segment after the module) cannot be found.
-    Deep attribute chains are skipped because manim / manim_extensions
-    use lazy-loading descriptors that make ``getattr`` unreliable.
+    Only flags references whose *module* does not exist or whose *class*
+    (first non-module segment after the module) cannot be found.  Deep
+    attribute chains are skipped because manim / manim_extensions use
+    lazy-loading descriptors that make ``getattr`` unreliable.
 
-    The longest importable module prefix is authoritative: if it does not
-    expose the next name, the reference is broken.  Shortening the prefix
-    further would resolve the *parent* module instead and silently accept
-    targets that moved to another module, e.g.
+    The longest module prefix is authoritative: if it does not expose the
+    next name, the reference is broken.  Shortening the prefix further
+    would resolve the *parent* module instead and silently accept targets
+    that moved to another module, e.g.
     ``~manim_extensions.mobjects.PerpendicularLine`` matching
     ``manim_extensions`` merely because it has a ``mobjects`` attribute.
+
+    A module is located with ``importlib.util.find_spec`` so that one
+    which exists on disk but cannot be imported -- e.g.
+    ``machine_learning/utils/testing/doc_directive.py``, which needs
+    ``sphinx`` and is scanned in environments without the docs extra --
+    still counts as existing; only an import that succeeds is walked.
     """
     if not target.startswith("~"):
         return True, "skipped (relative or short)"
@@ -333,17 +348,19 @@ def validate_reference(target: str) -> tuple[bool, str]:
         mod_candidate = ".".join(parts[:i])
         rest = parts[i:] if i < len(parts) else []
 
-        try:
-            mod = importlib.import_module(mod_candidate)
-        except (ImportError, ModuleNotFoundError) as e:
-            last_error = str(e)
+        if _module_spec(mod_candidate) is None:
+            last_error = f"no module named '{mod_candidate}'"
             continue
 
         if not rest:
             return True, f"module {mod_candidate}"
 
-        # Longest importable module wins: the first remaining name must
-        # be exposed by it, otherwise the target moved or was renamed.
+        try:
+            mod = importlib.import_module(mod_candidate)
+        except (ImportError, ModuleNotFoundError) as e:
+            return True, f"module {mod_candidate} not imported: {e}"
+
+        # The module exists and imported: it must expose the next name.
         first = rest[0]
         if hasattr(mod, first):
             return True, f"class {fqn}"
