@@ -25,8 +25,8 @@ Additional mobjects and helpers built directly on top of Manim:
 * :class:`~manim_extensions.mobjects.LabelDot` – a dot paired with a
   formula label.
 * :class:`~manim_extensions.mobjects.ExtendedLine`,
-  :class:`~manim_extensions.mobjects.PerpendicularLine`,
-  :class:`~manim_extensions.mobjects.PerpendicularSign` – construction-style
+  :class:`~manim_extensions.geometry.PerpendicularLine`,
+  :class:`~manim_extensions.geometry.PerpendicularSign` – construction-style
   line helpers.
 * :class:`~manim_extensions.mobjects.FileTree` – ASCII file-tree rendering
   from a nested dictionary.

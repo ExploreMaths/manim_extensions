@@ -307,6 +307,13 @@ def validate_reference(target: str) -> tuple[bool, str]:
     *class* (first non-module segment after the module) cannot be found.
     Deep attribute chains are skipped because manim / manim_extensions
     use lazy-loading descriptors that make ``getattr`` unreliable.
+
+    The longest importable module prefix is authoritative: if it does not
+    expose the next name, the reference is broken.  Shortening the prefix
+    further would resolve the *parent* module instead and silently accept
+    targets that moved to another module, e.g.
+    ``~manim_extensions.mobjects.PerpendicularLine`` matching
+    ``manim_extensions`` merely because it has a ``mobjects`` attribute.
     """
     if not target.startswith("~"):
         return True, "skipped (relative or short)"
@@ -335,17 +342,13 @@ def validate_reference(target: str) -> tuple[bool, str]:
         if not rest:
             return True, f"module {mod_candidate}"
 
-        # Module loaded; verify that the first remaining name exists
-        # (it should be a class / top-level object).
+        # Longest importable module wins: the first remaining name must
+        # be exposed by it, otherwise the target moved or was renamed.
         first = rest[0]
         if hasattr(mod, first):
             return True, f"class {fqn}"
 
-        # Module imported but does not expose ``first``.  This target
-        # may be broken; keep track of the error but try shorter module
-        # prefixes (handles the case where the "real" module is deeper).
-        last_error = f"'{first}' not found in module '{mod_candidate}'"
-        # Don't break: fall through to try a shorter module prefix.
+        return False, f"cannot resolve: '{first}' not found in module '{mod_candidate}'"
 
     return False, f"cannot resolve: {last_error}"
 

@@ -22,7 +22,7 @@ from .layout import Layout
 
 
 class _CatalogInput(Protocol):
-    """Raw tree node consumed by :class:`~manim_extensions.mindmap.nodes.node.CatalogNode`."""
+    """Raw tree node consumed by :class:`~manim_extensions.mindmap.algorithms.alg_catalog.CatalogNode`."""
 
     x: float
     y: float
