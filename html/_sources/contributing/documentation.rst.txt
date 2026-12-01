@@ -250,6 +250,18 @@ Docstrings and ``.rst`` files use Sphinx cross-reference roles to link to other 
 Short targets such as ``__mob_index`` or the short name ``scale`` are best
 avoided (``validate_refs.py`` flags them).
 
+* **Point the role at the module that defines the object.** ``validate_refs.py``
+  imports the longest importable module prefix and then requires the next name
+  to exist there, so a class that moved to another module fails the check
+  instead of rendering as an unlinked code span in the published docs. Given
+  :class:`~manim_extensions.geometry.PerpendicularLine` in
+  :mod:`~manim_extensions.geometry`, write
+  :class:`~manim_extensions.geometry.PerpendicularLine`, not
+  ``~manim_extensions.mobjects.PerpendicularLine``. The one exception is
+  history: an entry in ``changelog.rst`` that names a class which no longer
+  exists anywhere should keep the old name as inline code rather than as a
+  role, because the entry describes the past, not the current API.
+
 * **Module names in prose are cross-references.** Write
   :mod:`~manim_extensions.chemistry` rather than ``chemistry``; an explicit
   role keeps the link independent of the auto-linker's ambiguity rules. The

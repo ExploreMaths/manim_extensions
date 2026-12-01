@@ -821,7 +821,7 @@ Fixed (12)
   submodules.
 * Fixed machine-learning empty-animation groups being unplayable on
   manim >= 0.21, and the pymunk 7 collision-API /
-  :class:`~manim_extensions.economics.base.ADASDiagram` ``numbered_eq``
+  :class:`~manim_extensions.economics.ad_as.ADASDiagram` ``numbered_eq``
   regressions.
 * Fixed :class:`~manim_extensions.rubikscube.cube_animations.CubeMove` face turns being strictly linear: manim 0.21
   expects subclasses to apply ``rate_func`` themselves, so the rotation
@@ -929,7 +929,7 @@ Removed (2)
 Fixed (21)
 ~~~~~~~~~~
 
-* Fixed :class:`~manim_extensions.automata.mobjects.manim_transition.ManimTransitionDocExample` displaying a full DFA
+* Fixed ``ManimTransitionDocExample`` displaying a full DFA
   instead of demonstrating a single transition.
 * Fixed ``KeyError: 'pop'`` and ``KeyError: 'push'`` in
   :class:`~manim_extensions.automata.mobjects.manim_pushdown_automaton.ManimPushDownAutomaton`
@@ -951,7 +951,7 @@ Fixed (21)
 * Fixed Example Gallery frame overflow and centering for multiple examples
   (``CircuitExample``, ``GearboxExample``, ``NeuralNetworkExample``, etc.)
   by adjusting scales, shifts, and using ``scale_to_fit_width()``.
-* Removed gray text / titles from :class:`~manim_extensions.compass.scene.compass_scene.CompassExample`
+* Removed gray text / titles from ``CompassExample``
   and ensured all geometry elements are centered.
 * Fixed ``check_redundant_imports.py`` false positives: no longer flags
   explicitly-imported names (e.g. ConvertToOpenGL) when ``from manim import *``
@@ -984,10 +984,10 @@ Fixed (21)
   :class:`~manim_extensions.automata.mobjects.manim_turing_machine.ManimTuringMachine`,
   :class:`~manim_extensions.automata.mobjects.manim_state.ManimState`,
   :class:`~manim_extensions.automata.mobjects.manim_transition.ManimTransition`,
-  :class:`~manim_extensions.automata.mobjects.manim_pushdown_automaton_transition.ManimPushDownAutomatonTransition`,
+  :class:`~manim_extensions.automata.mobjects.manim_transition.ManimPushDownAutomatonTransition`,
   :class:`~manim_extensions.automata.mobjects.manim_automaton_input.ManimAutomataInput`,
   :class:`~manim_extensions.automata.mobjects.manim_automaton_input.Token`, and
-  :class:`~manim_extensions.automata.mobjects.pushdown_automaton_rule.PushDownAutomatonRule`
+  :class:`~manim_extensions.automata.mobjects.manim_pushdown_automaton.PushDownAutomatonRule`
   to ``__all__`` so they are importable via ``from manim_extensions.automata import ...``.
 * Fixed Sphinx "Title underline too short" warnings in
   ``docs/source/reference/automata/mobjects.rst`` by extending underlines

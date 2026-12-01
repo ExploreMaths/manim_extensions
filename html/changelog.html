@@ -2349,7 +2349,7 @@ module — both broke <code class="docutils literal notranslate"><span class="pr
 submodules.</p></li>
 <li><p>Fixed machine-learning empty-animation groups being unplayable on
 manim &gt;= 0.21, and the pymunk 7 collision-API /
-<code class="xref py py-class docutils literal notranslate"><span class="pre">ADASDiagram</span></code> <code class="docutils literal notranslate"><span class="pre">numbered_eq</span></code>
+<a class="reference internal" href="reference/economics/ad_as.ADASDiagram.html#manim_extensions.economics.ad_as.ADASDiagram" title="manim_extensions.economics.ad_as.ADASDiagram"><code class="xref py py-class docutils literal notranslate"><span class="pre">ADASDiagram</span></code></a> <code class="docutils literal notranslate"><span class="pre">numbered_eq</span></code>
 regressions.</p></li>
 <li><p>Fixed <a class="reference internal" href="reference/rubikscube/cube_animations.CubeMove.html#manim_extensions.rubikscube.cube_animations.CubeMove" title="manim_extensions.rubikscube.cube_animations.CubeMove"><code class="xref py py-class docutils literal notranslate"><span class="pre">CubeMove</span></code></a> face turns being strictly linear: manim 0.21
 expects subclasses to apply <code class="docutils literal notranslate"><span class="pre">rate_func</span></code> themselves, so the rotation
@@ -2461,7 +2461,7 @@ from the <a class="reference internal" href="reference/algorithm/index.html#modu
 <section id="id1">
 <h3>Fixed (21)<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>Fixed <code class="xref py py-class docutils literal notranslate"><span class="pre">ManimTransitionDocExample</span></code> displaying a full DFA
+<li><p>Fixed <code class="docutils literal notranslate"><span class="pre">ManimTransitionDocExample</span></code> displaying a full DFA
 instead of demonstrating a single transition.</p></li>
 <li><p>Fixed <code class="docutils literal notranslate"><span class="pre">KeyError:</span> <span class="pre">'pop'</span></code> and <code class="docutils literal notranslate"><span class="pre">KeyError:</span> <span class="pre">'push'</span></code> in
 <a class="reference internal" href="reference/automata/mobjects/manim_pushdown_automaton.ManimPushDownAutomaton.html#manim_extensions.automata.mobjects.manim_pushdown_automaton.ManimPushDownAutomaton" title="manim_extensions.automata.mobjects.manim_pushdown_automaton.ManimPushDownAutomaton"><code class="xref py py-class docutils literal notranslate"><span class="pre">ManimPushDownAutomaton</span></code></a>
@@ -2483,7 +2483,7 @@ concentric circles by adding a <code class="docutils literal notranslate"><span 
 <li><p>Fixed Example Gallery frame overflow and centering for multiple examples
 (<code class="docutils literal notranslate"><span class="pre">CircuitExample</span></code>, <code class="docutils literal notranslate"><span class="pre">GearboxExample</span></code>, <code class="docutils literal notranslate"><span class="pre">NeuralNetworkExample</span></code>, etc.)
 by adjusting scales, shifts, and using <code class="docutils literal notranslate"><span class="pre">scale_to_fit_width()</span></code>.</p></li>
-<li><p>Removed gray text / titles from <code class="xref py py-class docutils literal notranslate"><span class="pre">CompassExample</span></code>
+<li><p>Removed gray text / titles from <code class="docutils literal notranslate"><span class="pre">CompassExample</span></code>
 and ensured all geometry elements are centered.</p></li>
 <li><p>Fixed <code class="docutils literal notranslate"><span class="pre">check_redundant_imports.py</span></code> false positives: no longer flags
 explicitly-imported names (e.g. ConvertToOpenGL) when <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">manim</span> <span class="pre">import</span> <span class="pre">*</span></code>
@@ -2516,10 +2516,10 @@ injected by the <code class="docutils literal notranslate"><span class="pre">inh
 <a class="reference internal" href="reference/automata/mobjects/manim_turing_machine.ManimTuringMachine.html#manim_extensions.automata.mobjects.manim_turing_machine.ManimTuringMachine" title="manim_extensions.automata.mobjects.manim_turing_machine.ManimTuringMachine"><code class="xref py py-class docutils literal notranslate"><span class="pre">ManimTuringMachine</span></code></a>,
 <a class="reference internal" href="reference/automata/mobjects/manim_state.ManimState.html#manim_extensions.automata.mobjects.manim_state.ManimState" title="manim_extensions.automata.mobjects.manim_state.ManimState"><code class="xref py py-class docutils literal notranslate"><span class="pre">ManimState</span></code></a>,
 <a class="reference internal" href="reference/automata/mobjects/manim_transition.ManimTransition.html#manim_extensions.automata.mobjects.manim_transition.ManimTransition" title="manim_extensions.automata.mobjects.manim_transition.ManimTransition"><code class="xref py py-class docutils literal notranslate"><span class="pre">ManimTransition</span></code></a>,
-<code class="xref py py-class docutils literal notranslate"><span class="pre">ManimPushDownAutomatonTransition</span></code>,
+<a class="reference internal" href="reference/automata/mobjects/manim_transition.ManimPushDownAutomatonTransition.html#manim_extensions.automata.mobjects.manim_transition.ManimPushDownAutomatonTransition" title="manim_extensions.automata.mobjects.manim_transition.ManimPushDownAutomatonTransition"><code class="xref py py-class docutils literal notranslate"><span class="pre">ManimPushDownAutomatonTransition</span></code></a>,
 <a class="reference internal" href="reference/automata/mobjects/manim_automaton_input.ManimAutomataInput.html#manim_extensions.automata.mobjects.manim_automaton_input.ManimAutomataInput" title="manim_extensions.automata.mobjects.manim_automaton_input.ManimAutomataInput"><code class="xref py py-class docutils literal notranslate"><span class="pre">ManimAutomataInput</span></code></a>,
 <a class="reference internal" href="reference/automata/mobjects/manim_automaton_input.Token.html#manim_extensions.automata.mobjects.manim_automaton_input.Token" title="manim_extensions.automata.mobjects.manim_automaton_input.Token"><code class="xref py py-class docutils literal notranslate"><span class="pre">Token</span></code></a>, and
-<code class="xref py py-class docutils literal notranslate"><span class="pre">PushDownAutomatonRule</span></code>
+<a class="reference internal" href="reference/automata/mobjects/manim_pushdown_automaton.PushDownAutomatonRule.html#manim_extensions.automata.mobjects.manim_pushdown_automaton.PushDownAutomatonRule" title="manim_extensions.automata.mobjects.manim_pushdown_automaton.PushDownAutomatonRule"><code class="xref py py-class docutils literal notranslate"><span class="pre">PushDownAutomatonRule</span></code></a>
 to <code class="docutils literal notranslate"><span class="pre">__all__</span></code> so they are importable via <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">manim_extensions.automata</span> <span class="pre">import</span> <span class="pre">...</span></code>.</p></li>
 <li><p>Fixed Sphinx “Title underline too short” warnings in
 <code class="docutils literal notranslate"><span class="pre">docs/source/reference/automata/mobjects.rst</span></code> by extending underlines

@@ -1754,6 +1754,17 @@ directive/class match in CI (<code class="docutils literal notranslate"><span cl
 <p>Short targets such as <code class="docutils literal notranslate"><span class="pre">__mob_index</span></code> or the short name <code class="docutils literal notranslate"><span class="pre">scale</span></code> are best
 avoided (<code class="docutils literal notranslate"><span class="pre">validate_refs.py</span></code> flags them).</p>
 <ul>
+<li><p><strong>Point the role at the module that defines the object.</strong> <code class="docutils literal notranslate"><span class="pre">validate_refs.py</span></code>
+imports the longest importable module prefix and then requires the next name
+to exist there, so a class that moved to another module fails the check
+instead of rendering as an unlinked code span in the published docs. Given
+<a class="reference internal" href="../reference/basic/geometry.PerpendicularLine.html#manim_extensions.geometry.PerpendicularLine" title="manim_extensions.geometry.PerpendicularLine"><code class="xref py py-class docutils literal notranslate"><span class="pre">PerpendicularLine</span></code></a> in
+<a class="reference internal" href="../reference/basic/geometry.html#module-manim_extensions.geometry" title="manim_extensions.geometry"><code class="xref py py-mod docutils literal notranslate"><span class="pre">geometry</span></code></a>, write
+<a class="reference internal" href="../reference/basic/geometry.PerpendicularLine.html#manim_extensions.geometry.PerpendicularLine" title="manim_extensions.geometry.PerpendicularLine"><code class="xref py py-class docutils literal notranslate"><span class="pre">PerpendicularLine</span></code></a>, not
+<code class="docutils literal notranslate"><span class="pre">~manim_extensions.mobjects.PerpendicularLine</span></code>. The one exception is
+history: an entry in <code class="docutils literal notranslate"><span class="pre">changelog.rst</span></code> that names a class which no longer
+exists anywhere should keep the old name as inline code rather than as a
+role, because the entry describes the past, not the current API.</p></li>
 <li><p><strong>Module names in prose are cross-references.</strong> Write
 <a class="reference internal" href="../reference/chemistry/index.html#module-manim_extensions.chemistry" title="manim_extensions.chemistry"><code class="xref py py-mod docutils literal notranslate"><span class="pre">chemistry</span></code></a> rather than <code class="docutils literal notranslate"><span class="pre">chemistry</span></code>; an explicit
 role keeps the link independent of the auto-linker’s ambiguity rules. The
