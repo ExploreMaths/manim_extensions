@@ -6,6 +6,12 @@
 import sys
 from pathlib import Path
 
+import pytest
+
+# ``validate_rst`` parses with docutils, which only the docs/static jobs
+# install; skip the module where the optional dependency is absent.
+pytest.importorskip("docutils")
+
 WORKFLOW = Path(__file__).resolve().parents[1] / "workflow"
 sys.path.insert(0, str(WORKFLOW))
 
