@@ -7,7 +7,9 @@ Rules enforced here:
 
 * an extra that names a module must declare at least one dependency;
 * ``all`` must reference every module extra, and no unknown extra;
-* ``all`` itself must not be empty.
+* ``all`` itself must not be empty;
+* the installation page documents every module extra, and documents no
+  extra that ``pyproject.toml`` does not define.
 
 An empty extra can never gain dependencies without changing the module's
 install contract, so it is permanent metadata noise.  Adding a dependency
@@ -23,9 +25,11 @@ import tomllib
 from _context import DISTRIBUTION, ROOT
 
 PYPROJECT = ROOT / "pyproject.toml"
+INSTALL_PAGE = ROOT / "docs" / "source" / "installation" / "index.rst"
 TOOLING_EXTRAS = {"dev", "docs", "all"}
 
 SELF_REFERENCE = re.compile(rf"^{re.escape(DISTRIBUTION)}\[([^\]]+)\]$")
+DOCUMENTED_EXTRA = re.compile(rf"{re.escape(DISTRIBUTION)}\[([^\]]+)\]")
 
 
 def load_extras() -> dict[str, list[str]]:
@@ -42,6 +46,57 @@ def all_references(value: list[str]) -> set[str]:
         if match:
             return {name.strip() for name in match.group(1).split(",") if name.strip()}
     return set()
+
+
+def documented_extras(path: Path = INSTALL_PAGE) -> set[str]:
+    """Return the extras named by ``pip install ...`` lines in the docs.
+
+    Parameters
+    ----------
+    path : Path
+        The installation page to scan.
+
+    Returns
+    -------
+    set of str
+        Every extra mentioned as ``manim_extensions[extra]`` or in a
+        comma-separated list such as ``[automata,code_blocks]``.
+    """
+    found: set[str] = set()
+    for match in DOCUMENTED_EXTRA.finditer(path.read_text(encoding="utf-8")):
+        for name in match.group(1).split(","):
+            name = name.strip()
+            # ``manim_extensions[...]`` in prose is a placeholder, not an extra.
+            if re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", name):
+                found.add(name)
+    return found
+
+
+def docs_sync_issues(extras: dict[str, list[str]], documented: set[str]) -> list[str]:
+    """Compare the extras in ``pyproject.toml`` with the installation page.
+
+    Parameters
+    ----------
+    extras : dict of str to list of str
+        ``project.optional-dependencies``.
+    documented : set of str
+        Extras named on the installation page.
+
+    Returns
+    -------
+    list of str
+        One message per extra that is missing from either side.
+    """
+    known = set(extras)
+    issues = [
+        f"extra '{name}' is not documented in docs/source/installation/index.rst"
+        for name in sorted(known - documented)
+    ]
+    issues.extend(
+        f"docs/source/installation/index.rst documents unknown extra '{name}'"
+        for name in sorted(documented - known)
+    )
+    return issues
 
 
 def main() -> int:
@@ -63,6 +118,8 @@ def main() -> int:
         issues.append(f"'all' references unknown extras: {', '.join(sorted(unknown))}")
     if not referenced:
         issues.append("'all' does not reference any module extra")
+
+    issues.extend(docs_sync_issues(extras, documented_extras()))
 
     if issues:
         for issue in issues:

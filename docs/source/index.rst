@@ -114,4 +114,4 @@ introduction, or browse the :doc:`examples/index` gallery.
    GitHub Repository <https://github.com/ExploreMaths/manim_extensions>
    PyPI Package <https://pypi.org/project/manim_extensions/>
    Manim Community <https://www.manim.community/>
-  
+

@@ -16,8 +16,9 @@ Install the latest stable release from PyPI:
 
    pip install manim_extensions
 
-The only runtime dependencies are `manim <https://pypi.org/project/manim/>`_
-and `numpy <https://pypi.org/project/numpy/>`_. Module-specific
+Installing the package pulls in `manim <https://pypi.org/project/manim/>`_,
+``numpy``, ``typing_extensions`` and ``Pillow``; nothing else is required.
+Module-specific
 dependencies are optional extras — install everything at once with
 ``pip install manim_extensions[all]`` or pick per-module extras, see
 :doc:`../installation/index`.

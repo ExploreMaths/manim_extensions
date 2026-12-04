@@ -28,7 +28,7 @@ changed.
 RST Formatting
 --------------
 
-RST is used both in ``.rst`` files under ``docs/source/`` and inside Python docstrings. The ``validate_rst.py`` checker enforces two things:
+RST is used both in ``.rst`` files under ``docs/source/`` and inside Python docstrings. The ``validate_rst.py`` checker enforces three things:
 
 Blank lines before block elements
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -46,6 +46,11 @@ Indentation
 * Definition-list descriptions (numpydoc ``name : type`` descriptions): **+4**.
 
 For intentional non-standard layouts (ASCII art, etc.) use either ``:skip-indent:`` as a directive option or a ``.. rst-check: skip-indent`` comment directive immediately before the block.
+
+Trailing whitespace
+~~~~~~~~~~~~~~~~~~~
+
+No line may end in spaces or tabs. Hard line breaks in RST use ``|`` or a backslash, never trailing spaces, so every occurrence is removable; inside an indented block the stray spaces also hide blank lines that are easy to mis-edit.
 
 Manim Examples (``.. manim::``)
 -------------------------------

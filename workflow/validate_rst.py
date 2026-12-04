@@ -491,6 +491,32 @@ def check_indentation(lines: list[str]) -> list[tuple[int, str]]:
     return hits
 
 
+def check_trailing_whitespace(lines: list[str]) -> list[tuple[int, str]]:
+    """Flag lines that end in spaces or tabs.
+
+    Trailing whitespace is invisible in the source and in the rendered
+    page, but it makes diffs noisy and, inside indented code blocks, it
+    hides blank lines that are easy to mis-edit.  Hard line breaks in RST
+    use ``|`` or a backslash, never trailing spaces, so every hit can be
+    removed.
+
+    Parameters
+    ----------
+    lines : list of str
+        The RST source lines.
+
+    Returns
+    -------
+    list of (int, str)
+        ``(0-based line index, message)`` for each violation.
+    """
+    return [
+        (index, "trailing whitespace")
+        for index, line in enumerate(lines)
+        if line != line.rstrip()
+    ]
+
+
 def _docutils_settings():
     """Build docutils settings that never halt and report every level.
 
@@ -785,6 +811,8 @@ def check_rst_file(path: Path) -> list[tuple[str, int, str]]:
         issues.append((rel, idx + 1, msg))
     for idx, msg in check_indentation(lines):
         issues.append((rel, idx + 1, f"indentation: {msg}"))
+    for idx, msg in check_trailing_whitespace(lines):
+        issues.append((rel, idx + 1, msg))
     for line_no, msg in check_docutils(text):
         issues.append((rel, line_no, f"docutils: {msg}"))
     if "reference" in path.parts:
