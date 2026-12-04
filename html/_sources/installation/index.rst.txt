@@ -30,6 +30,7 @@ by default:
    pip install manim_extensions[all]         # every optional dependency
    pip install manim_extensions[automata]    # xmltodict
    pip install manim_extensions[chemistry]   # pandas, xmltodict, requests
+   pip install manim_extensions[code_blocks] # tokenize-all-code
    pip install manim_extensions[dev]         # pytest for running tests
    pip install manim_extensions[docs]        # sphinx + furo for building docs
    pip install manim_extensions[meshes]      # trimesh, moderngl
@@ -46,6 +47,9 @@ names the exact ``pip install manim_extensions[...]`` command.
 Only modules that need additional packages have a same-named extra.
 Modules that work with the base install deliberately have no extra;
 requesting an empty extra would only add permanent metadata noise.
+``workflow/validate_extras.py`` keeps this list and the metadata in
+``pyproject.toml`` in sync in both directions, so a new extra fails CI
+until it is documented here.
 
 Some upstream plugins are vendored instead of installed:
 ``manim-mobject-svg`` ships as :mod:`~manim_extensions.mobject_svg` and

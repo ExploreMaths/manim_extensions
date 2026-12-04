@@ -29,7 +29,7 @@ All header blocks follow this single canonical layout, enforced by
     # SPDX-FileCopyrightText: 2026 ExploreMaths
     # SPDX-License-Identifier: MIT
     # patched: <reason for the local change>
-    
+
     """Module docstring."""
 
 Rules:

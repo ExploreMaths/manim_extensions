@@ -1544,7 +1544,7 @@ changed.</p>
 </section>
 <section id="rst-formatting">
 <h2>RST Formatting<a class="headerlink" href="#rst-formatting" title="Link to this heading">¶</a></h2>
-<p>RST is used both in <code class="docutils literal notranslate"><span class="pre">.rst</span></code> files under <code class="docutils literal notranslate"><span class="pre">docs/source/</span></code> and inside Python docstrings. The <code class="docutils literal notranslate"><span class="pre">validate_rst.py</span></code> checker enforces two things:</p>
+<p>RST is used both in <code class="docutils literal notranslate"><span class="pre">.rst</span></code> files under <code class="docutils literal notranslate"><span class="pre">docs/source/</span></code> and inside Python docstrings. The <code class="docutils literal notranslate"><span class="pre">validate_rst.py</span></code> checker enforces three things:</p>
 <section id="blank-lines-before-block-elements">
 <h3>Blank lines before block elements<a class="headerlink" href="#blank-lines-before-block-elements" title="Link to this heading">¶</a></h3>
 <p>Every block-level element (bullet list, enumeration, directive, line block, field list, transition, table) must be separated from the preceding paragraph by a <strong>blank line</strong>. Without it, docutils silently renders the list as prose.</p>
@@ -1560,6 +1560,10 @@ changed.</p>
 <li><p>Definition-list descriptions (numpydoc <code class="docutils literal notranslate"><span class="pre">name</span> <span class="pre">:</span> <span class="pre">type</span></code> descriptions): <strong>+4</strong>.</p></li>
 </ul>
 <p>For intentional non-standard layouts (ASCII art, etc.) use either <code class="docutils literal notranslate"><span class="pre">:skip-indent:</span></code> as a directive option or a <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">rst-check:</span> <span class="pre">skip-indent</span></code> comment directive immediately before the block.</p>
+</section>
+<section id="trailing-whitespace">
+<h3>Trailing whitespace<a class="headerlink" href="#trailing-whitespace" title="Link to this heading">¶</a></h3>
+<p>No line may end in spaces or tabs. Hard line breaks in RST use <code class="docutils literal notranslate"><span class="pre">|</span></code> or a backslash, never trailing spaces, so every occurrence is removable; inside an indented block the stray spaces also hide blank lines that are easy to mis-edit.</p>
 </section>
 </section>
 <section id="manim-examples-manim">
@@ -1910,6 +1914,7 @@ Arrays of shape (4, 3) hold the control points.
 <li><a class="reference internal" href="#rst-formatting">RST Formatting</a><ul>
 <li><a class="reference internal" href="#blank-lines-before-block-elements">Blank lines before block elements</a></li>
 <li><a class="reference internal" href="#indentation">Indentation</a></li>
+<li><a class="reference internal" href="#trailing-whitespace">Trailing whitespace</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#manim-examples-manim">Manim Examples (<code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">manim::</span></code>)</a><ul>

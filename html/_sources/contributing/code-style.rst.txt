@@ -166,31 +166,31 @@ Spacing is enforced too: a section header must be **separated from the preceding
 
     def scale(self, factor: float, about_point: np.ndarray | None = None) -> "Mobject":
         """Scale the mobject by *factor*.
-    
+
         Parameters
         ----------
         factor
             The scaling factor.
         about_point
             The point to scale about. If ``None``, the origin is used.
-    
+
         Returns
         -------
             The scaled mobject.
-    
+
         Raises
         ------
         ValueError
             If *factor* is zero.
-    
+
         Examples
         --------
         .. manim:: Scale
             :save_last_frame:
-    
+
             from manim import *
 
-   class Scale(Scene):
+            class Scale(Scene):
                 def construct(self):
                     ...
         """
@@ -223,7 +223,7 @@ Constructor parameters are documented in the **class** docstring, **not** in ``_
 
     class Circle(VGroup):
         """A circle mobject.
-    
+
         Parameters
         ----------
         radius
@@ -231,7 +231,7 @@ Constructor parameters are documented in the **class** docstring, **not** in ``_
         color
             The stroke color.
         """
-    
+
         def __init__(self, radius: float = 1.0, color: str = WHITE):
             """Create a circle."""
             ...
@@ -251,7 +251,7 @@ Advisory blocks use admonitions, not sections
 .. code-block:: python
 
     .. note::
-    
+
         The compensation is exact for flat content lying in the plane of the camera.
 
 ``Examples`` must be the last section

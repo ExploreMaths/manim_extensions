@@ -1545,6 +1545,7 @@ by default:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>manim_extensions<span class="o">[</span>all<span class="o">]</span><span class="w">         </span><span class="c1"># every optional dependency</span>
 pip<span class="w"> </span>install<span class="w"> </span>manim_extensions<span class="o">[</span>automata<span class="o">]</span><span class="w">    </span><span class="c1"># xmltodict</span>
 pip<span class="w"> </span>install<span class="w"> </span>manim_extensions<span class="o">[</span>chemistry<span class="o">]</span><span class="w">   </span><span class="c1"># pandas, xmltodict, requests</span>
+pip<span class="w"> </span>install<span class="w"> </span>manim_extensions<span class="o">[</span>code_blocks<span class="o">]</span><span class="w"> </span><span class="c1"># tokenize-all-code</span>
 pip<span class="w"> </span>install<span class="w"> </span>manim_extensions<span class="o">[</span>dev<span class="o">]</span><span class="w">         </span><span class="c1"># pytest for running tests</span>
 pip<span class="w"> </span>install<span class="w"> </span>manim_extensions<span class="o">[</span>docs<span class="o">]</span><span class="w">        </span><span class="c1"># sphinx + furo for building docs</span>
 pip<span class="w"> </span>install<span class="w"> </span>manim_extensions<span class="o">[</span>meshes<span class="o">]</span><span class="w">      </span><span class="c1"># trimesh, moderngl</span>
@@ -1560,7 +1561,10 @@ pip<span class="w"> </span>install<span class="w"> </span>manim_extensions<span 
 names the exact <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">manim_extensions[...]</span></code> command.</p>
 <p>Only modules that need additional packages have a same-named extra.
 Modules that work with the base install deliberately have no extra;
-requesting an empty extra would only add permanent metadata noise.</p>
+requesting an empty extra would only add permanent metadata noise.
+<code class="docutils literal notranslate"><span class="pre">workflow/validate_extras.py</span></code> keeps this list and the metadata in
+<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> in sync in both directions, so a new extra fails CI
+until it is documented here.</p>
 <p>Some upstream plugins are vendored instead of installed:
 <code class="docutils literal notranslate"><span class="pre">manim-mobject-svg</span></code> ships as <a class="reference internal" href="../reference/mobject_svg/index.html#module-manim_extensions.mobject_svg" title="manim_extensions.mobject_svg"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mobject_svg</span></code></a> and
 <code class="docutils literal notranslate"><span class="pre">manim-nerdfont-icons</span></code> as <a class="reference internal" href="../reference/nerdfont/index.html#module-manim_extensions.nerdfont" title="manim_extensions.nerdfont"><code class="xref py py-mod docutils literal notranslate"><span class="pre">nerdfont</span></code></a>. They need
