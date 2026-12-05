@@ -52,10 +52,16 @@ from pathlib import Path
 # lint runs in CI where warnings are noise, so suppress them.
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 
-import docutils.frontend  # noqa: E402
-import docutils.nodes  # noqa: E402
-import docutils.parsers.rst  # noqa: E402
-import docutils.utils  # noqa: E402
+# docutils is a docs-extra dependency, not a runtime one: the indentation
+# and whitespace rules work without it, so the module stays importable in a
+# plain install and only the docutils parse needs the extra.
+try:  # noqa: SIM105
+    import docutils.frontend  # noqa: E402
+    import docutils.nodes  # noqa: E402
+    import docutils.parsers.rst  # noqa: E402
+    import docutils.utils  # noqa: E402
+except ImportError:  # pragma: no cover - exercised without the docs extra
+    docutils = None  # type: ignore[assignment]
 
 from _context import DOCS, ROOT, SRC
 
@@ -496,7 +502,11 @@ def check_indentation(lines: list[str], *, _depth: int = 0) -> list[tuple[int, s
                         f"(expected +{expected_delta}"
                         + (
                             f" or +{CODE_DELTA}"
-                            if not in_code and indent > parent_indent
+                            if (
+                                not in_code
+                                and indent > parent_indent
+                                and stack[-1][4] != "list"
+                            )
                             else ""
                         )
                         + ")",
@@ -659,6 +669,9 @@ def check_docutils(
         is not caused by Sphinx extensions or standalone ``include``
         resolution.
     """
+    if docutils is None:  # pragma: no cover - needs the docs extra
+        return [(1, "docutils is not installed")]
+
     parser = docutils.parsers.rst.Parser()
     doc = docutils.utils.new_document("<rst>", _docutils_settings())
     try:
