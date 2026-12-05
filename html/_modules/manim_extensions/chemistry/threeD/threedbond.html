@@ -1536,6 +1536,7 @@
     <span class="n">RIGHT</span><span class="p">,</span>
     <span class="n">RendererType</span><span class="p">,</span>
     <span class="n">TAU</span><span class="p">,</span>
+    <span class="n">WHITE</span><span class="p">,</span>
     <span class="n">Y_AXIS</span><span class="p">,</span>
     <span class="n">Z_AXIS</span><span class="p">,</span>
     <span class="n">config</span><span class="p">,</span>
@@ -1638,8 +1639,8 @@
             <span class="n">color</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">color</span>
             <span class="n">opacity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">opacity</span>
         <span class="k">elif</span> <span class="n">config</span><span class="o">.</span><span class="n">renderer</span> <span class="o">==</span> <span class="n">RendererType</span><span class="o">.</span><span class="n">CAIRO</span><span class="p">:</span>
-            <span class="n">color</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="n">ManimColor</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"fill_color"</span><span class="p">))</span>
-            <span class="n">opacity</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"fill_opacity"</span><span class="p">))</span>
+            <span class="n">color</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="n">ManimColor</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"fill_color"</span><span class="p">,</span> <span class="n">WHITE</span><span class="p">))</span>
+            <span class="n">opacity</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"fill_opacity"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">base_top</span> <span class="o">=</span> <span class="n">Circle</span><span class="p">(</span>
             <span class="n">radius</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">,</span>
