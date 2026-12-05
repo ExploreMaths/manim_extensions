@@ -54,6 +54,15 @@ jobs:
         run: |
           pip install flake8 pytest-cov -e ".[dev,all]"
 
+      # Only the leg that writes the coverage badge installs the docs extra.
+      # Without it the Sphinx-directive tests are skipped (docutils and
+      # sphinx are docs-only dependencies), so the badge would ignore a
+      # module that the documentation build exercises.
+      - name: Install the documentation extra for the coverage leg
+        if: matrix.python-version == '3.12'
+        run: |
+          pip install -e ".[docs]"
+
       - name: Lint with flake8
         run: |
           flake8 manim_extensions tests --count --select=E9,F63,F7,F82 --show-source --statistics
