@@ -388,8 +388,13 @@ def check_indentation(lines: list[str]) -> list[tuple[int, str]]:
             continue
         # Code-block deeper lines are Python/TeX content — let flake8
         # or ruff handle those, we only enforce the body boundary.
+        # A code snippet whose language is reST (or that holds a docstring
+        # example) may itself contain a directive; that nested sample is
+        # RST and is validated like RST rather than exempted as code.
         if in_code and code_body_indent is not None and indent >= code_body_indent:
-            continue
+            inside_snippet = stack[-1][4] in CODE_SNIPPET_DIRECTIVES
+            if not (inside_snippet and DIRECTIVE_RE.match(stripped)):
+                continue
         if is_option or is_option_value:
             continue
 

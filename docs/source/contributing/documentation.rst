@@ -45,6 +45,13 @@ Indentation
 * List-item continuation: aligned with the text after the marker.
 * Definition-list descriptions (numpydoc ``name : type`` descriptions): **+4**.
 
+A directive shown inside a code sample — a ``.. code-block:: rst`` example, or a
+docstring example that itself contains ``.. manim::`` — is reST too, and its body
+keeps the same deltas: an example that teaches +4 where the rule is +3 is a defect
+even though the page renders. ``validate_rst.py`` therefore checks directive lines
+nested inside code samples instead of exempting the sample as code; the code
+*inside* the sample is still left alone.
+
 For intentional non-standard layouts (ASCII art, etc.) use either ``:skip-indent:`` as a directive option or a ``.. rst-check: skip-indent`` comment directive immediately before the block.
 
 Trailing whitespace

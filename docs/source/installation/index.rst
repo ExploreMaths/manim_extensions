@@ -13,9 +13,12 @@ Install the latest stable release from PyPI:
 
    pip install manim_extensions
 
-This installs Manim Community Edition (>=0.22.1), numpy,
-``typing_extensions`` and Pillow. Everything else ships with manim itself
-or is split into the per-module extras below and lazy-imported on use.
+This installs Manim Community Edition (>=0.22.1) and numpy, together with
+``typing_extensions`` and Pillow. The latter two come with manim as well; they
+are declared here so this package's own floors (``Pillow>=12.2``,
+``typing_extensions>=4.9``) keep applying if manim relaxes its own. Everything
+else ships with manim itself or is split into the per-module extras below and
+lazy-imported on use.
 The ``manim-mobject-svg`` plugin is not installed: its SVG importer is
 vendored as :mod:`~manim_extensions.mobject_svg`.
 

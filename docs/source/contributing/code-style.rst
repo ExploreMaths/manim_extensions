@@ -186,13 +186,13 @@ Spacing is enforced too: a section header must be **separated from the preceding
         Examples
         --------
         .. manim:: Scale
-            :save_last_frame:
+           :save_last_frame:
 
-            from manim import *
+           from manim import *
 
-            class Scale(Scene):
-                def construct(self):
-                    ...
+           class Scale(Scene):
+               def construct(self):
+                   ...
         """
 
 Required sections
@@ -252,7 +252,7 @@ Advisory blocks use admonitions, not sections
 
     .. note::
 
-        The compensation is exact for flat content lying in the plane of the camera.
+       The compensation is exact for flat content lying in the plane of the camera.
 
 ``Examples`` must be the last section
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
