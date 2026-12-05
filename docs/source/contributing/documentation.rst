@@ -30,6 +30,11 @@ RST Formatting
 
 RST is used both in ``.rst`` files under ``docs/source/`` and inside Python docstrings. The ``validate_rst.py`` checker enforces three things:
 
+It also parses every file and docstring with docutils and reports whatever docutils
+calls malformed. The one exemption is inline markup: a bare ``**kwargs`` or ``*args``
+parameter name reads as an unclosed emphasis to docutils but is correct numpydoc, so
+those lines pass while a genuinely unbalanced ``**bold`` is still reported.
+
 Blank lines before block elements
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -45,14 +50,17 @@ Indentation
 * List-item continuation: aligned with the text after the marker.
 * Definition-list descriptions (numpydoc ``name : type`` descriptions): **+4**.
 
-A directive shown inside a code sample — a ``.. code-block:: rst`` example, or a
-docstring example that itself contains ``.. manim::`` — is reST too, and its body
-keeps the same deltas: an example that teaches +4 where the rule is +3 is a defect
-even though the page renders. ``validate_rst.py`` therefore checks directive lines
-nested inside code samples instead of exempting the sample as code; the code
-*inside* the sample is still left alone.
+A reST sample is reST. A ``.. code-block:: rst`` body is dedented and checked as a
+document of its own — lists, options and nested directives all have to line up with
+the rules above. Inside a sample written in another language (a docstring example
+containing ``.. manim::``, say) only the directive lines are checked, since the rest
+is code in that language. An example that teaches +4 where the rule is +3 is a defect
+even though the page renders.
 
-For intentional non-standard layouts (ASCII art, etc.) use either ``:skip-indent:`` as a directive option or a ``.. rst-check: skip-indent`` comment directive immediately before the block.
+For intentional non-standard layouts (ASCII art, etc.) put a
+``.. rst-check: skip-indent`` comment directive immediately before the block. It
+is a comment, not a directive option, so the block still builds; there is no
+``:skip-indent:`` option and adding one makes docutils reject the directive.
 
 Trailing whitespace
 ~~~~~~~~~~~~~~~~~~~

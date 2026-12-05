@@ -114,13 +114,9 @@ MANIM_LIKE_DIRECTIVES = frozenset({"manim", "nbcell"})
 # its own canonical indentation).
 CODE_SNIPPET_DIRECTIVES = frozenset({"code-block", "sourcecode", "code"})
 
-# A directive option that disables indentation checking for the whole
-# block it belongs to (use for ASCII art or other intentional layouts):
-#
-#     .. code-block:: text
-#        :skip-indent:
-#        ... (intentional arbitrary indentation)
-SKIP_INDENT_OPTION_RE = re.compile(r"^:skip-indent:[ \t]*$")
+# Languages of code snippets whose body is itself reST: those are samples
+# that teach the markup, so the body is validated as markup.
+RST_SAMPLE_LANGUAGES = frozenset({"rst", "rest", "rst-code", "restructuredtext"})
 
 # A comment directive that disables indentation checking for the block
 # that immediately follows it:
@@ -141,8 +137,6 @@ SKIP_PHRASES = (
     "No role entry",
     'Error in "include" directive',
     '"include" directive',
-    "Inline strong start-string",
-    "Inline emphasis start-string",
     # Sphinx ``raw`` directive supports :file:; plain docutils
     # cannot resolve the path, so it reports a SEVERE. Sphinx build
     # already verifies the file exists.
@@ -265,7 +259,68 @@ def _directive_name(stripped: str) -> str:
     return name.split()[0].lower() if name else ""
 
 
-def check_indentation(lines: list[str]) -> list[tuple[int, str]]:
+def _directive_argument(stripped: str) -> str | None:
+    """Return the lower-cased first argument of a directive line.
+
+    ``.. code-block:: rst`` -> ``"rst"``; a directive without an argument
+    returns ``None``.
+    """
+    if "::" not in stripped:
+        return None
+    argument = stripped.split("::", 1)[1].strip()
+    return argument.split()[0].lower() if argument else None
+
+
+def _rst_sample_hits(
+    lines: list[str], frame: list, end: int, depth: int
+) -> list[tuple[int, str]]:
+    """Validate a reST sample that was written inside a code block.
+
+    A ``.. code-block:: rst`` body is displayed text to docutils, but it is
+    reST to the reader: the page teaches that layout.  Such a sample is
+    dedented and checked with the same rules as a real document, so an
+    example cannot drift from the conventions it documents.
+
+    Parameters
+    ----------
+    lines : list of str
+        The enclosing RST source lines.
+    frame : list
+        The closed block frame (``[parent, delta, is_code, skip, name,
+        start, language]``).
+    end : int
+        Index of the first line after the block content.
+    depth : int
+        Current recursion depth; capped so a pathological nesting cannot
+        recurse without bound.
+
+    Returns
+    -------
+    list of (int, str)
+        Violations, with indices into ``lines``.
+    """
+    if depth >= 3 or frame[3]:
+        return []
+    if frame[4] not in CODE_SNIPPET_DIRECTIVES:
+        return []
+    if frame[6] not in RST_SAMPLE_LANGUAGES:
+        return []
+    start = frame[5] + 1
+    body = lines[start:end]
+    first = next((k for k, line in enumerate(body) if line.strip()), None)
+    if first is None:
+        return []
+    body = body[first:]
+    base = min(len(line) - len(line.lstrip()) for line in body if line.strip())
+    dedented = [line[base:] if line.strip() else "" for line in body]
+    offset = start + first
+    return [
+        (offset + index, message)
+        for index, message in check_indentation(dedented, _depth=depth + 1)
+    ]
+
+
+def check_indentation(lines: list[str], *, _depth: int = 0) -> list[tuple[int, str]]:
     """Check that block content uses the required indentation.
 
     Rules
@@ -300,9 +355,9 @@ def check_indentation(lines: list[str]) -> list[tuple[int, str]]:
         ``(0-based line index, message)`` for each violation.
     """
     hits: list[tuple[int, str]] = []
-    # Stack of [parent_indent, expected_delta, is_code_block, skip_indent].
-    # Stored as lists so the ``skip_indent`` flag can be flipped when a
-    # ``:skip-indent:`` option is seen inside the block.
+    # Stack of [parent_indent, expected_delta, is_code_block, skip_indent,
+    # directive name, start line, snippet language].  ``skip_indent`` is
+    # set from ``.. rst-check: skip-indent`` only.
     #
     # The bottom frame is always an implicit "root" block with
     # parent_indent=0, expected_delta=None — meaning no indentation is
@@ -342,8 +397,9 @@ def check_indentation(lines: list[str]) -> list[tuple[int, str]]:
         # Pop blocks whose content region this line is no longer inside.
         # Always keep the implicit root frame at the bottom.
         while len(stack) > 1 and stack[-1][0] >= indent:
-            stack.pop()
+            frame = stack.pop()
             code_body_indent = None
+            hits.extend(_rst_sample_hits(lines, frame, i, _depth))
 
         in_code = stack[-1][2]
         skip_indent = stack[-1][3]
@@ -376,10 +432,6 @@ def check_indentation(lines: list[str]) -> list[tuple[int, str]]:
                     )
                 )
             last_option_indent = indent
-            # ``:skip-indent:`` disables indentation checking for the
-            # whole directive block it belongs to.
-            if SKIP_INDENT_OPTION_RE.match(stripped):
-                stack[-1][3] = True
         elif not is_option_value:
             last_option_indent = None
 
@@ -388,13 +440,16 @@ def check_indentation(lines: list[str]) -> list[tuple[int, str]]:
             continue
         # Code-block deeper lines are Python/TeX content — let flake8
         # or ruff handle those, we only enforce the body boundary.
-        # A code snippet whose language is reST (or that holds a docstring
-        # example) may itself contain a directive; that nested sample is
-        # RST and is validated like RST rather than exempted as code.
-        if in_code and code_body_indent is not None and indent >= code_body_indent:
-            inside_snippet = stack[-1][4] in CODE_SNIPPET_DIRECTIVES
-            if not (inside_snippet and DIRECTIVE_RE.match(stripped)):
+        # Inside a code snippet only a directive line is reST: everything
+        # else is code in the snippet's own language and must not open RST
+        # blocks (code samples are full of ``*args`` and ``..`` ellipses).
+        if in_code and stack[-1][4] in CODE_SNIPPET_DIRECTIVES:
+            if not DIRECTIVE_RE.match(stripped):
+                if code_body_indent is None:
+                    code_body_indent = indent
                 continue
+        elif in_code and code_body_indent is not None and indent >= code_body_indent:
+            continue
         if is_option or is_option_value:
             continue
 
@@ -429,6 +484,7 @@ def check_indentation(lines: list[str]) -> list[tuple[int, str]]:
                 not in_code
                 and indent > parent_indent
                 and indent == parent_indent + CODE_DELTA
+                and stack[-1][4] != "list"
             ):
                 # definition-list / numpydoc field description (+4)
                 pass
@@ -463,11 +519,21 @@ def check_indentation(lines: list[str]) -> list[tuple[int, str]]:
                 ed, ic = None, True
             else:
                 ed, ic = NORMAL_DELTA, False
-            stack.append([indent, ed, ic, pending_skip, name])
+            stack.append(
+                [
+                    indent,
+                    ed,
+                    ic,
+                    pending_skip,
+                    name,
+                    i,
+                    _directive_argument(stripped),
+                ]
+            )
             code_body_indent = None
             pending_skip = False
         elif LITERAL_BLOCK_RE.search(stripped):
-            stack.append([indent, CODE_DELTA, True, pending_skip, "literal"])
+            stack.append([indent, CODE_DELTA, True, pending_skip, "literal", i, None])
             code_body_indent = None
             pending_skip = False
         elif BULLET_RE.match(stripped) or ENUM_RE.match(stripped):
@@ -475,7 +541,7 @@ def check_indentation(lines: list[str]) -> list[tuple[int, str]]:
             # marker (``* item`` -> text at +2, ``1. item`` -> +3).
             m = BULLET_RE.match(stripped) or ENUM_RE.match(stripped)
             marker_width = len(m.group(0))
-            stack.append([indent, marker_width, False, pending_skip, "list"])
+            stack.append([indent, marker_width, False, pending_skip, "list", i, None])
             pending_skip = False
         elif indent > parent_indent:
             # A bare line indented deeper than its prose parent.  Treat
@@ -490,10 +556,17 @@ def check_indentation(lines: list[str]) -> list[tuple[int, str]]:
             parent_is_code = bool(stack[-1][2])
             parent_is_root = expected_delta is None
             if not parent_is_code and not parent_is_root:
-                stack.append([indent, CODE_DELTA, False, pending_skip, None])
+                stack.append([indent, CODE_DELTA, False, pending_skip, None, i, None])
                 pending_skip = False
 
-    return hits
+    # A block that reaches EOF without a dedent still holds a sample.
+    while len(stack) > 1:
+        frame = stack.pop()
+        hits.extend(_rst_sample_hits(lines, frame, len(lines), _depth))
+
+    # ``.. code-block:: rst`` samples were validated by recursion when
+    # their frame closed; a nested directive may have been reported twice.
+    return sorted(dict.fromkeys(hits))
 
 
 def check_trailing_whitespace(lines: list[str]) -> list[tuple[int, str]]:
@@ -537,6 +610,38 @@ def _docutils_settings():
     return settings
 
 
+VARARG_TOKENS = ("**kwargs", "*args")
+# A numpydoc entry whose *name* is vararg notation: ``*nodes``, ``**kwargs``,
+# ``**config : Any``.  Docutils reads the leading marker as inline markup.
+VARARG_TERM_RE = re.compile(r"^\*\*?[A-Za-z_]\w*(?:\s*:.*)?$")
+
+
+def _mentions_varargs(text: str, line: int) -> bool:
+    """Return whether the 1-based ``line`` of ``text`` spells varargs.
+
+    Parameters
+    ----------
+    text : str
+        The RST source that docutils parsed.
+    line : int
+        The 1-based line number reported by docutils (``0`` when the
+        message carries no position).
+
+    Returns
+    -------
+    bool
+        ``True`` when the offending line contains ``**kwargs`` or
+        ``*args``, i.e. the inline-markup warning is a numpydoc artefact.
+    """
+    lines = text.splitlines()
+    if not 1 <= line <= len(lines):
+        return False
+    stripped = lines[line - 1].strip()
+    return bool(VARARG_TERM_RE.match(stripped)) or any(
+        token in stripped for token in VARARG_TOKENS
+    )
+
+
 def check_docutils(
     text: str, *, suppress_private_section_titles: bool = False
 ) -> list[tuple[int, str]]:
@@ -568,13 +673,18 @@ def check_docutils(
         text_ = msg.astext()
         if any(phrase in text_ for phrase in SKIP_PHRASES):
             continue
+        # ``**kwargs`` / ``*args`` written in prose is valid numpydoc
+        # notation that docutils reads as an unbalanced inline marker.
+        # Only those lines are exempt: a genuine ``**bold`` typo is still
+        # reported.
+        if (
+            "Inline strong start-string" in text_
+            or "Inline emphasis start-string" in text_
+        ) and _mentions_varargs(text, msg["line"]):
+            continue
         # ``Unexpected section title`` is only noise for private objects
         # that autodoc never renders. Public docstrings must fix it.
         if suppress_private_section_titles and "Unexpected section title" in text_:
-            continue
-        # ``:skip-indent:`` is a validator-only option; docutils flags
-        # it as an unknown option, but Sphinx ignores unknown options.
-        if "skip-indent" in text_:
             continue
         first_line = text_.splitlines()[0]
         issues.append((int(msg["line"]), first_line[:160]))
