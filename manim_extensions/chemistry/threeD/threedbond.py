@@ -20,6 +20,7 @@ from manim import (
     RIGHT,
     RendererType,
     TAU,
+    WHITE,
     Y_AXIS,
     Z_AXIS,
     config,
@@ -115,8 +116,8 @@ class ThreeDCylinder(OpenGLSurface):
             color = self.color
             opacity = self.opacity
         elif config.renderer == RendererType.CAIRO:
-            color = cast(ManimColor, getattr(self, "fill_color"))
-            opacity = cast(float, getattr(self, "fill_opacity"))
+            color = cast(ManimColor, getattr(self, "fill_color", WHITE))
+            opacity = cast(float, getattr(self, "fill_opacity", 1.0))
 
         self.base_top = Circle(
             radius=self.radius,

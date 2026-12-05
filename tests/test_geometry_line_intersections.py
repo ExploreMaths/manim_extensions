@@ -10,7 +10,14 @@ from manim_extensions.geometry import get_vmobject_intersections
 
 
 def test_crossing_lines():
-    assert len(get_vmobject_intersections(Line(LEFT * 2, RIGHT * 2), Line(UP * 2, DOWN * 2))) == 1
+    assert (
+        len(
+            get_vmobject_intersections(
+                Line(LEFT * 2, RIGHT * 2), Line(UP * 2, DOWN * 2)
+            )
+        )
+        == 1
+    )
 
 
 def test_lines_touching_at_an_endpoint():

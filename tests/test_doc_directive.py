@@ -261,3 +261,140 @@ def test_run_renders_one_frame_and_emits_block(tmp_path: Path, monkeypatch) -> N
     rendered = stats.read_text()
     # ``reference/`` is stripped from the recorded file name.
     assert rendered.startswith("demo,DocDirectiveSmoke,")
+
+
+@pytest.mark.parametrize(
+    ("options", "suffix"),
+    [
+        ({"save_as_gif": True, "quality": "low"}, ".gif"),
+        ({"quality": "low"}, ".mp4"),
+    ],
+)
+def test_run_renders_animation_formats(
+    tmp_path: Path, monkeypatch, options: dict[str, object], suffix: str
+) -> None:
+    """Animated blocks render a gif or an mp4 and embed that file."""
+    stats = tmp_path / "rendering_times.csv"
+    monkeypatch.setattr(dd, "rendering_times_file_path", stats)
+    (tmp_path / "index.rst").write_text("")
+
+    inserted: dict[str, object] = {}
+
+    class StateMachine:
+        reporter = None
+        document = SimpleNamespace(attributes={"source": str(tmp_path / "index.rst")})
+
+        def insert_input(self, lines, source: str) -> None:
+            inserted["lines"] = list(lines)
+
+    class State:
+        document = SimpleNamespace(
+            settings=SimpleNamespace(
+                env=SimpleNamespace(
+                    docname="reference/demo",
+                    app=SimpleNamespace(
+                        builder=SimpleNamespace(
+                            tags=SimpleNamespace(tags=set()),
+                            name="html",
+                            outdir=str(tmp_path / "out"),
+                        )
+                    ),
+                )
+            )
+        )
+
+    monkeypatch.setattr(dd.setup, "confdir", str(tmp_path), raising=False)
+    monkeypatch.setattr(
+        dd.setup,
+        "app",
+        SimpleNamespace(builder=SimpleNamespace(outdir=str(tmp_path / "out"))),
+        raising=False,
+    )
+
+    directive = dd.ManimDirective(
+        "manim",
+        ["DocDirectiveAnimation"],
+        options,
+        StringList(
+            [
+                "class DocDirectiveAnimation(Scene):",
+                "    def construct(self):",
+                "        self.add(Dot())",
+                "        self.wait(0.1)",
+            ]
+        ),
+        1,
+        0,
+        ".. manim:: DocDirectiveAnimation",
+        State(),
+        StateMachine(),
+    )
+
+    assert dd.ManimDirective.run(directive) == []
+    lines = inserted["lines"]
+    assert any(line.strip().endswith(suffix) or suffix in line for line in lines)
+
+
+def test_run_accepts_doctest_blocks_and_reference_options(
+    tmp_path: Path, monkeypatch
+) -> None:
+    """Doctest prompts are stripped and references render without a quality."""
+    stats = tmp_path / "rendering_times.csv"
+    monkeypatch.setattr(dd, "rendering_times_file_path", stats)
+    (tmp_path / "index.rst").write_text("")
+
+    inserted: dict[str, object] = {}
+
+    class StateMachine:
+        reporter = None
+        document = SimpleNamespace(attributes={"source": str(tmp_path / "index.rst")})
+
+        def insert_input(self, lines, source: str) -> None:
+            inserted["lines"] = list(lines)
+
+    class State:
+        document = SimpleNamespace(
+            settings=SimpleNamespace(
+                env=SimpleNamespace(
+                    docname="reference/demo",
+                    app=SimpleNamespace(
+                        builder=SimpleNamespace(
+                            tags=SimpleNamespace(tags=set()),
+                            name="html",
+                            outdir=str(tmp_path / "out"),
+                        )
+                    ),
+                )
+            )
+        )
+
+    monkeypatch.setattr(dd.setup, "confdir", str(tmp_path), raising=False)
+    monkeypatch.setattr(
+        dd.setup,
+        "app",
+        SimpleNamespace(builder=SimpleNamespace(outdir=str(tmp_path / "out"))),
+        raising=False,
+    )
+
+    directive = dd.ManimDirective(
+        "manim",
+        ["DocDirectiveDoctest"],
+        {"save_last_frame": True, "ref_classes": [":class:`~.Dot`"]},
+        StringList(
+            [
+                ">>> class DocDirectiveDoctest(Scene):",
+                "...     def construct(self):",
+                "...         self.add(Dot())",
+            ]
+        ),
+        1,
+        0,
+        ".. manim:: DocDirectiveDoctest",
+        State(),
+        StateMachine(),
+    )
+
+    assert dd.ManimDirective.run(directive) == []
+    joined = "\n".join(inserted["lines"])
+    assert "References: :class:`~.Dot`" in joined
+    assert "DocDirectiveDoctest-1.png" in joined
