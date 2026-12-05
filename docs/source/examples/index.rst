@@ -43,20 +43,20 @@ straight to the demo you need.
            sign = PerpendicularSign(base, perp, length=0.3, color=WHITE)
            self.add(base, ext, perp, sign)
 
-.. manim:: VMobjectIntOverview
+.. manim:: VMobjectIntersectionsOverview
    :save_last_frame:
    :ref_classes: LabelDot
-   :ref_functions: vmobject_int
+   :ref_functions: get_vmobject_intersections
    :section:
 
    from manim import *
-   from manim_extensions import vmobject_int, LabelDot
+   from manim_extensions import get_vmobject_intersections, LabelDot
 
-   class VMobjectIntOverview(Scene):
+   class VMobjectIntersectionsOverview(Scene):
        def construct(self):
            c1 = Circle(radius=2.5, color=BLUE).shift(LEFT)
            c2 = Circle(radius=2.5, color=GREEN).shift(RIGHT)
-           pts = sorted(vmobject_int(c1, c2), key=lambda p: p[1])
+           pts = sorted(get_vmobject_intersections(c1, c2), key=lambda p: p[1])
            self.add(c1, c2)
            self.add(LabelDot("P_1", pts[1], label_pos=UP, buff=0.1))
            self.add(LabelDot("P_2", pts[0], label_pos=DOWN, buff=0.1))
@@ -310,11 +310,11 @@ straight to the demo you need.
 
 .. manim:: CompassScene
    :ref_classes: ExtendedLine CompassScene DrawPath
-   :ref_functions: vmobject_int
+   :ref_functions: get_vmobject_intersections
    :section:
 
    from manim import *
-   from manim_extensions import vmobject_int, ExtendedLine
+   from manim_extensions import get_vmobject_intersections, ExtendedLine
    from manim_extensions.compass import CompassScene, DrawPath
 
    class CompassScene(CompassScene):
@@ -344,7 +344,7 @@ straight to the demo you need.
                angle=PI
            )
            self.play(FadeOut(self.compass))
-           pts = vmobject_int(arc1, arc2)
+           pts = get_vmobject_intersections(arc1, arc2)
            base_line = Line(pts[0], pts[1], color=PURE_YELLOW)
            perp = ExtendedLine(base_line, extend_distance=0.5)
            self.set_ruler(start=perp.get_start(), end=perp.get_end(), with_pencil=True)

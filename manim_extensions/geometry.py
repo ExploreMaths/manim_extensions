@@ -4,7 +4,7 @@
 """Geometric helper functions for Manim scenes.
 
 This module provides geometric helpers for Manim scenes:
-:func:`~manim_extensions.geometry.vmobject_int` intersects any two
+:func:`~manim_extensions.geometry.get_vmobject_intersections` intersects any two
 :class:`~manim.mobject.types.vectorized_mobject.VMobject` instances (circles,
 lines, arcs, polygons, parametric curves, text, groups, ...) through their
 cubic Bézier outlines, so no type-specific cases are needed;
@@ -48,8 +48,10 @@ from manim.typing import (
     Vector3DLike,
 )
 
+from .utils.deprecation import deprecated
 
-def vmobject_int(
+
+def get_vmobject_intersections(
     vmob1: VMobject,
     vmob2: VMobject,
     tolerance: float = 1e-6,
@@ -111,12 +113,12 @@ def vmobject_int(
 
     Examples
     --------
-    .. manim:: VMobjectIntScene
+    .. manim:: VMobjectIntersectionsScene
 
        from manim import *
-       from manim_extensions import vmobject_int, LabelDot
+       from manim_extensions import get_vmobject_intersections, LabelDot
 
-       class VMobjectIntScene(Scene):
+       class VMobjectIntersectionsScene(Scene):
            def construct(self):
                circle = Circle(radius=1.5, color=BLUE)
                curve = ParametricFunction(
@@ -124,7 +126,7 @@ def vmobject_int(
                    t_range=[-2.5, 2.5],
                    color=RED,
                )
-               pts = vmobject_int(circle, curve)
+               pts = get_vmobject_intersections(circle, curve)
                self.play(Create(circle), Create(curve))
                self.play(
                    LaggedStart(
@@ -408,6 +410,43 @@ def vmobject_int(
         if all(np.linalg.norm(p - q) > tolerance for q in points):
             points.append(p)
     return points
+
+
+@deprecated(
+    "``vmobject_int`` is deprecated; use "
+    ":func:`~manim_extensions.geometry.get_vmobject_intersections` instead.",
+)
+def vmobject_int(
+    vmob1: VMobject,
+    vmob2: VMobject,
+    tolerance: float = 1e-6,
+    flatness: float = 1e-6,
+    max_depth: int = 32,
+) -> list[Point3D]:
+    """Compute the intersection points of two mobjects under the old name.
+
+    .. deprecated::
+       Use :func:`~manim_extensions.geometry.get_vmobject_intersections`, which
+       spells the name out; this wrapper only forwards.
+
+    Parameters
+    ----------
+    vmob1
+        First mobject to intersect.
+    vmob2
+        Second mobject to intersect.
+    tolerance
+        Distance below which two curve points count as intersecting.
+    flatness
+        Chord deviation at which a curve is treated as a line segment.
+    max_depth
+        Maximum subdivision depth per curve pair.
+
+    Returns
+    -------
+        The intersection points between ``vmob1`` and ``vmob2``.
+    """
+    return get_vmobject_intersections(vmob1, vmob2, tolerance, flatness, max_depth)
 
 
 def tangent_point(

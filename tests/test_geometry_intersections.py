@@ -6,20 +6,20 @@
 import numpy as np
 from manim import Circle, Square
 
-from manim_extensions.geometry import tangent_point, vmobject_int
+from manim_extensions.geometry import tangent_point, get_vmobject_intersections
 
 
-def test_vmobject_int_returns_mobject():
-    result = vmobject_int(Circle(), Square())
+def test_get_vmobject_intersections_returns_mobject():
+    result = get_vmobject_intersections(Circle(), Square())
 
     assert isinstance(result, list)
 
 
-def test_vmobject_int_circle_pair():
+def test_get_vmobject_intersections_circle_pair():
     first = Circle(radius=1).shift([-0.5, 0, 0])
     second = Circle(radius=1).shift([0.5, 0, 0])
 
-    result = vmobject_int(first, second)
+    result = get_vmobject_intersections(first, second)
 
     assert result is not None
 

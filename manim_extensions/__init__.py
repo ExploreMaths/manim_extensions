@@ -78,6 +78,7 @@ __all__ = [
     "TreeDiagram",
     "TypeWriter",
     "UnHighLightWithLines",
+    "get_vmobject_intersections",
     "vmobject_int",
     "VideoMobject",
     "WriteRandom",

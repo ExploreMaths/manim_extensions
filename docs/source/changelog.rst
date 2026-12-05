@@ -140,8 +140,11 @@ Added (24)
   ``validate-inheritance-diagrams`` check that fails when a page drifts out of
   sync with the source tree.
 
-Changed (37)
+Changed (38)
 ~~~~~~~~~~~~
+* :func:`~manim_extensions.geometry.get_vmobject_intersections` spells out the
+  former ``vmobject_int``; the short name stays importable as a
+  ``@deprecated`` alias that forwards to it.
 * :class:`~manim_extensions.geometry.PerpendicularLine` and
   :class:`~manim_extensions.geometry.PerpendicularSign` moved from
   ``mobjects`` to the ``geometry`` module; the sign's two legs are chained
@@ -785,7 +788,7 @@ Changed (9)
   migrated the :mod:`~manim_extensions.table` module from ``manimlib`` (ManimGL) to Manim
   Community Edition.
 * Replaced the type-specific geometry intersection helpers with a single
-  generic :func:`~manim_extensions.geometry.vmobject_int`.
+  generic ``vmobject_int``.
 * Converted all intra-package absolute imports to relative imports, and
   banned ``from manim import *`` outside ``__init__.py`` across the whole
   repository (165 files converted to explicit imports; the import-style

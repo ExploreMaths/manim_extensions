@@ -40,7 +40,7 @@ Import the public API directly from ``manim_extensions``:
        ExtendedLine,
        PerpendicularLine,
        PerpendicularSign,
-       vmobject_int,
+       get_vmobject_intersections,
        tangent_point,
        TypeWriter,
    )
@@ -48,22 +48,22 @@ Import the public API directly from ``manim_extensions``:
 Annotated mobjects
 ------------------
 
-:func:`~manim_extensions.geometry.vmobject_int` and
+:func:`~manim_extensions.geometry.get_vmobject_intersections` and
 :class:`~manim_extensions.mobjects.LabelDot` are useful when you want to label
-key points or show intersections.  :func:`~manim_extensions.geometry.vmobject_int` works with any two
+key points or show intersections.  :func:`~manim_extensions.geometry.get_vmobject_intersections` works with any two
 VMobjects — circles, lines, arcs, function graphs, text, and so on:
 
 .. manim:: QuickstartAnnotatedScene
    :save_last_frame:
 
    from manim import *
-   from manim_extensions import vmobject_int, LabelDot
+   from manim_extensions import get_vmobject_intersections, LabelDot
 
    class QuickstartAnnotatedScene(Scene):
        def construct(self):
            c1 = Circle(radius=2, color=BLUE).shift(LEFT)
            c2 = Circle(radius=2, color=GREEN).shift(RIGHT)
-           pts = sorted(vmobject_int(c1, c2), key=lambda p: p[1])
+           pts = sorted(get_vmobject_intersections(c1, c2), key=lambda p: p[1])
            self.add(c1, c2)
            self.add(LabelDot("P_1", pts[1], label_pos=UP, buff=0.1))
            self.add(LabelDot("P_2", pts[0], label_pos=DOWN, buff=0.1))
@@ -72,7 +72,7 @@ Geometry helpers
 ----------------
 
 The geometry module provides helpers that return plain points, such as
-:func:`~manim_extensions.geometry.vmobject_int` for intersection points of
+:func:`~manim_extensions.geometry.get_vmobject_intersections` for intersection points of
 arbitrary VMobjects and :func:`~manim_extensions.geometry.tangent_point` for
 circle tangent points, so you can use the results with any Manim mobject:
 

@@ -20,6 +20,7 @@ import pytest
 from manim_extensions.geometry import (
     tangent_point,
     vmobject_int,
+    get_vmobject_intersections,
 )
 
 
@@ -56,11 +57,11 @@ class TestTangentPoint:
         assert p is None
 
 
-class TestVMobjectInt:
+class TestGetVmobjectIntersections:
     def test_circle_circle(self):
         c1 = Circle(radius=2).shift(LEFT)
         c2 = Circle(radius=2).shift(RIGHT)
-        pts = vmobject_int(c1, c2)
+        pts = get_vmobject_intersections(c1, c2)
         assert len(pts) == 2
         # Intersections lie on the y-axis and are symmetric about it.
         # Manim circles are cubic Bézier approximations (~3e-4 radial error).
@@ -68,15 +69,21 @@ class TestVMobjectInt:
             assert abs(p[0]) < 1e-5
             assert abs(abs(p[1]) - np.sqrt(3)) < 2e-3
 
+    def test_short_name_is_a_deprecated_alias(self):
+        with pytest.warns(DeprecationWarning, match="vmobject_int"):
+            pts = vmobject_int(Line(LEFT, RIGHT), Line(DOWN, UP))
+        assert len(pts) == 1
+        assert np.linalg.norm(pts[0]) < 1e-5
+
     def test_line_line(self):
-        pts = vmobject_int(Line(LEFT, RIGHT), Line(DOWN, UP))
+        pts = get_vmobject_intersections(Line(LEFT, RIGHT), Line(DOWN, UP))
         assert len(pts) == 1
         assert np.linalg.norm(pts[0]) < 1e-5
 
     def test_line_circle(self):
         # Horizontal line y = 1 through a circle of radius 2
         line = Line(LEFT * 3 + UP, RIGHT * 3 + UP)
-        pts = vmobject_int(line, Circle(radius=2))
+        pts = get_vmobject_intersections(line, Circle(radius=2))
         assert len(pts) == 2
         xs = sorted(p[0] for p in pts)
         assert abs(xs[0] + np.sqrt(3)) < 2e-3
@@ -85,7 +92,7 @@ class TestVMobjectInt:
     def test_arc_line(self):
         arc = Arc(radius=1, start_angle=0, angle=np.pi)  # upper half circle
         line = Line(LEFT * 2 + UP * 0.5, RIGHT * 2 + UP * 0.5)
-        pts = vmobject_int(arc, line)
+        pts = get_vmobject_intersections(arc, line)
         assert len(pts) == 2
         for p in pts:
             assert abs(p[1] - 0.5) < 2e-3
@@ -94,12 +101,12 @@ class TestVMobjectInt:
     def test_no_intersection(self):
         c1 = Circle(radius=1).shift(LEFT * 5)
         c2 = Circle(radius=1).shift(RIGHT * 5)
-        assert vmobject_int(c1, c2) == []
+        assert get_vmobject_intersections(c1, c2) == []
 
     def test_tangent(self):
         circle = Circle(radius=1)
         line = Line(LEFT * 2 + UP, RIGHT * 2 + UP)  # tangent at the top
-        pts = vmobject_int(circle, line)
+        pts = get_vmobject_intersections(circle, line)
         assert len(pts) >= 1
         for p in pts:
             assert abs(p[0]) < 1e-5
@@ -109,7 +116,7 @@ class TestVMobjectInt:
         # A parabola y = x**2 crossed by the line y = 0.25 -> x = +/- 0.5
         parabola = ParametricFunction(lambda t: [t, t**2, 0], t_range=[-2, 2, 0.01])
         line = Line(LEFT * 2 + UP * 0.25, RIGHT * 2 + UP * 0.25)
-        pts = vmobject_int(parabola, line)
+        pts = get_vmobject_intersections(parabola, line)
         assert len(pts) == 2
         xs = sorted(p[0] for p in pts)
         assert abs(xs[0] + 0.5) < 1e-4
@@ -121,14 +128,14 @@ class TestVMobjectInt:
             Circle(radius=1),
         )
         line = Line(LEFT * 3, RIGHT * 3)
-        pts = vmobject_int(group, line)
+        pts = get_vmobject_intersections(group, line)
         assert len(pts) == 2
         for p in pts:
             assert abs(p[1]) < 1e-5
             assert abs(abs(p[0]) - 1.0) < 1e-5
 
     def test_points_are_3d_arrays(self):
-        pts = vmobject_int(Circle(radius=1), Line(LEFT * 2, RIGHT * 2))
+        pts = get_vmobject_intersections(Circle(radius=1), Line(LEFT * 2, RIGHT * 2))
         assert len(pts) == 2
         for p in pts:
             assert isinstance(p, np.ndarray)
@@ -138,7 +145,7 @@ class TestVMobjectInt:
         # y = x**2 vs y = x -> intersections at (0, 0) and (1, 1)
         parabola = FunctionGraph(lambda x: x**2, x_range=[-2, 2])
         diagonal = FunctionGraph(lambda x: x, x_range=[-2, 2])
-        pts = vmobject_int(parabola, diagonal)
+        pts = get_vmobject_intersections(parabola, diagonal)
         assert len(pts) == 2
         got = sorted((round(float(p[0]), 3), round(float(p[1]), 3)) for p in pts)
         assert got == [(0.0, 0.0), (1.0, 1.0)]
@@ -148,7 +155,7 @@ class TestVMobjectInt:
         # (5*pi/4, -sqrt(2)/2) within [0, 2*pi]
         sin_curve = FunctionGraph(np.sin, x_range=[0, 2 * np.pi])
         cos_curve = FunctionGraph(np.cos, x_range=[0, 2 * np.pi])
-        pts = vmobject_int(sin_curve, cos_curve)
+        pts = get_vmobject_intersections(sin_curve, cos_curve)
         assert len(pts) == 2
         xs = sorted(p[0] for p in pts)
         assert abs(xs[0] - np.pi / 4) < 1e-3
@@ -162,7 +169,7 @@ class TestVMobjectInt:
         axes = Axes(x_range=[-2, 2], y_range=[-2, 2], x_length=5, y_length=5)
         g1 = axes.plot(lambda x: x**2, x_range=[-1.5, 1.5])
         g2 = axes.plot(lambda x: 0.5 * x + 0.5, x_range=[-1.5, 1.5])
-        pts = vmobject_int(g1, g2)
+        pts = get_vmobject_intersections(g1, g2)
         # x**2 = 0.5*x + 0.5 -> 2x**2 - x - 1 = 0 -> x = 1 or x = -0.5
         assert len(pts) == 2
         # Convert intersection points back to axes coordinates
@@ -173,8 +180,8 @@ class TestVMobjectInt:
     def test_symmetric_arguments(self):
         c1 = Circle(radius=2).shift(LEFT)
         c2 = Circle(radius=2).shift(RIGHT)
-        pts1 = sorted(map(tuple, vmobject_int(c1, c2)))
-        pts2 = sorted(map(tuple, vmobject_int(c2, c1)))
+        pts1 = sorted(map(tuple, get_vmobject_intersections(c1, c2)))
+        pts2 = sorted(map(tuple, get_vmobject_intersections(c2, c1)))
         assert len(pts1) == len(pts2) == 2
         for a, b in zip(pts1, pts2):
             assert np.linalg.norm(np.array(a) - np.array(b)) < 1e-6
