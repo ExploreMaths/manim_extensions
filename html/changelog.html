@@ -1661,9 +1661,12 @@ over its public classes. A generator maintains the blocks and registers a
 sync with the source tree.</p></li>
 </ul>
 </section>
-<section id="changed-37">
-<h3>Changed (37)<a class="headerlink" href="#changed-37" title="Link to this heading">¶</a></h3>
+<section id="changed-38">
+<h3>Changed (38)<a class="headerlink" href="#changed-38" title="Link to this heading">¶</a></h3>
 <ul class="simple">
+<li><p><a class="reference internal" href="reference/basic/geometry.html#manim_extensions.geometry.get_vmobject_intersections" title="manim_extensions.geometry.get_vmobject_intersections"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_vmobject_intersections()</span></code></a> spells out the
+former <code class="docutils literal notranslate"><span class="pre">vmobject_int</span></code>; the short name stays importable as a
+<code class="docutils literal notranslate"><span class="pre">&#64;deprecated</span></code> alias that forwards to it.</p></li>
 <li><p><a class="reference internal" href="reference/basic/geometry.PerpendicularLine.html#manim_extensions.geometry.PerpendicularLine" title="manim_extensions.geometry.PerpendicularLine"><code class="xref py py-class docutils literal notranslate"><span class="pre">PerpendicularLine</span></code></a> and
 <a class="reference internal" href="reference/basic/geometry.PerpendicularSign.html#manim_extensions.geometry.PerpendicularSign" title="manim_extensions.geometry.PerpendicularSign"><code class="xref py py-class docutils literal notranslate"><span class="pre">PerpendicularSign</span></code></a> moved from
 <code class="docutils literal notranslate"><span class="pre">mobjects</span></code> to the <code class="docutils literal notranslate"><span class="pre">geometry</span></code> module; the sign’s two legs are chained
@@ -2311,7 +2314,7 @@ so instances no longer risk mutating each other’s colour map.</p></li>
 migrated the <a class="reference internal" href="reference/table/index.html#module-manim_extensions.table" title="manim_extensions.table"><code class="xref py py-mod docutils literal notranslate"><span class="pre">table</span></code></a> module from <code class="docutils literal notranslate"><span class="pre">manimlib</span></code> (ManimGL) to Manim
 Community Edition.</p></li>
 <li><p>Replaced the type-specific geometry intersection helpers with a single
-generic <a class="reference internal" href="reference/basic/geometry.html#manim_extensions.geometry.vmobject_int" title="manim_extensions.geometry.vmobject_int"><code class="xref py py-func docutils literal notranslate"><span class="pre">vmobject_int()</span></code></a>.</p></li>
+generic <code class="docutils literal notranslate"><span class="pre">vmobject_int</span></code>.</p></li>
 <li><p>Converted all intra-package absolute imports to relative imports, and
 banned <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">manim</span> <span class="pre">import</span> <span class="pre">*</span></code> outside <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> across the whole
 repository (165 files converted to explicit imports; the import-style
@@ -2641,7 +2644,7 @@ Manim extensions.</p></li>
 <li><a class="reference internal" href="#">Changelog</a><ul>
 <li><a class="reference internal" href="#v1-0-7-in-development">v1.0.7 <span class="sd-sphinx-override sd-badge sd-outline-primary sd-text-primary">In Development</span></a><ul>
 <li><a class="reference internal" href="#added-24">Added (24)</a></li>
-<li><a class="reference internal" href="#changed-37">Changed (37)</a></li>
+<li><a class="reference internal" href="#changed-38">Changed (38)</a></li>
 <li><a class="reference internal" href="#removed-3">Removed (3)</a></li>
 <li><a class="reference internal" href="#fixed-21">Fixed (21)</a></li>
 </ul>

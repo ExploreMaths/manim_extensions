@@ -1553,7 +1553,7 @@ sure <code class="docutils literal notranslate"><span class="pre">xelatex</span>
     <span class="n">ExtendedLine</span><span class="p">,</span>
     <span class="n">PerpendicularLine</span><span class="p">,</span>
     <span class="n">PerpendicularSign</span><span class="p">,</span>
-    <span class="n">vmobject_int</span><span class="p">,</span>
+    <span class="n">get_vmobject_intersections</span><span class="p">,</span>
     <span class="n">tangent_point</span><span class="p">,</span>
     <span class="n">TypeWriter</span><span class="p">,</span>
 <span class="p">)</span>
@@ -1562,21 +1562,21 @@ sure <code class="docutils literal notranslate"><span class="pre">xelatex</span>
 </section>
 <section id="annotated-mobjects">
 <h2>Annotated mobjects<a class="headerlink" href="#annotated-mobjects" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="../reference/basic/geometry.html#manim_extensions.geometry.vmobject_int" title="manim_extensions.geometry.vmobject_int"><code class="xref py py-func docutils literal notranslate"><span class="pre">vmobject_int()</span></code></a> and
+<p><a class="reference internal" href="../reference/basic/geometry.html#manim_extensions.geometry.get_vmobject_intersections" title="manim_extensions.geometry.get_vmobject_intersections"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_vmobject_intersections()</span></code></a> and
 <a class="reference internal" href="../reference/basic/mobjects.LabelDot.html#manim_extensions.mobjects.LabelDot" title="manim_extensions.mobjects.LabelDot"><code class="xref py py-class docutils literal notranslate"><span class="pre">LabelDot</span></code></a> are useful when you want to label
-key points or show intersections.  <a class="reference internal" href="../reference/basic/geometry.html#manim_extensions.geometry.vmobject_int" title="manim_extensions.geometry.vmobject_int"><code class="xref py py-func docutils literal notranslate"><span class="pre">vmobject_int()</span></code></a> works with any two
+key points or show intersections.  <a class="reference internal" href="../reference/basic/geometry.html#manim_extensions.geometry.get_vmobject_intersections" title="manim_extensions.geometry.get_vmobject_intersections"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_vmobject_intersections()</span></code></a> works with any two
 VMobjects — circles, lines, arcs, function graphs, text, and so on:</p>
 <div id="quickstartannotatedscene" class="admonition admonition-manim-example">
 
-<p class="admonition-title">Example: QuickstartAnnotatedScene <a class="headerlink" href="#quickstartannotatedscene">¶</a></p><img alt="../_images/QuickstartAnnotatedScene-bc3f6e8d.png" class="align-center" src="../_images/QuickstartAnnotatedScene-bc3f6e8d.png" />
+<p class="admonition-title">Example: QuickstartAnnotatedScene <a class="headerlink" href="#quickstartannotatedscene">¶</a></p><img alt="../_images/QuickstartAnnotatedScene-0f3135b7.png" class="align-center" src="../_images/QuickstartAnnotatedScene-0f3135b7.png" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">manim</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">vmobject_int</span><span class="p">,</span> <span class="n">LabelDot</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">manim_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_vmobject_intersections</span><span class="p">,</span> <span class="n">LabelDot</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">QuickstartAnnotatedScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">c1</span> <span class="o">=</span> <span class="n">Circle</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="n">LEFT</span><span class="p">)</span>
         <span class="n">c2</span> <span class="o">=</span> <span class="n">Circle</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">GREEN</span><span class="p">)</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="n">RIGHT</span><span class="p">)</span>
-        <span class="n">pts</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">vmobject_int</span><span class="p">(</span><span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="n">pts</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">get_vmobject_intersections</span><span class="p">(</span><span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">LabelDot</span><span class="p">(</span><span class="s2">"P_1"</span><span class="p">,</span> <span class="n">pts</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">label_pos</span><span class="o">=</span><span class="n">UP</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.1</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">LabelDot</span><span class="p">(</span><span class="s2">"P_2"</span><span class="p">,</span> <span class="n">pts</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">label_pos</span><span class="o">=</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">buff</span><span class="o">=</span><span class="mf">0.1</span><span class="p">))</span>
@@ -1586,7 +1586,7 @@ VMobjects — circles, lines, arcs, function graphs, text, and so on:</p>
 <section id="geometry-helpers">
 <h2>Geometry helpers<a class="headerlink" href="#geometry-helpers" title="Link to this heading">¶</a></h2>
 <p>The geometry module provides helpers that return plain points, such as
-<a class="reference internal" href="../reference/basic/geometry.html#manim_extensions.geometry.vmobject_int" title="manim_extensions.geometry.vmobject_int"><code class="xref py py-func docutils literal notranslate"><span class="pre">vmobject_int()</span></code></a> for intersection points of
+<a class="reference internal" href="../reference/basic/geometry.html#manim_extensions.geometry.get_vmobject_intersections" title="manim_extensions.geometry.get_vmobject_intersections"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_vmobject_intersections()</span></code></a> for intersection points of
 arbitrary VMobjects and <a class="reference internal" href="../reference/basic/geometry.html#manim_extensions.geometry.tangent_point" title="manim_extensions.geometry.tangent_point"><code class="xref py py-func docutils literal notranslate"><span class="pre">tangent_point()</span></code></a> for
 circle tangent points, so you can use the results with any Manim mobject:</p>
 <div id="quickstartgeometry" class="admonition admonition-manim-example">

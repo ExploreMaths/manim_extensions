@@ -12,7 +12,7 @@ mobjects.  :class:`~manim_extensions.geometry.PerpendicularLine` and
 :class:`~manim_extensions.geometry.PerpendicularSign` build construction
 mobjects from analytic geometry, :func:`~manim_extensions.geometry.tangent_point`
 finds the tangent point of a circle through two points, and
-:func:`~manim_extensions.geometry.vmobject_int` works with *any* two
+:func:`~manim_extensions.geometry.get_vmobject_intersections` works with *any* two
 :class:`~manim.mobject.types.vectorized_mobject.VMobject` instances — circles,
 lines, arcs, polygons, parametric curves, text, groups, and so on — by
 intersecting their cubic Bézier outlines, so it needs no special cases for
