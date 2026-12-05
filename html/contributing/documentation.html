@@ -1545,6 +1545,10 @@ changed.</p>
 <section id="rst-formatting">
 <h2>RST Formatting<a class="headerlink" href="#rst-formatting" title="Link to this heading">¶</a></h2>
 <p>RST is used both in <code class="docutils literal notranslate"><span class="pre">.rst</span></code> files under <code class="docutils literal notranslate"><span class="pre">docs/source/</span></code> and inside Python docstrings. The <code class="docutils literal notranslate"><span class="pre">validate_rst.py</span></code> checker enforces three things:</p>
+<p>It also parses every file and docstring with docutils and reports whatever docutils
+calls malformed. The one exemption is inline markup: a bare <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code> or <code class="docutils literal notranslate"><span class="pre">*args</span></code>
+parameter name reads as an unclosed emphasis to docutils but is correct numpydoc, so
+those lines pass while a genuinely unbalanced <code class="docutils literal notranslate"><span class="pre">**bold</span></code> is still reported.</p>
 <section id="blank-lines-before-block-elements">
 <h3>Blank lines before block elements<a class="headerlink" href="#blank-lines-before-block-elements" title="Link to this heading">¶</a></h3>
 <p>Every block-level element (bullet list, enumeration, directive, line block, field list, transition, table) must be separated from the preceding paragraph by a <strong>blank line</strong>. Without it, docutils silently renders the list as prose.</p>
@@ -1559,7 +1563,16 @@ changed.</p>
 <li><p>List-item continuation: aligned with the text after the marker.</p></li>
 <li><p>Definition-list descriptions (numpydoc <code class="docutils literal notranslate"><span class="pre">name</span> <span class="pre">:</span> <span class="pre">type</span></code> descriptions): <strong>+4</strong>.</p></li>
 </ul>
-<p>For intentional non-standard layouts (ASCII art, etc.) use either <code class="docutils literal notranslate"><span class="pre">:skip-indent:</span></code> as a directive option or a <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">rst-check:</span> <span class="pre">skip-indent</span></code> comment directive immediately before the block.</p>
+<p>A reST sample is reST. A <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">code-block::</span> <span class="pre">rst</span></code> body is dedented and checked as a
+document of its own — lists, options and nested directives all have to line up with
+the rules above. Inside a sample written in another language (a docstring example
+containing <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">manim::</span></code>, say) only the directive lines are checked, since the rest
+is code in that language. An example that teaches +4 where the rule is +3 is a defect
+even though the page renders.</p>
+<p>For intentional non-standard layouts (ASCII art, etc.) put a
+<code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">rst-check:</span> <span class="pre">skip-indent</span></code> comment directive immediately before the block. It
+is a comment, not a directive option, so the block still builds; there is no
+<code class="docutils literal notranslate"><span class="pre">:skip-indent:</span></code> option and adding one makes docutils reject the directive.</p>
 </section>
 <section id="trailing-whitespace">
 <h3>Trailing whitespace<a class="headerlink" href="#trailing-whitespace" title="Link to this heading">¶</a></h3>

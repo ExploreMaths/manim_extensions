@@ -1534,11 +1534,12 @@ to use them in a Manim scene.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>manim_extensions
 </pre></div>
 </div>
-<p>Installing the package pulls in <a class="reference external" href="https://pypi.org/project/manim/">manim</a>,
-<code class="docutils literal notranslate"><span class="pre">numpy</span></code>, <code class="docutils literal notranslate"><span class="pre">typing_extensions</span></code> and <code class="docutils literal notranslate"><span class="pre">Pillow</span></code>; nothing else is required.
-Module-specific
-dependencies are optional extras — install everything at once with
-<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">manim_extensions[all]</span></code> or pick per-module extras, see
+<p>Installing the package pulls in <a class="reference external" href="https://pypi.org/project/manim/">manim</a> and
+<code class="docutils literal notranslate"><span class="pre">numpy</span></code>, together with <code class="docutils literal notranslate"><span class="pre">typing_extensions</span></code> and <code class="docutils literal notranslate"><span class="pre">Pillow</span></code>. The latter two
+already arrive with manim, but the package imports them directly and pins its
+own floors (<code class="docutils literal notranslate"><span class="pre">Pillow&gt;=12.2</span></code>), so they are declared rather than borrowed.
+Module-specific dependencies are optional extras — install everything at once
+with <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">manim_extensions[all]</span></code> or pick per-module extras, see
 <a class="reference internal" href="../installation/index.html"><span class="doc">Installation</span></a>.</p>
 <p>If you want to use <a class="reference internal" href="../reference/basic/mobjects.ChineseMathTex.html#manim_extensions.mobjects.ChineseMathTex" title="manim_extensions.mobjects.ChineseMathTex"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChineseMathTex</span></code></a>, make
 sure <code class="docutils literal notranslate"><span class="pre">xelatex</span></code> and the <code class="docutils literal notranslate"><span class="pre">xeCJK</span></code> LaTeX package are available on your system.</p>

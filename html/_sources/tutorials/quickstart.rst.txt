@@ -16,11 +16,12 @@ Install the latest stable release from PyPI:
 
    pip install manim_extensions
 
-Installing the package pulls in `manim <https://pypi.org/project/manim/>`_,
-``numpy``, ``typing_extensions`` and ``Pillow``; nothing else is required.
-Module-specific
-dependencies are optional extras — install everything at once with
-``pip install manim_extensions[all]`` or pick per-module extras, see
+Installing the package pulls in `manim <https://pypi.org/project/manim/>`_ and
+``numpy``, together with ``typing_extensions`` and ``Pillow``. The latter two
+already arrive with manim, but the package imports them directly and pins its
+own floors (``Pillow>=12.2``), so they are declared rather than borrowed.
+Module-specific dependencies are optional extras — install everything at once
+with ``pip install manim_extensions[all]`` or pick per-module extras, see
 :doc:`../installation/index`.
 
 If you want to use :class:`~manim_extensions.mobjects.ChineseMathTex`, make

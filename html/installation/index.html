@@ -1532,9 +1532,12 @@
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>manim_extensions
 </pre></div>
 </div>
-<p>This installs Manim Community Edition (&gt;=0.22.1), numpy,
-<code class="docutils literal notranslate"><span class="pre">typing_extensions</span></code> and Pillow. Everything else ships with manim itself
-or is split into the per-module extras below and lazy-imported on use.
+<p>This installs Manim Community Edition (&gt;=0.22.1) and numpy, together with
+<code class="docutils literal notranslate"><span class="pre">typing_extensions</span></code> and Pillow. The latter two come with manim as well; they
+are declared here so this package’s own floors (<code class="docutils literal notranslate"><span class="pre">Pillow&gt;=12.2</span></code>,
+<code class="docutils literal notranslate"><span class="pre">typing_extensions&gt;=4.9</span></code>) keep applying if manim relaxes its own. Everything
+else ships with manim itself or is split into the per-module extras below and
+lazy-imported on use.
 The <code class="docutils literal notranslate"><span class="pre">manim-mobject-svg</span></code> plugin is not installed: its SVG importer is
 vendored as <a class="reference internal" href="../reference/mobject_svg/index.html#module-manim_extensions.mobject_svg" title="manim_extensions.mobject_svg"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mobject_svg</span></code></a>.</p>
 </section>
