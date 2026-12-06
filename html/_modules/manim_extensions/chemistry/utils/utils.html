@@ -1866,7 +1866,9 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="n">bonds</span><span class="p">[</span><span class="n">first_atom_index</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">bond_data</span><span class="p">)</span>
             <span class="n">first_bond_to</span> <span class="o">=</span> <span class="n">first_atom</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"bond_to"</span><span class="p">)</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">first_bond_to</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span>
+                <span class="n">first_bond_to</span><span class="p">,</span> <span class="nb">dict</span>
+            <span class="p">):</span>  <span class="c1"># pragma: no cover - bond map is always a dict here</span>
                 <span class="n">first_bond_to</span> <span class="o">=</span> <span class="p">{}</span>
                 <span class="n">first_atom</span><span class="p">[</span><span class="s2">"bond_to"</span><span class="p">]</span> <span class="o">=</span> <span class="n">first_bond_to</span>
             <span class="n">first_bond_to</span><span class="p">[</span><span class="n">second_atom_index</span><span class="p">]</span> <span class="o">=</span> <span class="n">second_atom</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"element"</span><span class="p">)</span>

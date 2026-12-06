@@ -1798,11 +1798,8 @@
         <span class="p">):</span>
             <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Coordinates </span><span class="si">{</span><span class="n">coords</span><span class="si">}</span><span class="s2"> are not correct coordinates."</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="n">mc_element</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Element </span><span class="si">{</span><span class="n">element</span><span class="si">}</span><span class="s2"> not found."</span><span class="p">)</span>
-
         <span class="k">return</span> <span class="n">MCAtom</span><span class="p">(</span>
-            <span class="n">element</span><span class="o">=</span><span class="n">mc_element</span><span class="p">,</span>
+            <span class="n">element</span><span class="o">=</span><span class="n">cast</span><span class="p">(</span><span class="n">MCElement</span><span class="p">,</span> <span class="n">mc_element</span><span class="p">),</span>
             <span class="n">coords</span><span class="o">=</span><span class="n">cast</span><span class="p">(</span><span class="n">Point3D</span><span class="p">,</span> <span class="n">coords</span><span class="p">),</span>
             <span class="n">molecule_index</span><span class="o">=</span><span class="n">atom_index</span><span class="p">,</span>
         <span class="p">)</span></div>

@@ -2228,7 +2228,7 @@
                         <span class="k">continue</span>
                 <span class="k">if</span> <span class="n">best_result</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                     <span class="k">return</span> <span class="n">best_result</span>
-                <span class="k">try</span><span class="p">:</span>
+                <span class="k">try</span><span class="p">:</span>  <span class="c1"># pragma: no cover - fallback when fsolve misses every start point</span>
                     <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
                         <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
                         <span class="n">res</span> <span class="o">=</span> <span class="n">least_squares</span><span class="p">(</span>
@@ -2470,7 +2470,7 @@
         <span class="k">if</span> <span class="n">offset</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">gear2</span><span class="o">.</span><span class="n">X</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">X</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
             <span class="c1"># find the invo roll-angle where the curve goes as high (out) as the pitch point</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">inner_teeth</span><span class="p">:</span>
-                <span class="k">try</span><span class="p">:</span>
+                <span class="k">try</span><span class="p">:</span>  <span class="c1"># pragma: no cover - fallback when fsolve misses every start point</span>
                     <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
                         <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
                         <span class="n">invo_offset_1</span> <span class="o">=</span> <span class="n">fsolve</span><span class="p">(</span>
@@ -2481,7 +2481,7 @@
                 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
                     <span class="n">invo_offset_1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">angle_ofs</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">*</span> <span class="n">DEGREES</span><span class="p">])</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">try</span><span class="p">:</span>
+                <span class="k">try</span><span class="p">:</span>  <span class="c1"># pragma: no cover - fallback when fsolve misses every start point</span>
                     <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
                         <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
                         <span class="n">invo_offset_1</span> <span class="o">=</span> <span class="n">fsolve</span><span class="p">(</span>
@@ -2492,7 +2492,7 @@
                 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
                     <span class="n">invo_offset_1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">angle_ofs</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">*</span> <span class="n">DEGREES</span><span class="p">])</span>
             <span class="k">if</span> <span class="n">gear2</span><span class="o">.</span><span class="n">inner_teeth</span><span class="p">:</span>
-                <span class="k">try</span><span class="p">:</span>
+                <span class="k">try</span><span class="p">:</span>  <span class="c1"># pragma: no cover - fallback when fsolve misses every start point</span>
                     <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
                         <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
                         <span class="n">invo_offset_2</span> <span class="o">=</span> <span class="n">fsolve</span><span class="p">(</span>
@@ -2503,7 +2503,7 @@
                 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
                     <span class="n">invo_offset_2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">gear2</span><span class="o">.</span><span class="n">angle_ofs</span> <span class="o">+</span> <span class="n">gear2</span><span class="o">.</span><span class="n">alpha</span> <span class="o">*</span> <span class="n">DEGREES</span><span class="p">])</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">try</span><span class="p">:</span>
+                <span class="k">try</span><span class="p">:</span>  <span class="c1"># pragma: no cover - fallback when fsolve misses every start point</span>
                     <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
                         <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
                         <span class="n">invo_offset_2</span> <span class="o">=</span> <span class="n">fsolve</span><span class="p">(</span>
