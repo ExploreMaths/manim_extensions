@@ -1,0 +1,418 @@
+{
+ "version": 1,
+ "cells": {
+  "dc57288b6c5cfe4afa406c91618148cd": {
+   "ok": true,
+   "stdout": "Traceback (most recent call last):\n  File \"manim_extensions/meshes/models/data_models/mesh.py\", line 124, in __init__\n    conv_vertices = np.array(vertices, dtype=float)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<string>\", line 2, in <module>\n  File \"manim_extensions/meshes/decorators.py\", line 76, in wrapper_func\n    return_value = func(*args, **kwargs)\n                   ^^^^^^^^^^^^^^^^^^^^^\n  File \"manim_extensions/meshes/decorators.py\", line 121, in wrapper_func\n    return_value = func(*args, **kwargs)\n                   ^^^^^^^^^^^^^^^^^^^^^\n  File \"manim_extensions/meshes/models/data_models/mesh.py\", line 132, in __init__\n    raise InvalidMeshException(\nmanim_extensions.meshes.exceptions.InvalidMeshException: Dimensional mismatch for vertices. All vertices should have the same number of dimensions."
+  },
+  "db39d989250c5bcd1831268707bc5999": {
+   "ok": true,
+   "stdout": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"manim_extensions/meshes/models/data_models/mesh.py\", line 621, in update_vertex\n    raise MeshIndexException(\nmanim_extensions.meshes.exceptions.MeshIndexException: Vertex index 5 out of range for vertices of length 2"
+  },
+  "88772788c2a29086c47f8813c8627d66": {
+   "ok": true,
+   "stdout": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"manim_extensions/meshes/models/data_models/mesh.py\", line 625, in update_vertex\n    raise InvalidTypeException(\nmanim_extensions.meshes.exceptions.InvalidTypeException: Vertex [[1 1 1]] has incorrect shape, expected 1D-like array."
+  },
+  "461d67428eed917f26e7cab49a80e32e": {
+   "ok": true,
+   "stdout": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"manim_extensions/meshes/decorators.py\", line 76, in wrapper_func\n    return_value = func(*args, **kwargs)\n                   ^^^^^^^^^^^^^^^^^^^^^\n  File \"manim_extensions/meshes/models/data_models/mesh.py\", line 569, in add_vertices\n    raise InvalidMeshDimensionsException(\nmanim_extensions.meshes.exceptions.InvalidMeshDimensionsException: Dimensions of new_vertices is expected to be ('N', 3) but was (1, 2)."
+  },
+  "5e2285d3f31362bd84628bb5be5eb9d6": {
+   "ok": true,
+   "stdout": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\n  File \"manim_extensions/meshes/models/manim_models/basic_mesh.py\", line 789, in move_vertices_to\n    raise InvalidShapeException(\nmanim_extensions.meshes.exceptions.InvalidShapeException: Size of new_positions is expected to be 3 but was 2."
+  },
+  "8281d8819dddb5582260e019cdc4034a": {
+   "ok": true,
+   "stdout": "Traceback (most recent call last):\n  File \"manim_extensions/meshes/params.py\", line 143, in get_param_or_default\n    ManimColor | bool | float | int, default[value][0](params[value])\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: could not convert string to float: 'not a number'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<string>\", line 2, in <module>\n  File \"manim_extensions/meshes/params.py\", line 146, in get_param_or_default\n    raise BadParameterException(\nmanim_extensions.meshes.exceptions.BadParameterException: Value edges_width does not have correct type <class 'float'> and can not be cast."
+  },
+  "2d88da83807edd0c3903df2b2e1373bd": {
+   "ok": true,
+   "stdout": "The given object is no VarArray"
+  },
+  "6dd1a48dbff83e6a0f0dbfca3e1d20be": {
+   "ok": true,
+   "stdout": "Usage: manim-chemistry [OPTIONS] COMMAND [ARGS]...\n\n  Command-line interface group for chemistry-related commands.\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  pubchem-molecule  Download molecule from pubchem."
+  },
+  "665974ab5e86cb01f294003cb19e274d": {
+   "ok": true,
+   "stdout": "Retrieving molecule data for ('acetone',).\nRetrieved molecule data for ('acetone',). Saving file(s) to . folder.\nFile ./acetone.sdf is ready!!\nFinished"
+  },
+  "7cc66a3e2a8230fa5a06b9002add16a5": {
+   "ok": true,
+   "stdout": "Retrieving molecule data for ('acetone', 'morphine').\nRetrieved molecule data for ('acetone', 'morphine'). Saving file(s) to . folder.\nFile ./acetone.sdf is ready!!\nFile ./morphine.sdf is ready!!\nFinished"
+  },
+  "8b34b04b1c532b7684142e610fc7db68": {
+   "ok": true,
+   "stdout": "Retrieving molecule data for ('CC(=O)C',).\nRetrieved molecule data for ('CC(=O)C',). Saving file(s) to . folder.\nFile ./CC__O_C.sdf is ready!!\nFinished"
+  },
+  "d48bbb1c525ac8ffcbc9f9f000aaaf93": {
+   "ok": true,
+   "stdout": "Retrieving molecule data for ('InChI=1S/C3H6O/c1-3(2)4/h1-2H3',).\nRetrieved molecule data for ('InChI=1S/C3H6O/c1-3(2)4/h1-2H3',). Saving file(s) to . folder.\nFile ./InChI_1S_C3H6O_c1-3_2_4_h1-2H3.sdf is ready!!\nFinished"
+  },
+  "3c072cf5d65819ea3671ade5a7a5627a": {
+   "ok": true,
+   "stdout": "Retrieving molecule data for ('CSCPPACGZOOCGX-UHFFFAOYSA-N',).\nRetrieved molecule data for ('CSCPPACGZOOCGX-UHFFFAOYSA-N',). Saving file(s) to . folder.\nFile ./CSCPPACGZOOCGX-UHFFFAOYSA-N.sdf is ready!!\nFinished"
+  },
+  "b82f878508219a2e718bae8109d342c4": {
+   "ok": true,
+   "stdout": "Retrieving molecule data for ('acetone',).\nRetrieved molecule data for ('acetone',). Saving file(s) to . folder.\nFile ./acetone.json is ready!!\nFinished"
+  },
+  "ddd93b87c313888b13bc27161097ad75": {
+   "ok": true,
+   "stdout": "Retrieving molecule data for ('acetone',).\nRetrieved molecule data for ('acetone',). Saving file(s) to . folder.\nFile ./acetone.sdf is ready!!\nFinished"
+  },
+  "ec21391b25f76e8c51312e328ab3bc58": {
+   "ok": true,
+   "stdout": "Retrieving molecule data for ('acetone',).\nRetrieved molecule data for ('acetone',). Saving file(s) to molecules folder.\nFile molecules/acetone.sdf is ready!!\nFinished"
+  },
+  "ddcdda0fdf0b38e57805091a835bcdeb": {
+   "ok": true,
+   "stdout": "Retrieving molecule data for ('acetone', 'morphine').\nRetrieved molecule data for ('acetone', 'morphine'). Saving file(s) to . folder.\nFile ./acetone.sdf is ready!!\nFile ./morphine.sdf is ready!!\nFinished"
+  },
+  "7cc18c3ffc98edda0e382c66ad58c856": {
+   "ok": true,
+   "stdout": "still works"
+  },
+  "0ca9677ccf2dd54c8c9b6e799304603a": {
+   "ok": true,
+   "stdout": "This feature requires 'not_installed_package'. Install it with: pip install manim_extensions[physics]"
+  },
+  "e68301c5bda0c09f3074d12b011175e7": {
+   "ok": true,
+   "stdout": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"manim_extensions/meshes/models/data_models/mesh.py\", line 406, in get_3d_vertices\n    raise InvalidRequestException(\nmanim_extensions.meshes.exceptions.InvalidRequestException: Can not Broadcast from 5-D Mesh to 3D Mesh."
+  },
+  "090e6a2db80335c322208c9fb848aa74": {
+   "ok": false,
+   "stdout": "",
+   "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'GraphMolecule' is not defined"
+  },
+  "8d353c81c8e4d3980b1f309d62b63ef0": {
+   "ok": true,
+   "stdout": "[ 0.2253  -0.0829   0.28435]"
+  },
+  "e46fcfe60cdccf9c2a296460ae650f88": {
+   "ok": true,
+   "stdout": "[-0.44805  0.10345  0.60255]"
+  },
+  "6c00a6a0a06920b4be9dbed5d8815f3e": {
+   "ok": true,
+   "stdout": "[ 0.2253 -0.0829  0.    ]"
+  },
+  "43cb7b32b4169dbc9b18663894c13014": {
+   "ok": true,
+   "stdout": "[0.67335 0.53955 0.     ]"
+  },
+  "373b527cc047f447dd6a7e541fdf8bd3": {
+   "ok": true,
+   "stdout": "[array([ 0.2253 , -0.0829 ,  0.28435]),\n array([-1.1214 ,  0.2898 ,  0.92075]),\n array([1.1214 , 1.162  , 0.21665])]"
+  },
+  "6bf99085145d321c1547501fa9f514ba": {
+   "ok": true,
+   "stdout": "[array([-0.44805,  0.10345,  0.60255]),\n array([0.67335, 0.53955, 0.2505 ]),\n array([ 0.10735, -0.35215, -0.4248 ])]"
+  },
+  "4f5362c121c12a8ed641e08575598835": {
+   "ok": true,
+   "stdout": "[array([ 0.2253, -0.0829,  0.    ]),\n array([-1.1214,  0.2898,  0.    ]),\n array([1.1214, 1.162 , 0.    ])]"
+  },
+  "3d9a0fa66e4217830fa051a511551483": {
+   "ok": true,
+   "stdout": "[array([0.67335, 0.53955, 0.     ]),\n array([ 0.10735, -0.35215,  0.     ]),\n array([ 0.5685 , -0.62245,  0.     ])]"
+  },
+  "b89a5acc81bdabb85cf4d92b2f6c3ca5": {
+   "ok": true,
+   "stdout": "{1: {'coords': array([2, 2, 0]), 'element': 'C'},\n 2: {'coords': array([2, 2, 0]), 'element': 'O'}}"
+  },
+  "e40d20a9327e8b79418be582dfd5bda7": {
+   "ok": true,
+   "stdout": "{0: {'bond_type': 1, 'from_atom_index': 1, 'to_atom_index': 2},\n 1: {'bond_type': 1, 'from_atom_index': 2, 'to_atom_index': 1}}"
+  },
+  "bb40c920cbe8b49acf95a9153ea51f82": {
+   "ok": true,
+   "stdout": "{1: {'coords': array([0., 0., 0.]), 'element': 'C'},\n 2: {'coords': array([1.2, 0.4, 0.3]), 'element': 'O'}}"
+  },
+  "aebe6b64daff8ee7c7c510c22464305c": {
+   "ok": true,
+   "stdout": "{0: {'bond_type': 2, 'from_atom_index': 1, 'to_atom_index': 2}}"
+  },
+  "de37b242bdf2b7623d3b9a4836ad5198": {
+   "ok": true,
+   "stdout": "{1: {'bond_to': {2: 'C'},\n     'coords': array([3.732, 0.75 , 0.   ]),\n     'element': 'O'},\n 2: {'bond_to': {1: 'O', 3: 'C', 4: 'C'},\n     'coords': array([2.866, 0.25 , 0.   ]),\n     'element': 'C'},\n 3: {'bond_to': {2: 'C', 5: 'H', 6: 'H', 7: 'H'},\n     'coords': array([2.  , 0.75, 0.  ]),\n     'element': 'C'},\n 4: {'bond_to': {2: 'C', 8: 'H', 9: 'H', 10: 'H'},\n     'coords': array([ 2.866, -0.75 ,  0.   ]),\n     'element': 'C'},\n 5: {'bond_to': {3: 'C'},\n     'coords': array([2.31  , 1.2869, 0.    ]),\n     'element': 'H'},\n 6: {'bond_to': {3: 'C'},\n     'coords': array([1.4631, 1.06  , 0.    ]),\n     'element': 'H'},\n 7: {'bond_to': {3: 'C'},\n     'coords': array([1.69  , 0.2131, 0.    ]),\n     'element': 'H'},\n 8: {'bond_to': {4: 'C'},\n     'coords': array([ 2.246, -0.75 ,  0.   ]),\n     'element': 'H'},\n 9: {'bond_to': {4: 'C'},\n     'coords': array([ 2.866, -1.37 ,  0.   ]),\n     'element': 'H'},\n 10: {'bond_to': {4: 'C'},\n      'coords': array([ 3.486, -0.75 ,  0.   ]),\n      'element': 'H'}}"
+  },
+  "938ce26397f9088920eeb858e44095ab": {
+   "ok": true,
+   "stdout": "{1: {'bond_type': '2',\n     'from_atom_index': 2,\n     'reacting_center_status': None,\n     'stereo': None,\n     'to_atom_index': 1,\n     'topology': None},\n 2: {'bond_type': '1',\n     'from_atom_index': 3,\n     'reacting_center_status': None,\n     'stereo': None,\n     'to_atom_index': 2,\n     'topology': None},\n 3: {'bond_type': '1',\n     'from_atom_index': 4,\n     'reacting_center_status': None,\n     'stereo': None,\n     'to_atom_index': 2,\n     'topology': None},\n 4: {'bond_type': '1',\n     'from_atom_index': 5,\n     'reacting_center_status': None,\n     'stereo': None,\n     'to_atom_index': 3,\n     'topology': None},\n 5: {'bond_type': '1',\n     'from_atom_index': 6,\n     'reacting_center_status': None,\n     'stereo': None,\n     'to_atom_index': 3,\n     'topology': None},\n 6: {'bond_type': '1',\n     'from_atom_index': 7,\n     'reacting_center_status': None,\n     'stereo': None,\n     'to_atom_index': 3,\n     'topology': None},\n 7: {'bond_type': '1',\n     'from_atom_index': 8,\n     'reacting_center_status': None,\n     'stereo': None,\n     'to_atom_index': 4,\n     'topology': None},\n 8: {'bond_type': '1',\n     'from_atom_index': 9,\n     'reacting_center_status': None,\n     'stereo': None,\n     'to_atom_index': 4,\n     'topology': None},\n 9: {'bond_type': '1',\n     'from_atom_index': 10,\n     'reacting_center_status': None,\n     'stereo': None,\n     'to_atom_index': 4,\n     'topology': None}}"
+  },
+  "72cf40bfc33b79c004cd90c09c78685c": {
+   "ok": true,
+   "stdout": "{1: {'bond_to': {2: 'O', 3: 'C'},\n     'coords': array([0., 0., 0.]),\n     'element': 'C'},\n 2: {'bond_to': {1: 'C'}, 'coords': array([1.5, 0. , 0. ]), 'element': 'O'},\n 3: {'bond_to': {1: 'C'}, 'coords': array([-1.,  1.,  0.]), 'element': 'C'}}"
+  },
+  "248c14e87ca09e1b90c7de28a8e29dc5": {
+   "ok": true,
+   "stdout": "{1: {'bond_type': '2',\n     'from_atom_index': 2,\n     'reacting_center_status': None,\n     'stereo': 0,\n     'to_atom_index': 1,\n     'topology': None},\n 2: {'bond_type': '1',\n     'from_atom_index': 3,\n     'reacting_center_status': None,\n     'stereo': 0,\n     'to_atom_index': 1,\n     'topology': None}}"
+  },
+  "4bd879f489406abcef3f788b59715f0e": {
+   "ok": true,
+   "stdout": "{1: {'coords': array([0., 0., 0.]), 'element': 'C'},\n 2: {'coords': array([1.2, 0.4, 0.3]), 'element': 'O'}}"
+  },
+  "9acfc01234da388dc3e60743affcfca8": {
+   "ok": true,
+   "stdout": "{0: {'bond_type': 2, 'from_atom_index': 1, 'to_atom_index': 2},\n 1: {'bond_type': 1, 'from_atom_index': 1, 'to_atom_index': 3}}"
+  },
+  "8719b5944fba22f98f69b9b0c5153ff9": {
+   "ok": true,
+   "stdout": "Retrieving molecule data for ('180',).\nRetrieved molecule data for ('180',). Saving file(s) to . folder.\nFile ./180.sdf is ready!!\nFinished"
+  },
+  "ba8f2a53f96bab16458f55459d88642b": {
+   "ok": true,
+   "stdout": "manim-radar (Manim Extensions) 1.0.7"
+  },
+  "c5feb881da53f3220024803b92dbf629": {
+   "ok": true,
+   "stdout": "  midnight  bg=#070B16  grid=#8B9BB8\n  aurora    bg=#04121A  grid=#7FB2AE\n  ember     bg=#140806  grid=#D8A48F\n  violet    bg=#0B0716  grid=#A79BC8\n  paper     bg=#F7F5F0  grid=#5B6472"
+  },
+  "9d0d407717c9879bae717a125ef62f23": {
+   "ok": true,
+   "stdout": "  neo       r=2.9  levels=5  rainbow outline, vertex dots, sweep beam\n  classic   r=3.2  levels=5  snap-in numbers\n  minimal   r=2.5  levels=4  vertex dots"
+  },
+  "78f4eb3d66134ab39979c8ba758275e6": {
+   "ok": true,
+   "stdout": "demo scene:  manim_extensions.radar.legacy.RadarV2Scene\nrender it with:  manim-radar demo --render"
+  },
+  "518cc5537782ce449da876034e22c500": {
+   "ok": true,
+   "stdout": "manim-rubikscube (Manim Extensions) v1.0.7"
+  },
+  "2c341eb4bbc2606315d4564413bb2ad6": {
+   "ok": true,
+   "stdout": "[0. 0. 0.]"
+  },
+  "1b421b64ef7c30bd01309ca10f9857b8": {
+   "ok": true,
+   "stdout": "[array([-1.25,  0.  ,  0.  ]), array([0., 0., 0.]), array([1.25, 0.  , 0.  ])]"
+  },
+  "8bfe8ae7a75ae99a77f577d1f168ff2b": {
+   "ok": true,
+   "stdout": "3.000"
+  },
+  "c679f5985196a22bd82a5cd35c60c5e6": {
+   "ok": true,
+   "stdout": "9.425"
+  },
+  "d41ea8027b29604c0f454c1f37b42fc5": {
+   "ok": true,
+   "stdout": "7.069"
+  },
+  "5be31781dff363bf73bac0c9b22ce653": {
+   "ok": true,
+   "stdout": "2.121"
+  },
+  "c330566b82176a9b1ee531bededf48ba": {
+   "ok": true,
+   "stdout": "1.061"
+  },
+  "48b2be9dc27e5d9ee3176fc0d193bc22": {
+   "ok": true,
+   "stdout": "2.000"
+  },
+  "421b7288493eee6dd0b45de62ba2632d": {
+   "ok": true,
+   "stdout": "1.000"
+  },
+  "9cc5b50aecf049c13f6f721cf3f9287b": {
+   "ok": true,
+   "stdout": "1.732"
+  },
+  "f03b4f4b6b4c459f8d3ca2ec1d619729": {
+   "ok": true,
+   "stdout": "0.866"
+  },
+  "f5bc157ec9308c986d385cb5db8105e1": {
+   "ok": true,
+   "stdout": "[array([-1.73205081,  0.        ,  0.        ]), array([1.73205081, 0.        , 0.        ])]"
+  },
+  "91a87e32a4ed34582aa2cb83321baca2": {
+   "ok": true,
+   "stdout": "6.283"
+  },
+  "7990f0dc4e36094d055858c38f5bd516": {
+   "ok": true,
+   "stdout": "9.688"
+  },
+  "702866b7f42209ef372721a186575d3a": {
+   "ok": true,
+   "stdout": "2.800"
+  },
+  "1f7cf9b35aa463076bb16f32010ff80f": {
+   "ok": true,
+   "stdout": "2.800"
+  },
+  "272b34b119863d56279f91f3a5da5a43": {
+   "ok": true,
+   "stdout": "0.829"
+  },
+  "14d8160bab4d920ed2d7754cd16b6004": {
+   "ok": true,
+   "stdout": "1.680"
+  },
+  "686ae4d31139dd868f7493372e216376": {
+   "ok": true,
+   "stdout": "1.176"
+  },
+  "1454f7a9d03ad6ef8148e30a04534265": {
+   "ok": true,
+   "stdout": "3.393"
+  },
+  "51acfe8516351b7c33f87c771950d52e": {
+   "ok": true,
+   "stdout": "1.000"
+  },
+  "ecec87aeec134d132ee5eaa13e26ac74": {
+   "ok": true,
+   "stdout": "0.700"
+  },
+  "3ee1cfe57a97ecff407f9006bdca819b": {
+   "ok": true,
+   "stdout": "1.400"
+  },
+  "31e3529c79f81bfe567e4ee38e42072f": {
+   "ok": true,
+   "stdout": "0.735"
+  },
+  "a97da491b19cc0c369a1ccc45aa8f4b8": {
+   "ok": true,
+   "stdout": "[[-2. -1.  0.]\n [ 2. -1.  0.]\n [ 1.  1.  0.]\n [-1.  1.  0.]]"
+  },
+  "873cab8fcb2a2b42d9c1158b4c679eef": {
+   "ok": true,
+   "stdout": "[4.0, 2.23606797749979, 2.0, 2.23606797749979]"
+  },
+  "b3e81ccbb4418f7886c6e30a0e65e8eb": {
+   "ok": true,
+   "stdout": "10.472"
+  },
+  "cc3d3b702ef0b9ff97e1deea1167505d": {
+   "ok": true,
+   "stdout": "[1.1071487178499921, 1.1071487178499921, 2.0344439356838993, 2.0344439356838993]"
+  },
+  "c33f182c56e6b16663f1f3d155026304": {
+   "ok": true,
+   "stdout": "6.000"
+  },
+  "8b3f42ee60f66d86ed280ea1cc84d2c6": {
+   "ok": true,
+   "stdout": "True"
+  },
+  "a56bb7a6cb54bd0cc3e83d0aec0d2ae1": {
+   "ok": true,
+   "stdout": "[[ 2.22044605e-16  1.00000000e+00  0.00000000e+00]\n [-8.66025404e-01 -5.00000000e-01  0.00000000e+00]\n [ 8.66025404e-01 -5.00000000e-01  0.00000000e+00]]"
+  },
+  "4c91325012a7d876d0726cae9dd8cc2c": {
+   "ok": true,
+   "stdout": "[1.7320508075688772, 1.7320508075688774, 1.7320508075688772]"
+  },
+  "4e2162856aff6b1476dccfb8bea851a3": {
+   "ok": true,
+   "stdout": "5.196"
+  },
+  "1782de2684da187177cf14ceaf483a85": {
+   "ok": true,
+   "stdout": "[1.0471975512928227, 1.0471975512928229, 1.0471975512928227]"
+  },
+  "eecebe462619fabd07384aa30be32e47": {
+   "ok": true,
+   "stdout": "1.299"
+  },
+  "b30531d5c9e7f78985f7dcf351c89ac2": {
+   "ok": true,
+   "stdout": "[-1.48029737e-16 -3.70074342e-17  0.00000000e+00]"
+  },
+  "3ec8c2bd8a8d761ef48712e0661b8eaf": {
+   "ok": true,
+   "stdout": "[-4.27325041e-17  2.13662521e-17  0.00000000e+00]"
+  },
+  "bc2218ea8f777e0b2f82a5feb45914d1": {
+   "ok": true,
+   "stdout": "[-1.70930017e-16 -8.54650083e-17  0.00000000e+00]"
+  },
+  "5c482d8708d274722c035bfcb893464c": {
+   "ok": true,
+   "stdout": "[-3.58624202e-16 -1.53754807e-16  0.00000000e+00]"
+  },
+  "f39470f7f3d630ac543c9aedd3ca14c3": {
+   "ok": true,
+   "stdout": "1.000"
+  },
+  "a8d160e4cd9a49296443c85dc2098298": {
+   "ok": true,
+   "stdout": "0.500"
+  },
+  "0f0e90a026a1f0052f7b29a5f3b95301": {
+   "ok": true,
+   "stdout": "acute equilateral"
+  },
+  "8586ca37bfec6217d089bb352528b415": {
+   "ok": true,
+   "stdout": "[[ 1.30000000e+00  0.00000000e+00  0.00000000e+00]\n [ 6.50000000e-01  1.12583302e+00  0.00000000e+00]\n [-6.50000000e-01  1.12583302e+00  0.00000000e+00]\n [-1.30000000e+00  1.59204084e-16  0.00000000e+00]\n [-6.50000000e-01 -1.12583302e+00  0.00000000e+00]\n [ 6.50000000e-01 -1.12583302e+00  0.00000000e+00]]"
+  },
+  "6e3602edd88c6ba2f25723263a44f0da": {
+   "ok": true,
+   "stdout": "1.300"
+  },
+  "659f7a1a7971aad14dc062163dff8d97": {
+   "ok": true,
+   "stdout": "1.126"
+  },
+  "f0d94d850938dfa609a07cebbe9ee2e6": {
+   "ok": true,
+   "stdout": "1.300"
+  },
+  "932a6de77aed4867dd6e7e9935056e1f": {
+   "ok": true,
+   "stdout": "2.094"
+  },
+  "62ae147f9460600952ef1712f7b2fe73": {
+   "ok": true,
+   "stdout": "1.047"
+  },
+  "0ccf5e1372b4e7141127c2c3b92a688c": {
+   "ok": true,
+   "stdout": "1.047"
+  },
+  "f8346dfab8a356a1698bcf7393331dd5": {
+   "ok": true,
+   "stdout": "9"
+  },
+  "6417b9732a5e5500d6540042045e563c": {
+   "ok": true,
+   "stdout": "[2.25166604983954, 2.6]"
+  },
+  "6e8ab4c616041760cd83129574334bbe": {
+   "ok": true,
+   "stdout": "4.391"
+  },
+  "071b67402a96a076b3b38ea0e6bf2b9f": {
+   "ok": true,
+   "stdout": "3.847"
+  },
+  "53e4c55a53744c957fdddafa0d441435": {
+   "ok": true,
+   "stdout": "0.974"
+  },
+  "4e780ceb9af18d710995ee80277ce3ce": {
+   "ok": true,
+   "stdout": "6.120"
+  },
+  "d2e9d5e6bd332fd7d3ab503721d88e51": {
+   "ok": true,
+   "stdout": "1.571"
+  },
+  "9128ff417f670d3196f87e49ff2f83ea": {
+   "ok": true,
+   "stdout": "1.571"
+  },
+  "619177beccc9cf029534eb01e42842a5": {
+   "ok": true,
+   "stdout": "0.000"
+  }
+ }
+}
