@@ -72,7 +72,9 @@ except Exception:  # pragma: no cover - manim not installed
 
 try:
     from importlib.metadata import version as _version
-except ImportError:  # pragma: no cover
+except (
+    ImportError
+):  # pragma: no cover - stdlib importlib.metadata exists on Python 3.11+
     from importlib_metadata import version as _version  # type: ignore[import-not-found,no-redef]
 
 try:

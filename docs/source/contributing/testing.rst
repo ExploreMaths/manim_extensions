@@ -10,6 +10,8 @@ Running the tests
 
 * Tests live in ``tests/`` and use **pytest**.
 * CI requires **>= 90% coverage** (``--cov-fail-under=90``).
+* Coverage exclusions use ``# pragma: no cover - <reason>``: always state why
+  the branch is unreachable or defensive, never leave a bare pragma.
 * Tests run under ``xvfb-run`` because Manim needs a display.
 * The test matrix covers Python 3.11–3.15.
 

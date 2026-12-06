@@ -897,7 +897,9 @@ class RadarReveal(Animation):
         if self._ring is not None:
             try:
                 self.chart.remove(self._ring)
-            except ValueError:  # pragma: no cover
+            except (
+                ValueError
+            ):  # pragma: no cover - removing an already-detached ring is a no-op
                 pass
             self._ring = None
         super().clean_up_from_scene(scene)
@@ -1014,7 +1016,9 @@ class RadarBurstIn(Animation):
         if self._ring is not None:
             try:
                 self.chart.remove(self._ring)
-            except ValueError:  # pragma: no cover
+            except (
+                ValueError
+            ):  # pragma: no cover - removing an already-detached ring is a no-op
                 pass
             self._ring = None
         super().clean_up_from_scene(scene)
@@ -1216,7 +1220,9 @@ class GlitchFlash(Animation):
         if self._bars is not None:
             try:
                 self.chart.remove(self._bars)
-            except ValueError:  # pragma: no cover
+            except (
+                ValueError
+            ):  # pragma: no cover - removing already-detached bars is a no-op
                 pass
             self._bars = None
         super().clean_up_from_scene(scene)
