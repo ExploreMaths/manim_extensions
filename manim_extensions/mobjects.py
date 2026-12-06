@@ -474,7 +474,9 @@ class FileTree(Code):
         prefix = this_line[:content_start]
         begin_index = len(prefix.replace(" ", ""))
 
-        if not self.submobjects[0]:  # pragma: no cover - Code emits one submobject per line
+        if not self.submobjects[
+            0
+        ]:  # pragma: no cover - Code emits one submobject per line
             return Wait(0)
 
         content = self.submobjects[0][line][begin_index:]

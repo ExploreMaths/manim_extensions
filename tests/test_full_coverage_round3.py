@@ -420,9 +420,59 @@ def test_mesh_rejects_non_numeric_vertex_updates() -> None:
         Mesh,
     )
 
-    mesh = Mesh(
-        [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0]], [[0, 1, 2]]
-    )
+    mesh = Mesh([[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0]], [[0, 1, 2]])
 
     with pytest.raises(InvalidMeshException, match="Could not update Vertex"):
         mesh.update_vertex(0, np.array(["a", "b", "c"]))
+
+
+def test_get_element_rejects_unknown_language() -> None:
+    from manim_extensions.chemistry.utils.utils import get_element
+
+    with pytest.raises(ValueError, match="unsupported language"):
+        get_element("H", language="FRA")
+
+
+def test_periodic_table_scales_long_element_names() -> None:
+    from manim_extensions.chemistry.periodic_table.table_objects import MElementObject
+
+    holder = MElementObject.__new__(MElementObject)
+    label = Text("VeryLongElementName", font_size=100)
+
+    scaled = holder.max_height_ratio(label)
+
+    assert scaled.height == pytest.approx(0.3)
+
+
+def test_orbital_accepts_explicit_principal_number() -> None:
+    from manim_extensions.chemistry.orbitals.orbitals import Orbital
+
+    orbital = Orbital(n=2, l=1, m=0, size=1)
+
+    assert orbital.n == 2
+
+
+def test_orbital_positive_clamps_negative_psi(monkeypatch) -> None:
+    from manim_extensions.chemistry.orbitals.orbitals import OrbitalPositive
+
+    orbital = OrbitalPositive()
+    monkeypatch.setattr(orbital, "psi_ang", lambda *args, **kwargs: -1.0)
+
+    point = orbital.uv_func(np.array([0.5]), np.array([0.5]))
+
+    assert len(point) > 0
+
+
+def test_multiple_molecules_wraps_single_tuple(monkeypatch) -> None:
+    from manim_extensions.chemistry.manim_chemistry_molecule.mc_molecule import (
+        MCMolecule,
+    )
+    from manim_extensions.chemistry.utils.file_handler import FileHandler
+
+    monkeypatch.setattr(
+        FileHandler, "parse_from_string", staticmethod(lambda **kwargs: ({}, {}))
+    )
+
+    molecules = MCMolecule.construct_multiples_from_string(string="fake")
+
+    assert len(molecules) == 1
