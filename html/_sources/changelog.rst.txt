@@ -4,10 +4,10 @@
 Changelog
 =========
 
-v1.0.7 :bdg-primary-line:`In Development`
+v1.0.7 :bdg-success-line:`Latest`
 -----------------------------------------
 
-Added (24)
+Added (26)
 ~~~~~~~~~~
 
 * Module docstrings now describe only; ``validate-docstrings`` rejects
@@ -139,6 +139,14 @@ Added (24)
   over its public classes. A generator maintains the blocks and registers a
   ``validate-inheritance-diagrams`` check that fails when a page drifts out of
   sync with the source tree.
+* The test suite now reaches 100% statement coverage across 22,738
+  statements, and the coverage badges report the exact total (the CI floor
+  remains 90%). Edge-case tests were consolidated into named modules such as
+  ``tests/test_edge_case_branches.py`` and the ``test_hard_branch_*`` files;
+  no ``roundX`` filenames remain.
+* ``workflow/validate_pragma_reasons.py`` and a new ``static`` check require
+  every ``# pragma: no cover`` to carry a ``- <reason>`` suffix, and the
+  contributor guide documents the rule.
 
 Changed (38)
 ~~~~~~~~~~~~
@@ -273,17 +281,6 @@ Changed (38)
 * Module references across the changelog and reference pages now use
   explicit ``:mod:`` roles instead of relying on the auto-linker, so they
   stay linked when a module name also names a submodule.
-* Removed the 14 empty per-module extras
-  (:mod:`~manim_extensions.algorithm`, :mod:`~manim_extensions.arabic`,
-  :mod:`~manim_extensions.circuit`, :mod:`~manim_extensions.compass`,
-  :mod:`~manim_extensions.data_structures`, :mod:`~manim_extensions.economics`,
-  :mod:`~manim_extensions.fontawesome`, :mod:`~manim_extensions.gearbox`,
-  :mod:`~manim_extensions.mindmap`, :mod:`~manim_extensions.mobject_svg`,
-  :mod:`~manim_extensions.sequence_diagram`, :mod:`~manim_extensions.table`,
-  :mod:`~manim_extensions.tikz`, :mod:`~manim_extensions.weighted_line`). Those
-  modules need no third-party packages and install with the base package;
-  ``all`` now lists only extras that actually declare dependencies, and the
-  installation page documents the reduced set.
 * ``validate.yml`` now runs its 22 checks in five dependency-based jobs
   (static, package, layout, lint and audit), so one job installs the
   environment once for every check that needs it. ``workflow/run_checks.py``
@@ -352,11 +349,13 @@ Changed (38)
   bond count instead of looking up the atom in it, :class:`~manim_extensions.chemistry.manim_chemistry_molecule.mc_molecule.MCMolecule` no longer
   calls ``copy`` on a ``dict_values`` view, :class:`~manim_extensions.algorithm.array.Array` slices return node
   objects again, and ``manim.utils.polylabel.Polygon`` receives its points as separate arguments.
-* The changelog entry for ``validate-types`` in the *Added* section above is
-  updated to describe the package-wide check rather than the first-party
-  allowlist.
+* Coverage work removed branches that could not be reached:
+  ``cad_drawing_utils.dimensions`` lost a redundant stroke-width fallback and
+  ``doc_directive`` an unreachable ``elif``/``raise`` pair. Remaining
+  defensive branches are annotated with a justified coverage pragma, such as
+  the gearbox least-squares fallback.
 
-Removed (3)
+Removed (2)
 ~~~~~~~~~~~
 
 * Dropped ``MathTexLine``, ``MathTexBrace`` and ``MathTexDoublearrow``. Each
@@ -364,8 +363,19 @@ Removed (3)
   ``VGroup`` next to ``formula.next_to(primitive, direction)``; write that
   with ``VGroup`` and ``next_to`` directly instead. The inconsistently
   spelled ``MathTexDoublearrow`` name disappears with them.
+* Removed the 14 empty per-module extras
+  (:mod:`~manim_extensions.algorithm`, :mod:`~manim_extensions.arabic`,
+  :mod:`~manim_extensions.circuit`, :mod:`~manim_extensions.compass`,
+  :mod:`~manim_extensions.data_structures`, :mod:`~manim_extensions.economics`,
+  :mod:`~manim_extensions.fontawesome`, :mod:`~manim_extensions.gearbox`,
+  :mod:`~manim_extensions.mindmap`, :mod:`~manim_extensions.mobject_svg`,
+  :mod:`~manim_extensions.sequence_diagram`, :mod:`~manim_extensions.table`,
+  :mod:`~manim_extensions.tikz`, :mod:`~manim_extensions.weighted_line`). Those
+  modules need no third-party packages and install with the base package;
+  ``all`` now lists only extras that declare dependencies, and the
+  installation page documents the reduced set.
 
-Fixed (21)
+Fixed (23)
 ~~~~~~~~~~
 
 * The docs renderer now fails a static example whose PNG is a single flat
@@ -465,8 +475,14 @@ Fixed (21)
   ``manim-mobject-svg`` with ``--ignore-requires-python``. Both that plugin
   and ``manim-nerdfont-icons`` are vendored as package submodules and need
   no separate installation.
+* :class:`~manim_extensions.machine_learning.decision_tree.decision_tree_embedding.DecisionTreeEmbedding`
+  passed ``reverse=True`` to ``FadeIn``, which does not accept that argument;
+  the unfade now uses ``FadeOut``.
+* :meth:`~manim_extensions.machine_learning.neural_network.layers.convolutional_2d_to_convolutional_2d.Filters.make_pulse_animation`
+  passed ``color`` and ``z_index`` to ``ShowPassingFlash``, which rejects
+  both; the pulse now colours its mobject with ``set_color`` instead.
 
-v1.0.6 :bdg-success-line:`Latest`
+v1.0.6
 -----------------------------------------
 
 Added (18)

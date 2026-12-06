@@ -1526,10 +1526,10 @@
         <article role="main" id="furo-main-content">
           <section id="changelog">
 <h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">¶</a></h1>
-<section id="v1-0-7-in-development">
-<h2>v1.0.7 <span class="sd-sphinx-override sd-badge sd-outline-primary sd-text-primary">In Development</span><a class="headerlink" href="#v1-0-7-in-development" title="Link to this heading">¶</a></h2>
-<section id="added-24">
-<h3>Added (24)<a class="headerlink" href="#added-24" title="Link to this heading">¶</a></h3>
+<section id="v1-0-7-latest">
+<h2>v1.0.7 <span class="sd-sphinx-override sd-badge sd-outline-success sd-text-success">Latest</span><a class="headerlink" href="#v1-0-7-latest" title="Link to this heading">¶</a></h2>
+<section id="added-26">
+<h3>Added (26)<a class="headerlink" href="#added-26" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Module docstrings now describe only; <code class="docutils literal notranslate"><span class="pre">validate-docstrings</span></code> rejects
 <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">manim::</span></code> / <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">code-block::</span></code> blocks, doctest prompts and code
@@ -1659,6 +1659,14 @@ circumcircle and the incircle.</p></li>
 over its public classes. A generator maintains the blocks and registers a
 <code class="docutils literal notranslate"><span class="pre">validate-inheritance-diagrams</span></code> check that fails when a page drifts out of
 sync with the source tree.</p></li>
+<li><p>The test suite now reaches 100% statement coverage across 22,738
+statements, and the coverage badges report the exact total (the CI floor
+remains 90%). Edge-case tests were consolidated into named modules such as
+<code class="docutils literal notranslate"><span class="pre">tests/test_edge_case_branches.py</span></code> and the <code class="docutils literal notranslate"><span class="pre">test_hard_branch_*</span></code> files;
+no <code class="docutils literal notranslate"><span class="pre">roundX</span></code> filenames remain.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">workflow/validate_pragma_reasons.py</span></code> and a new <code class="docutils literal notranslate"><span class="pre">static</span></code> check require
+every <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">pragma:</span> <span class="pre">no</span> <span class="pre">cover</span></code> to carry a <code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">&lt;reason&gt;</span></code> suffix, and the
+contributor guide documents the rule.</p></li>
 </ul>
 </section>
 <section id="changed-38">
@@ -1792,17 +1800,6 @@ instead of one long line.</p></li>
 <li><p>Module references across the changelog and reference pages now use
 explicit <code class="docutils literal notranslate"><span class="pre">:mod:</span></code> roles instead of relying on the auto-linker, so they
 stay linked when a module name also names a submodule.</p></li>
-<li><p>Removed the 14 empty per-module extras
-(<a class="reference internal" href="reference/algorithm/index.html#module-manim_extensions.algorithm" title="manim_extensions.algorithm"><code class="xref py py-mod docutils literal notranslate"><span class="pre">algorithm</span></code></a>, <a class="reference internal" href="reference/arabic/index.html#module-manim_extensions.arabic" title="manim_extensions.arabic"><code class="xref py py-mod docutils literal notranslate"><span class="pre">arabic</span></code></a>,
-<a class="reference internal" href="reference/circuit/index.html#module-manim_extensions.circuit" title="manim_extensions.circuit"><code class="xref py py-mod docutils literal notranslate"><span class="pre">circuit</span></code></a>, <a class="reference internal" href="reference/compass/index.html#module-manim_extensions.compass" title="manim_extensions.compass"><code class="xref py py-mod docutils literal notranslate"><span class="pre">compass</span></code></a>,
-<a class="reference internal" href="reference/data_structures/index.html#module-manim_extensions.data_structures" title="manim_extensions.data_structures"><code class="xref py py-mod docutils literal notranslate"><span class="pre">data_structures</span></code></a>, <a class="reference internal" href="reference/economics/index.html#module-manim_extensions.economics" title="manim_extensions.economics"><code class="xref py py-mod docutils literal notranslate"><span class="pre">economics</span></code></a>,
-<a class="reference internal" href="reference/fontawesome/index.html#module-manim_extensions.fontawesome" title="manim_extensions.fontawesome"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fontawesome</span></code></a>, <a class="reference internal" href="reference/gearbox/index.html#module-manim_extensions.gearbox" title="manim_extensions.gearbox"><code class="xref py py-mod docutils literal notranslate"><span class="pre">gearbox</span></code></a>,
-<a class="reference internal" href="reference/mindmap/index.html#module-manim_extensions.mindmap" title="manim_extensions.mindmap"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mindmap</span></code></a>, <a class="reference internal" href="reference/mobject_svg/index.html#module-manim_extensions.mobject_svg" title="manim_extensions.mobject_svg"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mobject_svg</span></code></a>,
-<a class="reference internal" href="reference/sequence_diagram/index.html#module-manim_extensions.sequence_diagram" title="manim_extensions.sequence_diagram"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sequence_diagram</span></code></a>, <a class="reference internal" href="reference/table/index.html#module-manim_extensions.table" title="manim_extensions.table"><code class="xref py py-mod docutils literal notranslate"><span class="pre">table</span></code></a>,
-<a class="reference internal" href="reference/tikz/index.html#module-manim_extensions.tikz" title="manim_extensions.tikz"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tikz</span></code></a>, <a class="reference internal" href="reference/weighted_line/index.html#module-manim_extensions.weighted_line" title="manim_extensions.weighted_line"><code class="xref py py-mod docutils literal notranslate"><span class="pre">weighted_line</span></code></a>). Those
-modules need no third-party packages and install with the base package;
-<code class="docutils literal notranslate"><span class="pre">all</span></code> now lists only extras that actually declare dependencies, and the
-installation page documents the reduced set.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">validate.yml</span></code> now runs its 22 checks in five dependency-based jobs
 (static, package, layout, lint and audit), so one job installs the
 environment once for every check that needs it. <code class="docutils literal notranslate"><span class="pre">workflow/run_checks.py</span></code>
@@ -1871,23 +1868,36 @@ callers unpack, <a class="reference internal" href="reference/chemistry/twoD/ato
 bond count instead of looking up the atom in it, <a class="reference internal" href="reference/chemistry/manim_chemistry_molecule/mc_molecule.MCMolecule.html#manim_extensions.chemistry.manim_chemistry_molecule.mc_molecule.MCMolecule" title="manim_extensions.chemistry.manim_chemistry_molecule.mc_molecule.MCMolecule"><code class="xref py py-class docutils literal notranslate"><span class="pre">MCMolecule</span></code></a> no longer
 calls <code class="docutils literal notranslate"><span class="pre">copy</span></code> on a <code class="docutils literal notranslate"><span class="pre">dict_values</span></code> view, <a class="reference internal" href="reference/algorithm/array.Array.html#manim_extensions.algorithm.array.Array" title="manim_extensions.algorithm.array.Array"><code class="xref py py-class docutils literal notranslate"><span class="pre">Array</span></code></a> slices return node
 objects again, and <code class="docutils literal notranslate"><span class="pre">manim.utils.polylabel.Polygon</span></code> receives its points as separate arguments.</p></li>
-<li><p>The changelog entry for <code class="docutils literal notranslate"><span class="pre">validate-types</span></code> in the <em>Added</em> section above is
-updated to describe the package-wide check rather than the first-party
-allowlist.</p></li>
+<li><p>Coverage work removed branches that could not be reached:
+<code class="docutils literal notranslate"><span class="pre">cad_drawing_utils.dimensions</span></code> lost a redundant stroke-width fallback and
+<code class="docutils literal notranslate"><span class="pre">doc_directive</span></code> an unreachable <code class="docutils literal notranslate"><span class="pre">elif</span></code>/<code class="docutils literal notranslate"><span class="pre">raise</span></code> pair. Remaining
+defensive branches are annotated with a justified coverage pragma, such as
+the gearbox least-squares fallback.</p></li>
 </ul>
 </section>
-<section id="removed-3">
-<h3>Removed (3)<a class="headerlink" href="#removed-3" title="Link to this heading">¶</a></h3>
+<section id="removed-2">
+<h3>Removed (2)<a class="headerlink" href="#removed-2" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Dropped <code class="docutils literal notranslate"><span class="pre">MathTexLine</span></code>, <code class="docutils literal notranslate"><span class="pre">MathTexBrace</span></code> and <code class="docutils literal notranslate"><span class="pre">MathTexDoublearrow</span></code>. Each
 only wrapped a primitive (<code class="docutils literal notranslate"><span class="pre">Line</span></code>, <code class="docutils literal notranslate"><span class="pre">Brace</span></code>, <code class="docutils literal notranslate"><span class="pre">DoubleArrow</span></code>) in a
 <code class="docutils literal notranslate"><span class="pre">VGroup</span></code> next to <code class="docutils literal notranslate"><span class="pre">formula.next_to(primitive,</span> <span class="pre">direction)</span></code>; write that
 with <code class="docutils literal notranslate"><span class="pre">VGroup</span></code> and <code class="docutils literal notranslate"><span class="pre">next_to</span></code> directly instead. The inconsistently
 spelled <code class="docutils literal notranslate"><span class="pre">MathTexDoublearrow</span></code> name disappears with them.</p></li>
+<li><p>Removed the 14 empty per-module extras
+(<a class="reference internal" href="reference/algorithm/index.html#module-manim_extensions.algorithm" title="manim_extensions.algorithm"><code class="xref py py-mod docutils literal notranslate"><span class="pre">algorithm</span></code></a>, <a class="reference internal" href="reference/arabic/index.html#module-manim_extensions.arabic" title="manim_extensions.arabic"><code class="xref py py-mod docutils literal notranslate"><span class="pre">arabic</span></code></a>,
+<a class="reference internal" href="reference/circuit/index.html#module-manim_extensions.circuit" title="manim_extensions.circuit"><code class="xref py py-mod docutils literal notranslate"><span class="pre">circuit</span></code></a>, <a class="reference internal" href="reference/compass/index.html#module-manim_extensions.compass" title="manim_extensions.compass"><code class="xref py py-mod docutils literal notranslate"><span class="pre">compass</span></code></a>,
+<a class="reference internal" href="reference/data_structures/index.html#module-manim_extensions.data_structures" title="manim_extensions.data_structures"><code class="xref py py-mod docutils literal notranslate"><span class="pre">data_structures</span></code></a>, <a class="reference internal" href="reference/economics/index.html#module-manim_extensions.economics" title="manim_extensions.economics"><code class="xref py py-mod docutils literal notranslate"><span class="pre">economics</span></code></a>,
+<a class="reference internal" href="reference/fontawesome/index.html#module-manim_extensions.fontawesome" title="manim_extensions.fontawesome"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fontawesome</span></code></a>, <a class="reference internal" href="reference/gearbox/index.html#module-manim_extensions.gearbox" title="manim_extensions.gearbox"><code class="xref py py-mod docutils literal notranslate"><span class="pre">gearbox</span></code></a>,
+<a class="reference internal" href="reference/mindmap/index.html#module-manim_extensions.mindmap" title="manim_extensions.mindmap"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mindmap</span></code></a>, <a class="reference internal" href="reference/mobject_svg/index.html#module-manim_extensions.mobject_svg" title="manim_extensions.mobject_svg"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mobject_svg</span></code></a>,
+<a class="reference internal" href="reference/sequence_diagram/index.html#module-manim_extensions.sequence_diagram" title="manim_extensions.sequence_diagram"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sequence_diagram</span></code></a>, <a class="reference internal" href="reference/table/index.html#module-manim_extensions.table" title="manim_extensions.table"><code class="xref py py-mod docutils literal notranslate"><span class="pre">table</span></code></a>,
+<a class="reference internal" href="reference/tikz/index.html#module-manim_extensions.tikz" title="manim_extensions.tikz"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tikz</span></code></a>, <a class="reference internal" href="reference/weighted_line/index.html#module-manim_extensions.weighted_line" title="manim_extensions.weighted_line"><code class="xref py py-mod docutils literal notranslate"><span class="pre">weighted_line</span></code></a>). Those
+modules need no third-party packages and install with the base package;
+<code class="docutils literal notranslate"><span class="pre">all</span></code> now lists only extras that declare dependencies, and the
+installation page documents the reduced set.</p></li>
 </ul>
 </section>
-<section id="fixed-21">
-<h3>Fixed (21)<a class="headerlink" href="#fixed-21" title="Link to this heading">¶</a></h3>
+<section id="fixed-23">
+<h3>Fixed (23)<a class="headerlink" href="#fixed-23" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>The docs renderer now fails a static example whose PNG is a single flat
 background instead of caching or publishing a black frame.  Six animated
@@ -1986,11 +1996,17 @@ four-dimensional meshes are now supported.</p></li>
 <code class="docutils literal notranslate"><span class="pre">manim-mobject-svg</span></code> with <code class="docutils literal notranslate"><span class="pre">--ignore-requires-python</span></code>. Both that plugin
 and <code class="docutils literal notranslate"><span class="pre">manim-nerdfont-icons</span></code> are vendored as package submodules and need
 no separate installation.</p></li>
+<li><p><a class="reference internal" href="reference/machine_learning/decision_tree/decision_tree_embedding.DecisionTreeEmbedding.html#manim_extensions.machine_learning.decision_tree.decision_tree_embedding.DecisionTreeEmbedding" title="manim_extensions.machine_learning.decision_tree.decision_tree_embedding.DecisionTreeEmbedding"><code class="xref py py-class docutils literal notranslate"><span class="pre">DecisionTreeEmbedding</span></code></a>
+passed <code class="docutils literal notranslate"><span class="pre">reverse=True</span></code> to <code class="docutils literal notranslate"><span class="pre">FadeIn</span></code>, which does not accept that argument;
+the unfade now uses <code class="docutils literal notranslate"><span class="pre">FadeOut</span></code>.</p></li>
+<li><p><a class="reference internal" href="reference/machine_learning/neural_network/layers/convolutional_2d_to_convolutional_2d.Filters.html#manim_extensions.machine_learning.neural_network.layers.convolutional_2d_to_convolutional_2d.Filters.make_pulse_animation" title="manim_extensions.machine_learning.neural_network.layers.convolutional_2d_to_convolutional_2d.Filters.make_pulse_animation"><code class="xref py py-meth docutils literal notranslate"><span class="pre">make_pulse_animation()</span></code></a>
+passed <code class="docutils literal notranslate"><span class="pre">color</span></code> and <code class="docutils literal notranslate"><span class="pre">z_index</span></code> to <code class="docutils literal notranslate"><span class="pre">ShowPassingFlash</span></code>, which rejects
+both; the pulse now colours its mobject with <code class="docutils literal notranslate"><span class="pre">set_color</span></code> instead.</p></li>
 </ul>
 </section>
 </section>
-<section id="v1-0-6-latest">
-<h2>v1.0.6 <span class="sd-sphinx-override sd-badge sd-outline-success sd-text-success">Latest</span><a class="headerlink" href="#v1-0-6-latest" title="Link to this heading">¶</a></h2>
+<section id="v1-0-6">
+<h2>v1.0.6<a class="headerlink" href="#v1-0-6" title="Link to this heading">¶</a></h2>
 <section id="added-18">
 <h3>Added (18)<a class="headerlink" href="#added-18" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -2452,8 +2468,8 @@ plus <code class="docutils literal notranslate"><span class="pre">Pillow&gt;=9.0
 and <code class="docutils literal notranslate"><span class="pre">moderngl&gt;=5.0</span></code>.</p></li>
 </ul>
 </section>
-<section id="removed-2">
-<h3>Removed (2)<a class="headerlink" href="#removed-2" title="Link to this heading">¶</a></h3>
+<section id="id1">
+<h3>Removed (2)<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Deleted <a class="reference external" href="https://docs.manim.community/en/stable/reference/manim.mobject.text.code_mobject.Code.html#manim.mobject.text.code_mobject.Code" title="(in Manim)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Code</span></code></a>, <code class="docutils literal notranslate"><span class="pre">JavaCode</span></code>, <code class="docutils literal notranslate"><span class="pre">PythonCode</span></code>, and <code class="docutils literal notranslate"><span class="pre">CppCode</span></code> classes
 from the <a class="reference internal" href="reference/algorithm/index.html#module-manim_extensions.algorithm" title="manim_extensions.algorithm"><code class="xref py py-mod docutils literal notranslate"><span class="pre">algorithm</span></code></a> module (unused code block classes).</p></li>
@@ -2461,8 +2477,8 @@ from the <a class="reference internal" href="reference/algorithm/index.html#modu
 (was only used by the deleted <a class="reference external" href="https://docs.manim.community/en/stable/reference/manim.mobject.text.code_mobject.Code.html#manim.mobject.text.code_mobject.Code" title="(in Manim)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Code</span></code></a> class).</p></li>
 </ul>
 </section>
-<section id="id1">
-<h3>Fixed (21)<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<section id="fixed-21">
+<h3>Fixed (21)<a class="headerlink" href="#fixed-21" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fixed <code class="docutils literal notranslate"><span class="pre">ManimTransitionDocExample</span></code> displaying a full DFA
 instead of demonstrating a single transition.</p></li>
@@ -2642,14 +2658,14 @@ Manim extensions.</p></li>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Changelog</a><ul>
-<li><a class="reference internal" href="#v1-0-7-in-development">v1.0.7 <span class="sd-sphinx-override sd-badge sd-outline-primary sd-text-primary">In Development</span></a><ul>
-<li><a class="reference internal" href="#added-24">Added (24)</a></li>
+<li><a class="reference internal" href="#v1-0-7-latest">v1.0.7 <span class="sd-sphinx-override sd-badge sd-outline-success sd-text-success">Latest</span></a><ul>
+<li><a class="reference internal" href="#added-26">Added (26)</a></li>
 <li><a class="reference internal" href="#changed-38">Changed (38)</a></li>
-<li><a class="reference internal" href="#removed-3">Removed (3)</a></li>
-<li><a class="reference internal" href="#fixed-21">Fixed (21)</a></li>
+<li><a class="reference internal" href="#removed-2">Removed (2)</a></li>
+<li><a class="reference internal" href="#fixed-23">Fixed (23)</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#v1-0-6-latest">v1.0.6 <span class="sd-sphinx-override sd-badge sd-outline-success sd-text-success">Latest</span></a><ul>
+<li><a class="reference internal" href="#v1-0-6">v1.0.6</a><ul>
 <li><a class="reference internal" href="#added-18">Added (18)</a></li>
 <li><a class="reference internal" href="#changed-14">Changed (14)</a></li>
 <li><a class="reference internal" href="#fixed-51">Fixed (51)</a></li>
@@ -2665,8 +2681,8 @@ Manim extensions.</p></li>
 <li><a class="reference internal" href="#v1-0-4">v1.0.4</a><ul>
 <li><a class="reference internal" href="#added-4">Added (4)</a></li>
 <li><a class="reference internal" href="#changed-12">Changed (12)</a></li>
-<li><a class="reference internal" href="#removed-2">Removed (2)</a></li>
-<li><a class="reference internal" href="#id1">Fixed (21)</a></li>
+<li><a class="reference internal" href="#id1">Removed (2)</a></li>
+<li><a class="reference internal" href="#fixed-21">Fixed (21)</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#v1-0-3">v1.0.3</a><ul>
