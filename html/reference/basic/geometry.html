@@ -1705,36 +1705,6 @@ returned.</p>
 </div></dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="manim_extensions.geometry.vmobject_int">
-<span class="sig-prename descclassname"><span class="pre">manim_extensions.geometry.</span></span><span class="sig-name descname"><span class="pre">vmobject_int</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vmob1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmob2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flatness</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_depth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">32</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/manim_extensions/geometry.html#vmobject_int"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#manim_extensions.geometry.vmobject_int" title="Link to this definition">¶</a></dt>
-<dd><div class="deprecated">
-<p><span class="versionmodified deprecated">Deprecated: </span><code class="docutils literal notranslate"><span class="pre">vmobject_int</span></code> is deprecated; use <a class="reference internal" href="#manim_extensions.geometry.get_vmobject_intersections" title="manim_extensions.geometry.get_vmobject_intersections"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_vmobject_intersections()</span></code></a> instead.</p>
-</div>
-<p>Compute the intersection points of two mobjects under the old name.</p>
-<div class="deprecated">
-<p><span class="versionmodified deprecated">Deprecated since version Use: </span><a class="reference internal" href="#manim_extensions.geometry.get_vmobject_intersections" title="manim_extensions.geometry.get_vmobject_intersections"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_vmobject_intersections()</span></code></a>, which
-spells the name out; this wrapper only forwards.</p>
-</div>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>vmob1</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html#manim.mobject.types.vectorized_mobject.VMobject" title="(in Manim)"><code class="xref py py-class docutils literal notranslate"><span class="pre">VMobject</span></code></a></span>) – First mobject to intersect.</p></li>
-<li><p><strong>vmob2</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html#manim.mobject.types.vectorized_mobject.VMobject" title="(in Manim)"><code class="xref py py-class docutils literal notranslate"><span class="pre">VMobject</span></code></a></span>) – Second mobject to intersect.</p></li>
-<li><p><strong>tolerance</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Distance below which two curve points count as intersecting.</p></li>
-<li><p><strong>flatness</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Chord deviation at which a curve is treated as a line segment.</p></li>
-<li><p><strong>max_depth</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Maximum subdivision depth per curve pair.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.manim.community/en/stable/reference/manim.typing.html#manim.typing.Point3D" title="(in Manim)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Point3D</span></code></a>]</span></p>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The intersection points between <code class="docutils literal notranslate"><span class="pre">vmob1</span></code> and <code class="docutils literal notranslate"><span class="pre">vmob2</span></code>.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
 <dt class="sig sig-object py" id="manim_extensions.geometry.tangent_point">
 <span class="sig-prename descclassname"><span class="pre">manim_extensions.geometry.</span></span><span class="sig-name descname"><span class="pre">tangent_point</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line_start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line_end</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/manim_extensions/geometry.html#tangent_point"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#manim_extensions.geometry.tangent_point" title="Link to this definition">¶</a></dt>
 <dd><p>Compute the tangent point of a circle through two points and a line.</p>
@@ -2028,7 +1998,6 @@ on the line segment where the circle is tangent to the line.</p>
 <li><a class="reference internal" href="#classes">Classes</a></li>
 <li><a class="reference internal" href="#functions">Functions</a><ul>
 <li><a class="reference internal" href="#manim_extensions.geometry.get_vmobject_intersections"><code class="docutils literal notranslate"><span class="pre">get_vmobject_intersections()</span></code></a></li>
-<li><a class="reference internal" href="#manim_extensions.geometry.vmobject_int"><code class="docutils literal notranslate"><span class="pre">vmobject_int()</span></code></a></li>
 <li><a class="reference internal" href="#manim_extensions.geometry.tangent_point"><code class="docutils literal notranslate"><span class="pre">tangent_point()</span></code></a></li>
 <li><a class="reference internal" href="#manim_extensions.geometry._point3"><code class="docutils literal notranslate"><span class="pre">_point3()</span></code></a></li>
 <li><a class="reference internal" href="#manim_extensions.geometry._distance"><code class="docutils literal notranslate"><span class="pre">_distance()</span></code></a></li>

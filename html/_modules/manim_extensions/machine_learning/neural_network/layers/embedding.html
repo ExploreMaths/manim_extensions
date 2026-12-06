@@ -1622,6 +1622,23 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">dist_theme</span> <span class="o">=</span> <span class="n">dist_theme</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">paired_query_mode</span> <span class="o">=</span> <span class="n">paired_query_mode</span>
 
+<div class="viewcode-block" id="EmbeddingLayer._build_axes">
+<a class="viewcode-back" href="../../../../../reference/machine_learning/neural_network/layers/embedding.EmbeddingLayer.html#manim_extensions.machine_learning.neural_network.layers.embedding.EmbeddingLayer._build_axes">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_build_axes</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Create the small axes frame the point cloud and distribution use."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">axes</span> <span class="o">=</span> <span class="n">Axes</span><span class="p">(</span>
+            <span class="n">tips</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">x_length</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
+            <span class="n">y_length</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
+            <span class="n">x_range</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">1.4</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">),</span>
+            <span class="n">y_range</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">1.8</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">),</span>
+            <span class="n">x_axis_config</span><span class="o">=</span><span class="p">{</span><span class="s2">"include_ticks"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"stroke_width"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">},</span>
+            <span class="n">y_axis_config</span><span class="o">=</span><span class="p">{</span><span class="s2">"include_ticks"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"stroke_width"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">},</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">axes</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">axes</span><span class="o">.</span><span class="n">move_to</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_center</span><span class="p">())</span></div>
+
+
 <div class="viewcode-block" id="EmbeddingLayer.construct_layer">
 <a class="viewcode-back" href="../../../../../reference/machine_learning/neural_network/layers/embedding.EmbeddingLayer.html#manim_extensions.machine_learning.neural_network.layers.embedding.EmbeddingLayer.construct_layer">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct_layer</span><span class="p">(</span>
@@ -1641,17 +1658,7 @@
 <span class="sd">        **kwargs</span>
 <span class="sd">            Forwarded to the parent layer classes.</span>
 <span class="sd">        """</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">axes</span> <span class="o">=</span> <span class="n">Axes</span><span class="p">(</span>
-            <span class="n">tips</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-            <span class="n">x_length</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
-            <span class="n">y_length</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
-            <span class="n">x_range</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">1.4</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">),</span>
-            <span class="n">y_range</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">1.8</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">),</span>
-            <span class="n">x_axis_config</span><span class="o">=</span><span class="p">{</span><span class="s2">"include_ticks"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"stroke_width"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">},</span>
-            <span class="n">y_axis_config</span><span class="o">=</span><span class="p">{</span><span class="s2">"include_ticks"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"stroke_width"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">},</span>
-        <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">axes</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">axes</span><span class="o">.</span><span class="n">move_to</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_center</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_build_axes</span><span class="p">()</span>
         <span class="c1"># Make point cloud</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">point_cloud</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">construct_gaussian_point_cloud</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">mean</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">covariance</span>
@@ -1940,13 +1947,14 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">construct</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Build the test scene with an embedding layer and Gaussian distribution."""</span>
         <span class="n">nne</span> <span class="o">=</span> <span class="n">EmbeddingLayer</span><span class="p">()</span>
+        <span class="n">nne</span><span class="o">.</span><span class="n">_build_axes</span><span class="p">()</span>
         <span class="n">mean</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
         <span class="n">cov</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]])</span>
 
         <span class="n">point_cloud</span> <span class="o">=</span> <span class="n">nne</span><span class="o">.</span><span class="n">construct_gaussian_point_cloud</span><span class="p">(</span><span class="n">mean</span><span class="p">,</span> <span class="n">cov</span><span class="p">)</span>
         <span class="n">nne</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">point_cloud</span><span class="p">)</span>
 
-        <span class="n">gaussian</span> <span class="o">=</span> <span class="n">nne</span><span class="o">.</span><span class="n">construct_gaussian_distribution</span><span class="p">(</span><span class="n">mean</span><span class="p">,</span> <span class="n">cov</span><span class="p">)</span>
+        <span class="n">gaussian</span> <span class="o">=</span> <span class="n">GaussianDistribution</span><span class="p">(</span><span class="n">nne</span><span class="o">.</span><span class="n">axes</span><span class="p">,</span> <span class="n">mean</span><span class="o">=</span><span class="n">mean</span><span class="p">,</span> <span class="n">cov</span><span class="o">=</span><span class="n">cov</span><span class="p">)</span>
         <span class="n">nne</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">gaussian</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">nne</span><span class="p">)</span></div>
