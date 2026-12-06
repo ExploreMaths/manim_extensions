@@ -245,7 +245,7 @@ class StandardLayout(Layout):
                 return LayoutDirection.BottomToTop
             case LayoutDirection.BottomToTop:
                 return LayoutDirection.TopToBottom
-            case _:
+            case _:  # pragma: no cover - exhaustive over LayoutDirection
                 assert_never(direction)
 
     def _split(self) -> None:
