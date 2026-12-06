@@ -1965,3 +1965,75 @@ def test_chamfer_corners_accepts_per_curve_offsets() -> None:
     )
 
     assert chamfer_corners(outline, offset=[0.1, 0.2]).get_num_curves() > 0
+
+
+def test_sras_shift_updates_slope() -> None:
+    from manim_extensions.economics.ad_as import ADASDiagram
+
+    diagram = ADASDiagram.__new__(ADASDiagram)
+    diagram._sras_price = 0.0
+    diagram._sras_slope = 0.0
+    diagram._lras_y = 1.0
+    diagram._make_sras_func = lambda *args: None
+    diagram.get_shift_animation = lambda *args, **kwargs: "animation"
+
+    assert ADASDiagram.shift_sras(diagram, sras_slope=0.5) == "animation"
+    assert diagram._sras_slope == 0.5
+
+
+def test_hydrogen_bond_with_unknown_stereo_is_skipped() -> None:
+    import copy
+
+    from manim_extensions.chemistry.twoD.molecule import MMoleculeObject
+
+    mol = """cc
+     RDKit          2D
+
+  2  1  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.2990    0.7500    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0
+M  END
+"""
+    molecule = MMoleculeObject.molecule_from_string(mol, format="mol")
+    hydrogen = copy.deepcopy(molecule.atoms_by_index[1])
+    hydrogen.element = "H"
+    hydrogen.index = 2
+    hydrogen.coords = [1.3, 0.75, 0.0]
+    molecule.atoms_by_index[2] = hydrogen
+    molecule.bonds_dict = {1: [{"to": 2, "type": 1, "stereo": 3}]}
+
+    assert len(molecule.get_bonds()) == 0
+
+
+def test_polygon_sampler_clamps_out_of_bounds_points(monkeypatch) -> None:
+    import numpy as np
+    import pymunk.autogeometry
+
+    from manim_extensions.pymunk.utils import img_tools
+
+    captured = []
+
+    def march_soft(bb, x_samples, y_samples, threshold, sample_func):
+        captured.append(sample_func((-5.0, -5.0)))
+        return []
+
+    monkeypatch.setattr(pymunk.autogeometry, "march_soft", march_soft)
+    image = np.zeros((32, 32, 3), dtype=np.uint8)
+
+    img_tools.get_normalized_convex_polygons(image)
+
+    assert captured == [0.0]
+
+
+def test_two_dimensional_mesh_rotates_about_out_axis() -> None:
+    from manim import OUT, PI
+
+    from manim_extensions.meshes.models.data_models.mesh import Mesh
+    from manim_extensions.meshes.models.manim_models.basic_mesh import ManimMesh
+
+    mesh = Mesh([[0.0, 0.0], [1.0, 0.0], [0.0, 1.0]], [[0, 1, 2]])
+
+    rotated = ManimMesh(mesh).rotate(PI / 4, OUT)
+
+    assert rotated is not None

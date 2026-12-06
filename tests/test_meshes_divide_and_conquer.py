@@ -117,3 +117,17 @@ def test_left_candidate_removes_conflicting_face(helper, monkeypatch):
     helper._left_candidate([0, 1], ll_edges)
 
     assert len(ll_edges) == 1
+
+
+@pytest.mark.parametrize("seed", [0, 1])
+def test_random_point_sets_triangulate(seed):
+    rng = np.random.default_rng(seed)
+    points = np.column_stack(
+        [rng.uniform(0.0, 10.0, 10), rng.uniform(0.0, 10.0, 10), np.zeros(10)]
+    )
+    triangle_mesh = TriangleManim2DMesh(Mesh(points, []))
+    helper = DivideAndConquer(Scene(), triangle_mesh)
+
+    helper.divide_and_conquer_recursive()
+
+    assert len(triangle_mesh.mesh.faces) > 0

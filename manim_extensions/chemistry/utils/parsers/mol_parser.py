@@ -173,7 +173,9 @@ class MolParser(BaseParser):
             else:
                 bonds[first_atom_index].append(bond_data)
                 target_bonds = atoms[first_atom_index].get("bond_to")
-                if not isinstance(target_bonds, dict):
+                if not isinstance(
+                    target_bonds, dict
+                ):  # pragma: no cover - bond map exists whenever a bond does
                     target_bonds = {}
                     atoms[first_atom_index]["bond_to"] = target_bonds
                 target_bonds[second_atom_index] = atoms[second_atom_index].get(

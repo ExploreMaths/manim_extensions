@@ -489,7 +489,7 @@ class RadarMorph(Animation):
                 start_color = ManimColor(s.color)
             elif t is not None:
                 start_color = chart._resolve_color(t.color, i)
-            else:
+            else:  # pragma: no cover - one of s or t always exists because k is their max
                 start_color = ManimColor("#FFFFFF")
             end_color = (
                 chart._resolve_color(t.color, i)

@@ -1012,3 +1012,21 @@ def test_poly_chart_growth_spin_values_and_morph():
     morph.begin()
     morph.interpolate_mobject(0.5)
     morph.interpolate_mobject(1.0)
+
+
+def test_reel_summary_reports_emphasis() -> None:
+    chart = _chart(name="A", config=_small_config())
+    reel = RadarReel(
+        chart,
+        [
+            RadarData(
+                axes=AXES,
+                values=[1, 2, 3, 4, 5, 6],
+                name="gap",
+                emphasis="gap",
+            )
+        ],
+        hold=0.1,
+    )
+
+    assert "emphasis=gap" in reel.summary()
