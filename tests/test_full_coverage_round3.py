@@ -476,3 +476,89 @@ def test_multiple_molecules_wraps_single_tuple(monkeypatch) -> None:
     molecules = MCMolecule.construct_multiples_from_string(string="fake")
 
     assert len(molecules) == 1
+
+
+def test_layout_base_raises_not_implemented() -> None:
+    from manim_extensions.mindmap.algorithms.layout import Layout
+
+    with pytest.raises(NotImplementedError):
+        Layout.layout(object.__new__(Layout))
+
+
+def test_layout_config_rejects_unknown_direction() -> None:
+    from manim_extensions.mindmap.algorithms.layout_config import LayoutConfig
+
+    config = LayoutConfig.__new__(LayoutConfig)
+
+    with pytest.raises(ValueError, match="direction must be one of"):
+        config.get_layout_direction(np.array([0.0, 0.0, 1.0]))
+
+
+def test_mindmap_node_builds_default_vmobject() -> None:
+    from manim_extensions.mindmap.nodes.node import Node
+
+    node = Node()
+
+    assert node.vmobject is not None
+
+
+def test_find_in_vararray_without_rolling() -> None:
+    from manim_extensions.meshes.helpers import find_in_vararray
+
+    array = [np.array([0, 0, 0]), np.array([1, 0, 0])]
+
+    assert find_in_vararray(array, np.array([1, 0, 0]), rolling=False) == [1]
+
+
+def test_voronoi_circle_rejects_orphan_vertex() -> None:
+    from manim_extensions.meshes.delaunay.voronoi import VoronoiDelaunay
+
+    mesh = VoronoiDelaunay.__new__(VoronoiDelaunay)
+    mesh.voronoi = type(
+        "V",
+        (),
+        {
+            "ridge_points": np.array([[0, 1]]),
+            "ridge_vertices": [[0, 1]],
+            "vertices": np.array([[0.0, 0.0], [1.0, 0.0], [2.0, 2.0]]),
+        },
+    )()
+    mesh.triangle_mesh = type(
+        "T",
+        (),
+        {"mesh": type("M", (), {"get_3d_vertices": lambda self: np.zeros((3, 3))})()},
+    )()
+
+    with pytest.raises(ValueError, match="not part of any triangle ridge"):
+        mesh.get_circum_circle(2)
+
+
+def test_constraint_bodies_require_pymunk_bodies() -> None:
+    from manim_extensions.pymunk.constraints.constraint import VConstraint
+
+    from manim import Mobject
+
+    constraint = VConstraint.__new__(VConstraint)
+    constraint.a_mob = Mobject()
+    constraint.b_mob = Mobject()
+
+    with pytest.raises(ValueError, match="must have Pymunk bodies"):
+        constraint._get_bodies()
+
+
+def test_constraint_base_updater_is_noop() -> None:
+    from manim import Mobject
+
+    from manim_extensions.pymunk.constraints.constraint import VConstraint
+
+    assert VConstraint.mob_updater(object.__new__(VConstraint), Mobject(), 0.1) is None
+
+
+def test_constraint_validators_accept_valid_state() -> None:
+    from manim_extensions.pymunk.constraints.VRotaryLimitJoint import VRotaryLimitJoint
+    from manim_extensions.pymunk.constraints.VSimpleMotor import VSimpleMotor
+    from manim_extensions.pymunk.constraints.VSlideJoint import VSlideJoint
+
+    VSimpleMotor.__new__(VSimpleMotor)._VSimpleMotor__check_data()
+    VRotaryLimitJoint.__new__(VRotaryLimitJoint)._VRotaryLimitJoint__check_data()
+    VSlideJoint.__new__(VSlideJoint)._VSlideJoint__check_data()
