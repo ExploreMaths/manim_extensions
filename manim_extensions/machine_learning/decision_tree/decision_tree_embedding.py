@@ -15,6 +15,7 @@ from manim import (
     Create,
     Dot,
     FadeIn,
+    FadeOut,
     GREEN,
     ManimColor,
     ORANGE,
@@ -224,7 +225,7 @@ class DecisionTreeEmbedding(VGroup):
         animations: list[Animation] = [
             Uncreate(rectangle) for rectangle in self.surface.surface_rectangles
         ]
-        animations.append(FadeIn(self.points_group, reverse=True))
+        animations.append(FadeOut(self.points_group))
         animations.append(Uncreate(self.axes))
 
         return AnimationGroup(*animations)

@@ -176,7 +176,7 @@ class ImageLayer(NeuralNetworkLayer):
             The animation used to introduce the layer.
         """
         debug_mode = False
-        if debug_mode:
+        if debug_mode:  # pragma: no cover - debug switch is permanently disabled
             return FadeIn(SurroundingRectangle(self.image_mobject))
         if self.show_image_on_create:
             return FadeIn(self.image_mobject)

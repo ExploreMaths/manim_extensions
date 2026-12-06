@@ -408,12 +408,10 @@ class Filters(VGroup):
             A :class:`~manim.animation.indication.ShowPassingFlash` instance representing the result.
         """
         passing_flash = ShowPassingFlash(
-            self.connective_lines.shift(shift_amount).set_stroke_width(
-                self.stroke_width * 1.5
-            ),
+            self.connective_lines.shift(shift_amount)
+            .set_stroke_width(self.stroke_width * 1.5)
+            .set_color(RED),
             time_width=0.2,
-            color=RED,
-            z_index=10,
         )
 
         return passing_flash

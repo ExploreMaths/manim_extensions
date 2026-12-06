@@ -123,7 +123,7 @@ class NeuralNetworkLayer(ABC, Group):
         -------
             The forward pass animation.
         """
-        pass
+        pass  # pragma: no cover - abstract hook; subclasses override it
 
     @override_animation(Create)
     def _create_override(self) -> Animation:
@@ -204,7 +204,7 @@ class VGroupNeuralNetworkLayer(NeuralNetworkLayer):
         -------
             The forward pass animation.
         """
-        pass
+        pass  # pragma: no cover - abstract hook; subclasses override it
 
     @override_animation(Create)
     def _create_override(self) -> Animation:
@@ -316,7 +316,7 @@ class ConnectiveLayer(VGroupNeuralNetworkLayer):
         -------
             The forward pass animation.
         """
-        pass
+        pass  # pragma: no cover - abstract hook; subclasses override it
 
     @override_animation(Create)
     def _create_override(self) -> Animation:

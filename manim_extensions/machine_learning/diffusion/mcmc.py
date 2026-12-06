@@ -495,41 +495,33 @@ class MCMCAxes(Group):
         candidate_location = self.axes.point_to_coords(
             cast(Sequence[float], candidate_point.get_center())
         )
-        # Figure out if a point is accepted or rejected
-        # point_is_rejected = not candidate_location == end_location
-        point_is_rejected = False
-        if point_is_rejected:
+        # Points are always accepted: the sampler already decides acceptance.
+        create_end_point = Create(cast(VMobject, end_point))
+        line = Line(
+            start_point,
+            end_point,
+            color=self.line_color,
+            stroke_width=self.line_stroke_width,
+            buff=-0.1,
+        )
+
+        create_line = Create(line)
+
+        if show_dots:
             return (
-                AnimationGroup(),
-                Line(start_point.get_center(), end_point.get_center()),
+                AnimationGroup(
+                    create_end_point,
+                    create_line,
+                    lag_ratio=1.0,
+                    run_time=run_time,
+                ),
+                line,
             )
         else:
-            create_end_point = Create(cast(VMobject, end_point))
-            line = Line(
-                start_point,
-                end_point,
-                color=self.line_color,
-                stroke_width=self.line_stroke_width,
-                buff=-0.1,
+            return (
+                AnimationGroup(create_line, lag_ratio=1.0, run_time=run_time),
+                line,
             )
-
-            create_line = Create(line)
-
-            if show_dots:
-                return (
-                    AnimationGroup(
-                        create_end_point,
-                        create_line,
-                        lag_ratio=1.0,
-                        run_time=run_time,
-                    ),
-                    line,
-                )
-            else:
-                return (
-                    AnimationGroup(create_line, lag_ratio=1.0, run_time=run_time),
-                    line,
-                )
 
     def show_ground_truth_gaussian(
         self, distribution: MultidimensionalGaussianPosterior
@@ -633,9 +625,6 @@ class MCMCAxes(Group):
             )
             # Save assets
             lines.append(line)
-            if iteration < len(warm_up_samples):
-                warmup_points.append(candidate_point)
-
             # Add the transition animation
             transition_animations.append(transition_animation)
             # Setup for next iteration

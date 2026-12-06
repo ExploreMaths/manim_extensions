@@ -347,10 +347,14 @@ class NeuralNetwork(Group):
             # Check if layer is actually a nested NeuralNetwork
             if isinstance(current_layer, NeuralNetwork):
                 # Last layer of the current layer
-                current_layer = current_layer.all_layers[-1]
+                current_layer = current_layer.all_layers[
+                    -1
+                ]  # pragma: no cover - NeuralNetwork has no construct_layer, so a nested network cannot be built
             if isinstance(next_layer, NeuralNetwork):
                 # First layer of the next layer
-                next_layer = next_layer.all_layers[0]
+                next_layer = next_layer.all_layers[
+                    0
+                ]  # pragma: no cover - NeuralNetwork has no construct_layer, so a nested network cannot be built
             # Find connective layer with correct layer pair
             connective_layer = get_connective_layer(
                 cast(Mobject, current_layer), cast(Mobject, next_layer)
