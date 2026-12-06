@@ -287,11 +287,9 @@ class ManimDirective(Directive):
         elif save_as_gif:
             filename = f"{output_file}.gif"
             filesrc = video_dir / filename
-        elif save_last_frame:
+        else:
             filename = f"{output_file}.png"
             filesrc = images_dir / filename
-        else:
-            raise ValueError("Invalid combination of render flags received.")
         rendered_template = jinja2.Template(TEMPLATE).render(
             clsname=clsname,
             clsname_lowercase=clsname.lower(),

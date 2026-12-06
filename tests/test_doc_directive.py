@@ -310,6 +310,8 @@ def test_run_renders_animation_formats(
         SimpleNamespace(builder=SimpleNamespace(outdir=str(tmp_path / "out"))),
         raising=False,
     )
+    # Output directory already present: the directive must not try to re-create it.
+    (tmp_path / "out").mkdir()
 
     directive = dd.ManimDirective(
         "manim",

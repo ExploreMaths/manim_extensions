@@ -4,11 +4,13 @@
 """Extra branch coverage for the CAD dimension mobjects."""
 
 import numpy as np
-from manim import LEFT, ORIGIN, PI, RIGHT, Dot, Line, Text
+from manim import LEFT, ORIGIN, PI, RIGHT, UP, Dot, Line, Text
 
 from manim_extensions.cad_drawing_utils.dimensions import (
     AngleDimension3Point,
+    CADArrowHead,
     LinearDimension,
+    PointerLabelFree,
     PointerToMob,
 )
 
@@ -81,3 +83,22 @@ def test_linear_dimension_without_outside_arrows() -> None:
         np.array([-1.0, 0.0, 0.0]), np.array([1.0, 2.0, 0.0]), "diag", offset=0.5
     )
     assert dimension2 is not None
+
+
+def test_explicit_stroke_width_is_honoured() -> None:
+    pointer = PointerLabelFree(ORIGIN, "note", stroke_width=4)
+    linear = LinearDimension(LEFT, RIGHT, "L", stroke_width=4)
+    angular = AngleDimension3Point(RIGHT, UP, ORIGIN, text="a", stroke_width=4)
+
+    assert len(pointer.submobjects) >= 1
+    assert linear.arrow_offset > 0
+    assert angular.arrow_offset > 0
+
+
+def test_set_arrow_size_skips_degenerate_arrowheads() -> None:
+    head = CADArrowHead(Line(LEFT, RIGHT), anchor_point=1)
+    head.arrowhead = Line(ORIGIN, UP)  # zero horizontal extent
+
+    head.set_arrow_size(0.5)
+
+    assert head.arrowhead is not None

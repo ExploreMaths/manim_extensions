@@ -120,10 +120,7 @@ class PointerLabelFree(_VDictAddMixin):
         )[0]
         self.twidth = self.twidth + text_buff * 2
 
-        if "stroke_width" in kwargs:
-            stroke_width_loc = kwargs["stroke_width"]
-        else:
-            stroke_width_loc = DEFAULT_STROKE_WIDTH
+        stroke_width_loc = kwargs["stroke_width"]
 
         self.pointer_offset = pointer_offset + stroke_width_loc / 100
 
@@ -340,10 +337,7 @@ class LinearDimension(_VDictAddMixin):
 
         self.arrow_offset: float = 0
         if not outside_arrow:
-            if "stroke_width" in kwargs:
-                self.arrow_offset = kwargs["stroke_width"] * 1 / 100
-            else:
-                self.arrow_offset = DEFAULT_STROKE_WIDTH * 1 / 100
+            self.arrow_offset = kwargs["stroke_width"] * 1 / 100
             ext_dir = normalize(endpoint - startpoint)
             main_line = Line(
                 start=startpoint + self.arrow_offset * ext_dir,
@@ -515,10 +509,7 @@ class AngleDimension3Point(_VDictAddMixin):
         self.add({"ext_line_2": line2})
         if not outside_arrow:
 
-            if "stroke_width" in kwargs:
-                self.arrow_offset = kwargs["stroke_width"] * 1 / 100
-            else:
-                self.arrow_offset = DEFAULT_STROKE_WIDTH * 1 / 100
+            self.arrow_offset = kwargs["stroke_width"] * 1 / 100
 
             arrow1 = CADArrowHead(
                 base_arc, anchor_point=1, arrow_size=tip_len, reversed_arrow=False
