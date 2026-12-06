@@ -562,3 +562,40 @@ def test_constraint_validators_accept_valid_state() -> None:
     VSimpleMotor.__new__(VSimpleMotor)._VSimpleMotor__check_data()
     VRotaryLimitJoint.__new__(VRotaryLimitJoint)._VRotaryLimitJoint__check_data()
     VSlideJoint.__new__(VSlideJoint)._VSlideJoint__check_data()
+
+
+def test_parser_molecule_data_falls_back_to_raw_data() -> None:
+    from manim_extensions.chemistry.utils.parsers.base_parser import BaseParser
+
+    class DummyParser(BaseParser):
+        def read_file(self, file_path: str) -> str:
+            return ""
+
+        def data_parser(self, file_data: str) -> tuple[dict, dict]:
+            return ({}, {})
+
+    parser = DummyParser.__new__(DummyParser)
+    parser.atoms_data = None
+    parser.bonds_data = None
+    parser.molecular_data = [({"a": 1}, {"b": 2})]
+
+    assert BaseParser.molecule_data.fget(parser) == parser.molecular_data
+
+
+def test_molecule_conversion_skips_bonds_without_atoms() -> None:
+    from types import SimpleNamespace
+
+    from manim_extensions.chemistry.twoD.molecule import MMoleculeObject
+
+    bond = SimpleNamespace(from_atom=None, to_atom=None)
+    atom = SimpleNamespace(
+        coords=[0.0, 0.0, 0.0],
+        element=SimpleNamespace(symbol="C"),
+        bonds=[bond],
+    )
+    molecule = SimpleNamespace(atoms_by_index={0: atom}, bonds=[bond])
+
+    atoms, bonds = MMoleculeObject.mc_molecule_to_atoms_and_bonds(molecule)
+
+    assert atoms[0]["bond_to"] == {}
+    assert bonds == {}

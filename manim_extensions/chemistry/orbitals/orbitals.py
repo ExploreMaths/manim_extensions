@@ -23,7 +23,7 @@ if hasattr(spe, "sph_harm_y"):
         """Return the spherical harmonic with the new scipy argument order."""
         return cast(NDArray[np.complex128], spe.sph_harm_y(l, m, polar, azimuthal))
 
-else:
+else:  # pragma: no cover - compatibility shim for scipy < 1.15
     # legacy scipy: sph_harm(m, l, theta_azimuthal, phi_polar)
     def _sph_harm(
         m: int, l: int, azimuthal: VectorND, polar: VectorND
