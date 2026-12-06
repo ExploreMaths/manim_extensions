@@ -114,6 +114,8 @@ workflow/run_checks.py --group static`` scans ``manim_extensions/``,
      - ``flake8 manim_extensions --select E9,F63,F7,F82 --max-line-length=127``
    * - License headers
      - ``python workflow/validate_headers.py``
+   * - Reasons on coverage pragmas
+     - ``python workflow/validate_pragma_reasons.py``
    * - License declarations (REUSE)
      - ``reuse lint``
    * - Class names PascalCase / functions and methods snake_case, including vendored code

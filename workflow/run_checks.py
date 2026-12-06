@@ -161,6 +161,11 @@ CHECKS: dict[str, Check] = {
     "validate-headers": Check(
         "validate-headers", "static", py("workflow/validate_headers.py")
     ),
+    "validate-pragma-reasons": Check(
+        "validate-pragma-reasons",
+        "static",
+        py("workflow/validate_pragma_reasons.py"),
+    ),
     "validate-english-text": Check(
         "validate-english-text",
         "static",
@@ -245,6 +250,7 @@ GROUPS: dict[str, tuple[str, ...]] = {
         "validate-example-spacing",
         "validate-example-names",
         "validate-headers",
+        "validate-pragma-reasons",
         "validate-english-text",
         "validate-type-annotations",
         "validate-return-annotations",
