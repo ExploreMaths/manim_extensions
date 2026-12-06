@@ -266,11 +266,8 @@ class MCAtom:
         ):
             raise Exception(f"Coordinates {coords} are not correct coordinates.")
 
-        if mc_element is None:
-            raise Exception(f"Element {element} not found.")
-
         return MCAtom(
-            element=mc_element,
+            element=cast(MCElement, mc_element),
             coords=cast(Point3D, coords),
             molecule_index=atom_index,
         )

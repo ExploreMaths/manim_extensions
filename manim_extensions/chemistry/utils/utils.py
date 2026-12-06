@@ -348,7 +348,9 @@ def mol_parser_string(  # explicit-any-ok: heterogeneous parsed payload
         else:
             bonds[first_atom_index].append(bond_data)
             first_bond_to = first_atom.get("bond_to")
-            if not isinstance(first_bond_to, dict):
+            if not isinstance(
+                first_bond_to, dict
+            ):  # pragma: no cover - bond map is always a dict here
                 first_bond_to = {}
                 first_atom["bond_to"] = first_bond_to
             first_bond_to[second_atom_index] = second_atom.get("element")

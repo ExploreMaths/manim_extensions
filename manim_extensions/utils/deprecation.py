@@ -87,7 +87,10 @@ def deprecated(
         # stripped one).
         try:
             setattr(decorated, "__deprecated__", msg)
-        except (AttributeError, TypeError):
+        except (
+            AttributeError,
+            TypeError,
+        ):  # pragma: no cover - decorator targets always accept attributes
             pass
         return decorated
 

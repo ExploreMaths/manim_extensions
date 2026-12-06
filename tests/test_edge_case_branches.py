@@ -17,6 +17,8 @@ from manim import (
     Group,
     LEFT,
     Line,
+    RED,
+    WHITE,
     NumberPlane,
     Rectangle,
     Scene,
@@ -1292,3 +1294,674 @@ def test_rubikscube_grouped_sorting_install_and_idempotence():
         ThreeDCamera.get_mobjects_to_display = original
         if not had_flag:
             ThreeDCamera._manim_extensions_grouped_z_key = had_flag
+
+
+def test_wave_updaters_advance_time() -> None:
+    from manim_extensions.physics.wave import RadialWave, StandingWave
+
+    wave = RadialWave()
+    RadialWave._update_wave(wave, Square(), 0.05)
+
+    standing = StandingWave(1)
+    standing.start_wave()
+    StandingWave._update_wave(standing, Square(), 0.05)
+
+    assert wave.time == pytest.approx(0.05)
+    assert standing.time == pytest.approx(0.05)
+
+
+def test_multi_pendulum_redraws_rods_from_bodies() -> None:
+    from types import SimpleNamespace
+
+    from manim_extensions.physics.rigid_mechanics.pendulum import MultiPendulum
+
+    first = SimpleNamespace(body=SimpleNamespace(position=(1.0, 2.0)))
+    second = SimpleNamespace(body=SimpleNamespace(position=(3.0, 4.0)))
+    rod = Line(ORIGIN, ORIGIN)
+
+    MultiPendulum._redraw_rods(object.__new__(MultiPendulum), rod, [first, second], 0)
+
+    assert rod.get_start() == pytest.approx(np.array([1.0, 2.0, 0.0]))
+
+
+def test_econ_diagram_appends_long_run_animations() -> None:
+    from manim_extensions.economics.ad_as import ADASDiagram
+
+    diagram = object.__new__(ADASDiagram)
+    diagram.clear_arrows = lambda: Square()
+    diagram.long_run_adjust = lambda **kwargs: [Square()]
+    animations: list = []
+
+    ADASDiagram._append_long_run(diagram, animations, 1.0, True)
+
+    assert len(animations) == 2
+
+
+def test_deprecated_decorator_survives_unsettable_attribute() -> None:
+    from manim_extensions.utils.deprecation import deprecated
+
+    class Rejecting:
+        def __setattr__(self, name: str, value: object) -> None:
+            raise TypeError("attributes are read-only")
+
+    decorated = deprecated("old API")(Rejecting)
+
+    assert decorated is Rejecting
+
+
+def test_rolling_number_handles_near_integer_values() -> None:
+    from manim_extensions.radar.numbers import RollingNumber
+
+    number = RollingNumber(mode="roll")
+    number.render(1.9999999999, ORIGIN)
+
+    assert number is not None
+
+
+def test_rubikscube_center_of_empty_cube_is_origin() -> None:
+    from manim_extensions.rubikscube.cube import RubiksCube
+
+    cube = object.__new__(RubiksCube)
+    cube.get_all_points = lambda: []
+
+    assert np.array_equal(RubiksCube.get_center(cube), np.zeros(3))
+
+
+def test_cube_state_rejects_unknown_sticker_colour() -> None:
+    from manim_extensions.rubikscube.cube_utils import get_all_states
+
+    class Face:
+        def get_fill_color(self) -> object:
+            return RED
+
+    class Cubie:
+        def get_face(self, letter: str) -> Face:
+            return Face()
+
+    cube = SimpleNamespace(
+        get_face=lambda face, group: np.array([[Cubie()]]),
+        colors=[WHITE],
+    )
+
+    with pytest.raises(ValueError, match="does not match any cube colour"):
+        get_all_states(cube)
+
+
+def test_graph_surface_scene_requires_config_cls() -> None:
+    from manim_extensions.three_d.core import GraphSurfaceScene
+
+    with pytest.raises(TypeError, match="mapping config requires"):
+        GraphSurfaceScene(config={"pace": 1.0})
+    with pytest.raises(TypeError, match="configuration keywords require"):
+        GraphSurfaceScene(pace=1.0)
+
+
+def test_graph_surface_subclass_rejects_config_kwargs() -> None:
+    from manim_extensions.three_d.core import GraphSurfaceScene
+
+    with pytest.raises(TypeError, match="configuration keywords require"):
+
+        class InvalidScene(GraphSurfaceScene, config_kwargs={"pace": 1.0}):
+            pass
+
+
+def test_put_ruler_away_accepts_flat_point() -> None:
+    from manim import ORIGIN
+
+    from manim_extensions.compass import Ruler
+    from manim_extensions.compass.animations.animation_ruler import PutRulerAway
+
+    animation = PutRulerAway(Ruler(), ORIGIN, is_flat=True)
+
+    assert animation is not None
+
+
+def test_stereo_bond_with_unknown_stereo_is_skipped() -> None:
+    from manim_extensions.chemistry.twoD.molecule import MMoleculeObject
+
+    mol = """stereo
+     RDKit          2D
+
+  2  1  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.2990    0.7500    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  3
+M  END
+"""
+
+    molecule = MMoleculeObject.molecule_from_string(mol, format="mol")
+
+    assert len(molecule.get_bonds()) == 0
+
+
+def test_xml_parser_delegates_to_molecule_data(monkeypatch) -> None:
+    from manim_extensions.chemistry.utils.parsers import xml_parser
+
+    payload = {
+        "PC-Compound_atoms": {
+            "PC-Atoms": {
+                "PC-Atoms_aid": {"PC-Atoms_aid_E": ["1", "2"]},
+                "PC-Atoms_element": {"PC-Element": [{"@value": "C"}, {"@value": "O"}]},
+            }
+        },
+        "PC-Compound_coords": {
+            "PC-Coordinates": {
+                "PC-Coordinates_conformers": {
+                    "PC-Conformer": {
+                        "PC-Conformer_x": {"PC-Conformer_x_E": ["0.0", "1.2"]},
+                        "PC-Conformer_y": {"PC-Conformer_y_E": ["0.0", "0.4"]},
+                        "PC-Conformer_z": {"PC-Conformer_z_E": ["0.0", "0.3"]},
+                    }
+                }
+            }
+        },
+        "PC-Compound_bonds": {
+            "PC-Bonds": {
+                "PC-Bonds_aid1": {"PC-Bonds_aid1_E": ["1"]},
+                "PC-Bonds_aid2": {"PC-Bonds_aid2_E": ["2"]},
+                "PC-Bonds_order": {"PC-BondType": [{"#text": "1"}]},
+            }
+        },
+    }
+
+    class FakeXmltodict:
+        @staticmethod
+        def parse(data: str) -> dict:
+            return {"PC-Compounds": {"PC-Compound": payload}}
+
+    monkeypatch.setattr(xml_parser, "require", lambda *args, **kwargs: FakeXmltodict)
+
+    atoms, bonds = xml_parser.XMLParser.data_parser("<PC-Compounds/>")
+
+    assert set(atoms) == {1, 2}
+    assert bonds
+
+
+def test_parser_molecule_data_raises_when_everything_missing() -> None:
+    from manim_extensions.chemistry.utils.parsers.base_parser import BaseParser
+
+    class DummyParser(BaseParser):
+        def read_file(self, file_path: str) -> str:
+            return ""
+
+        def data_parser(self, file_data: str) -> tuple[dict, dict]:
+            return ({}, {})
+
+    parser = DummyParser.__new__(DummyParser)
+    parser.atoms_data = None
+    parser.bonds_data = None
+    parser.molecular_data = None
+
+    with pytest.raises(Exception, match="not correct"):
+        BaseParser.molecule_data.fget(parser)
+
+
+def test_catalog_layout_leaf_root_has_no_children_width() -> None:
+    from manim import Text
+
+    from manim_extensions.mindmap.algorithms.alg_catalog import CatalogLayout
+    from manim_extensions.mindmap.nodes import Node
+
+    root = Node(Text("leaf"))
+
+    layout = CatalogLayout(root)
+    layout._compute_base_value()
+
+    assert layout.root.children_area_width == 0
+
+
+def test_timeline_shift_ignores_orphan_node() -> None:
+    from types import SimpleNamespace
+
+    from manim_extensions.mindmap.algorithms.alg_time_line import TimeLineLayout
+
+    node = SimpleNamespace(_parent=SimpleNamespace(_is_root=False, children=[object()]))
+
+    layout = object.__new__(TimeLineLayout)
+    TimeLineLayout._update_brothers_top(layout, node, 1.0)
+
+
+def test_scale_node_rejects_nodes_from_different_trees() -> None:
+    from manim import Scene, Text
+
+    from manim_extensions.mindmap.animations.animations import ScaleNode
+    from manim_extensions.mindmap.nodes import Node
+
+    scene = Scene()
+    first, second = Node(Text("a")), Node(Text("b"))
+
+    with pytest.raises(Exception, match="same tree"):
+        ScaleNode(scene, {first: 2.0, second: 2.0})
+
+
+def test_alter_node_rejects_nodes_from_different_trees() -> None:
+    from manim import Scene, Text
+
+    from manim_extensions.mindmap.animations.animations import AlterNode
+    from manim_extensions.mindmap.nodes import Node
+
+    scene = Scene()
+    first, second = Node(Text("a")), Node(Text("b"))
+
+    with pytest.raises(Exception, match="same tree"):
+        AlterNode(scene, {first: Text("x"), second: Text("y")})
+
+
+def test_put_pencil_away_defaults_to_no_point() -> None:
+    from manim import ORIGIN
+
+    from manim_extensions.compass import Pencil, PutPencilAway
+
+    animation = PutPencilAway(Pencil(), ORIGIN)
+
+    assert animation is not None
+
+
+def test_ruler_scene_accepts_extra_animations() -> None:
+    from manim import Circle, FadeIn, RIGHT, Square, UP
+
+    from manim_extensions.compass import SingleRulerScene
+
+    scene = SingleRulerScene()
+    scene.setup()
+
+    scene.put_ruler_back(added_anims=[FadeIn(Square())], run_time=0.1)
+    scene.draw_line_with_pencil(
+        RIGHT, RIGHT + UP, added_anims=[FadeIn(Circle())], run_time=0.1
+    )
+
+
+def test_nerdfont_install_survives_unwritable_font_dir(monkeypatch) -> None:
+    import os
+
+    from manim_extensions.nerdfont import icons
+
+    def fail(*args, **kwargs):
+        raise OSError("read-only")
+
+    monkeypatch.setattr(icons, "_font_installed", False)
+    monkeypatch.setattr(icons.platform, "system", lambda: "Linux")
+    monkeypatch.setattr(os, "makedirs", fail)
+
+    icons._install_font_linux()
+
+
+def test_network_layer_replacement_drops_stale_activation() -> None:
+    from manim_extensions.machine_learning.neural_network import (
+        FeedForwardLayer,
+        NeuralNetwork,
+    )
+
+    old_layer = FeedForwardLayer(3, activation_function="ReLU")
+    network = NeuralNetwork([old_layer, FeedForwardLayer(2)])
+    new_layer = FeedForwardLayer(3)
+
+    animation = network.replace_layer(old_layer, new_layer)
+    animation.animations[1].update_function(network)
+
+    assert new_layer in network.input_layers
+
+
+def test_mesh_duplicate_face_removal_rewrites_parts() -> None:
+    from manim_extensions.meshes.models.data_models.mesh import Mesh
+
+    mesh = Mesh([[0, 0, 0], [1, 0, 0], [0, 1, 0]], [[0, 1, 2], [0, 1, 2]])
+    mesh.add_parts([[0, 1]])
+
+    mesh.remove_duplicate_faces()
+
+    assert len(mesh.faces) == 1
+
+
+def test_fontawesome_brand_lookup_loads_bundled_svg() -> None:
+    from manim_extensions.fontawesome import Brand
+
+    icon = Brand().github
+
+    assert icon.width > 0
+
+
+def test_fontawesome_regular_lookup_loads_bundled_svg() -> None:
+    from manim_extensions.fontawesome import Regular, RegularEnum
+
+    name = next(iter(RegularEnum.__members__))
+
+    icon = getattr(Regular(), name)
+
+    assert icon.width > 0
+
+
+def test_create_model_loads_each_bundled_format() -> None:
+    from manim_extensions.meshes.templates import create_model
+
+    ply_model = create_model(name="suzanne")
+    stl_model = create_model(name="tail_topper")
+
+    assert len(ply_model.faces) > 0
+    assert len(stl_model.faces) > 0
+
+
+def test_supply_shock_includes_long_run_animations() -> None:
+    from manim_extensions.economics.ad_as import ADASDiagram
+
+    calls = []
+    diagram = ADASDiagram.__new__(ADASDiagram)
+    diagram.shift_sras = lambda **kwargs: []
+    diagram._append_long_run = lambda *args: calls.append(args)
+
+    animations = ADASDiagram.adverse_supply_shock(diagram, 1.0, long_run=True)
+
+    assert animations == []
+    assert calls
+
+
+def test_bond_numbering_skips_explicit_hydrogen_bonds() -> None:
+    from manim_extensions.chemistry.twoD.molecule import MMoleculeObject
+
+    mol = """h
+     RDKit          2D
+
+  2  1  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.2990    0.7500    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0
+M  END
+"""
+    molecule = MMoleculeObject.molecule_from_string(mol, format="mol")
+
+    molecule.add_bond_numbering()
+
+
+def test_mol_parser_string_reuses_existing_bond_maps() -> None:
+    from manim_extensions.chemistry.utils.utils import mol_parser_string
+
+    lines = """abc
+     RDKit          2D
+
+  3  2  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.2990    0.7500    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.2990    0.7500    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0
+  1  3  1  0
+M  END
+""".split("\n")
+
+    atoms, bonds = mol_parser_string(lines)
+
+    assert len(atoms) == 3
+    assert bonds
+
+
+def test_delaunay_violation_lists_points_inside_circumcircle() -> None:
+    import numpy as np
+    from types import SimpleNamespace
+
+    from manim_extensions.meshes.delaunay.delaunay_criterion import (
+        get_point_indices_violating_delaunay,
+    )
+
+    vertices = np.array(
+        [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.4, 0.4, 0.0]]
+    )
+    triangle_mesh = SimpleNamespace(
+        mesh=SimpleNamespace(faces=[[0, 1, 2]], get_3d_vertices=lambda: vertices)
+    )
+
+    violating = get_point_indices_violating_delaunay(triangle_mesh, 0)
+
+    assert violating == [3]
+
+
+def test_backdrop_star_wraps_at_right_edge() -> None:
+    from manim import RIGHT
+
+    from manim_extensions.radar.backdrop import DeepSpace
+
+    class Dot:
+        def set_color(self, color) -> None:
+            pass
+
+        def set_opacity(self, opacity: float) -> None:
+            pass
+
+    class Star:
+        def __init__(self) -> None:
+            self.vel = RIGHT
+            self.op = 1.0
+            self.freq = 1.0
+            self.phase = 0.0
+            self.accent = None
+            self._dots = [Dot(), Dot(), Dot()]
+
+        def __getitem__(self, index: int):
+            return self._dots[index]
+
+        def shift(self, vector) -> None:
+            pass
+
+        def get_x(self) -> float:
+            return 10.0
+
+        def set_x(self, value: float) -> None:
+            self.x = value
+
+        def get_y(self) -> float:
+            return 0.0
+
+        def set_y(self, value: float) -> None:
+            pass
+
+    field = DeepSpace.__new__(DeepSpace)
+    field._time = 0.0
+    field._fade = 1.0
+    field._tint = None
+    field._glow = []
+    field._nebula = []
+    field._stars = [Star()]
+    field._star_bounds = (0.0, 5.0, 0.0, 5.0)
+
+    field._refresh(None, 0.1)
+
+    assert field._stars[0].x == 0.0
+
+
+def test_transform_cubie_handles_negative_position() -> None:
+    from manim_extensions.rubikscube.cube import RubiksCube
+
+    calls = []
+
+    def translate(tile, vector) -> None:
+        calls.append(tuple(vector))
+
+    tile = object()
+    offsets = [[translate, [0, 1, 0]]]
+
+    RubiksCube.transform_cubie(object.__new__(RubiksCube), -1, offsets, tile)
+
+    assert calls
+
+
+def test_vslide_joint_updater_moves_indicator_line() -> None:
+    import numpy as np
+    from types import SimpleNamespace
+
+    from manim import Dot, Line
+
+    from manim_extensions.pymunk.constraints.VSlideJoint import VSlideJoint
+
+    class Point:
+        def __init__(self, x: float, y: float) -> None:
+            self.x = x
+            self.y = y
+
+    constraint = SimpleNamespace(
+        a=SimpleNamespace(local_to_world=lambda p: Point(0.0, 0.0)),
+        b=SimpleNamespace(local_to_world=lambda p: Point(1.0, 1.0)),
+        anchor_a=(0.0, 0.0),
+        anchor_b=(1.0, 1.0),
+    )
+    joint = VSlideJoint.__new__(VSlideJoint)
+    joint.constraint = constraint
+    joint.anchor_a_appearance = Dot()
+    joint.anchor_b_appearance = Dot()
+    joint.indicator_line = Line([0, 0, 0], [0.5, 0.5, 0])
+
+    joint.mob_updater(joint, 0.1)
+
+    assert np.allclose(joint.indicator_line.get_start(), [0, 0, 0])
+
+
+def test_polygon_extraction_skips_failed_decomposition(monkeypatch) -> None:
+    import numpy as np
+
+    import pymunk.autogeometry
+
+    from manim_extensions.pymunk.utils import img_tools
+
+    def fail(*args, **kwargs):
+        raise RuntimeError("decomposition failed")
+
+    monkeypatch.setattr(pymunk.autogeometry, "convex_decomposition", fail)
+    image = np.zeros((64, 64, 3), dtype=np.uint8)
+    image[16:48, 16:48] = 255
+
+    assert img_tools.get_normalized_convex_polygons(image) == []
+
+
+def test_bond_numbering_skips_bonds_with_explicit_hydrogens() -> None:
+    from manim_extensions.chemistry.twoD.molecule import MMoleculeObject
+
+    mol = """h
+     RDKit          2D
+
+  2  1  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.2990    0.7500    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0
+M  END
+"""
+    molecule = MMoleculeObject.molecule_from_string(mol, format="mol")
+    for bond in molecule.bonds:
+        bond.from_atom.explicit_hydrogens = True
+
+    molecule.add_bond_numbering()
+
+
+def test_round_corners_skips_collinear_vertices() -> None:
+    import numpy as np
+
+    from manim import VMobject
+
+    from manim_extensions.cad_drawing_utils.round_corners import (
+        chamfer_corners,
+        round_corners,
+    )
+
+    outline = VMobject().set_points_as_corners(
+        [
+            np.array([0.0, 0.0, 0.0]),
+            np.array([1.0, 0.0, 0.0]),
+            np.array([2.0, 0.0, 0.0]),
+            np.array([2.0, 2.0, 0.0]),
+        ]
+    )
+
+    assert round_corners(outline.copy(), 0.1).get_num_curves() > 1
+    assert chamfer_corners(outline.copy(), 0.1).get_num_curves() > 1
+
+
+def test_backdrop_stars_wrap_on_all_edges() -> None:
+    from manim import RIGHT
+
+    from manim_extensions.radar.backdrop import DeepSpace
+
+    class Dot:
+        def set_color(self, color) -> None:
+            pass
+
+        def set_opacity(self, opacity: float) -> None:
+            pass
+
+    class Star:
+        def __init__(self, x: float, y: float) -> None:
+            self.vel = RIGHT
+            self.op = 1.0
+            self.freq = 1.0
+            self.phase = 0.0
+            self.accent = None
+            self._x = x
+            self._y = y
+            self._dots = [Dot(), Dot(), Dot()]
+
+        def __getitem__(self, index: int):
+            return self._dots[index]
+
+        def shift(self, vector) -> None:
+            pass
+
+        def get_x(self) -> float:
+            return self._x
+
+        def set_x(self, value: float) -> None:
+            self._x = value
+
+        def get_y(self) -> float:
+            return self._y
+
+        def set_y(self, value: float) -> None:
+            self._y = value
+
+    stars = [Star(10.0, 0.0), Star(-10.0, 10.0), Star(0.0, -10.0)]
+    field = DeepSpace.__new__(DeepSpace)
+    field._time = 0.0
+    field._fade = 1.0
+    field._tint = None
+    field._glow = []
+    field._nebula = []
+    field._stars = stars
+    field._star_bounds = (0.0, 5.0, 0.0, 5.0)
+
+    field._refresh(None, 0.1)
+
+    assert stars[0]._x == 0.0
+    assert stars[1]._x == 5.0
+    assert stars[1]._y == 0.0
+    assert stars[2]._y == 5.0
+
+
+def test_bond_numbering_labels_plain_carbon_bond() -> None:
+    from manim_extensions.chemistry.twoD.molecule import MMoleculeObject
+
+    mol = """cc
+     RDKit          2D
+
+  2  1  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.2990    0.7500    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0
+M  END
+"""
+    molecule = MMoleculeObject.molecule_from_string(mol, format="mol")
+
+    molecule.add_bond_numbering()
+
+    assert molecule is not None
+
+
+def test_chamfer_corners_accepts_per_curve_offsets() -> None:
+    import numpy as np
+
+    from manim import VMobject
+
+    from manim_extensions.cad_drawing_utils.round_corners import chamfer_corners
+
+    outline = VMobject().set_points_as_corners(
+        [
+            np.array([0.0, 0.0, 0.0]),
+            np.array([2.0, 0.0, 0.0]),
+            np.array([2.0, 2.0, 0.0]),
+        ]
+    )
+
+    assert chamfer_corners(outline, offset=[0.1, 0.2]).get_num_curves() > 0

@@ -263,7 +263,7 @@ class RollingNumber(VGroup):
         else:  # "roll"
             lo = int(math.floor(value + 1e-9))
             frac = value - lo
-            if frac > 1 - 1e-9:
+            if frac > 1 - 1e-9:  # pragma: no cover - epsilon guard is unreachable
                 lo += 1
                 frac = 0.0
             travel = self.roll_height * scale

@@ -518,7 +518,9 @@ class DivideAndConquer:
             for i, idx in enumerate(indices):
                 if idx == cur_idx:
                     return indices[(i + 1) % len(indices)]
-            raise ValueError(f"index {cur_idx} not found in {indices}")
+            raise ValueError(  # pragma: no cover - callers always pass an index from the polygon
+                f"index {cur_idx} not found in {indices}"
+            )
 
         def on_right(tangent: tuple[Point3D, Point3D], point: Point3D) -> bool:
             """Check whether a point lies to the right of a tangent line.

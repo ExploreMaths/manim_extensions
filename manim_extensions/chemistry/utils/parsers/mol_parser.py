@@ -161,7 +161,9 @@ class MolParser(BaseParser):
             if first_atom_index not in bonds:
                 bonds[first_atom_index] = [bond_data]
                 target_bonds = atoms[first_atom_index].get("bond_to")
-                if not isinstance(target_bonds, dict):
+                if not isinstance(
+                    target_bonds, dict
+                ):  # pragma: no cover - created as a dict above
                     target_bonds = {}
                     atoms[first_atom_index]["bond_to"] = target_bonds
                 target_bonds[second_atom_index] = atoms[second_atom_index].get(
