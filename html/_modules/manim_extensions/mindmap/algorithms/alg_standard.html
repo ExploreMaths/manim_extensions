@@ -1780,7 +1780,7 @@
                 <span class="k">return</span> <span class="n">LayoutDirection</span><span class="o">.</span><span class="n">BottomToTop</span>
             <span class="k">case</span> <span class="n">LayoutDirection</span><span class="o">.</span><span class="n">BottomToTop</span><span class="p">:</span>
                 <span class="k">return</span> <span class="n">LayoutDirection</span><span class="o">.</span><span class="n">TopToBottom</span>
-            <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+            <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>  <span class="c1"># pragma: no cover - exhaustive over LayoutDirection</span>
                 <span class="n">assert_never</span><span class="p">(</span><span class="n">direction</span><span class="p">)</span></div>
 
 

@@ -1702,7 +1702,7 @@
 <span class="sd">            The animation used to introduce the layer.</span>
 <span class="sd">        """</span>
         <span class="n">debug_mode</span> <span class="o">=</span> <span class="kc">False</span>
-        <span class="k">if</span> <span class="n">debug_mode</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">debug_mode</span><span class="p">:</span>  <span class="c1"># pragma: no cover - debug switch is permanently disabled</span>
             <span class="k">return</span> <span class="n">FadeIn</span><span class="p">(</span><span class="n">SurroundingRectangle</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">image_mobject</span><span class="p">))</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">show_image_on_create</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">FadeIn</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">image_mobject</span><span class="p">)</span>

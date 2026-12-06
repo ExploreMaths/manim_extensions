@@ -1879,10 +1879,14 @@
             <span class="c1"># Check if layer is actually a nested NeuralNetwork</span>
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">current_layer</span><span class="p">,</span> <span class="n">NeuralNetwork</span><span class="p">):</span>
                 <span class="c1"># Last layer of the current layer</span>
-                <span class="n">current_layer</span> <span class="o">=</span> <span class="n">current_layer</span><span class="o">.</span><span class="n">all_layers</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+                <span class="n">current_layer</span> <span class="o">=</span> <span class="n">current_layer</span><span class="o">.</span><span class="n">all_layers</span><span class="p">[</span>
+                    <span class="o">-</span><span class="mi">1</span>
+                <span class="p">]</span>  <span class="c1"># pragma: no cover - NeuralNetwork has no construct_layer, so a nested network cannot be built</span>
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">next_layer</span><span class="p">,</span> <span class="n">NeuralNetwork</span><span class="p">):</span>
                 <span class="c1"># First layer of the next layer</span>
-                <span class="n">next_layer</span> <span class="o">=</span> <span class="n">next_layer</span><span class="o">.</span><span class="n">all_layers</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="n">next_layer</span> <span class="o">=</span> <span class="n">next_layer</span><span class="o">.</span><span class="n">all_layers</span><span class="p">[</span>
+                    <span class="mi">0</span>
+                <span class="p">]</span>  <span class="c1"># pragma: no cover - NeuralNetwork has no construct_layer, so a nested network cannot be built</span>
             <span class="c1"># Find connective layer with correct layer pair</span>
             <span class="n">connective_layer</span> <span class="o">=</span> <span class="n">get_connective_layer</span><span class="p">(</span>
                 <span class="n">cast</span><span class="p">(</span><span class="n">Mobject</span><span class="p">,</span> <span class="n">current_layer</span><span class="p">),</span> <span class="n">cast</span><span class="p">(</span><span class="n">Mobject</span><span class="p">,</span> <span class="n">next_layer</span><span class="p">)</span>

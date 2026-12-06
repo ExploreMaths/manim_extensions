@@ -1943,12 +1943,10 @@
 <span class="sd">            A :class:`~manim.animation.indication.ShowPassingFlash` instance representing the result.</span>
 <span class="sd">        """</span>
         <span class="n">passing_flash</span> <span class="o">=</span> <span class="n">ShowPassingFlash</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">connective_lines</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="n">shift_amount</span><span class="p">)</span><span class="o">.</span><span class="n">set_stroke_width</span><span class="p">(</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">stroke_width</span> <span class="o">*</span> <span class="mf">1.5</span>
-            <span class="p">),</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">connective_lines</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="n">shift_amount</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">set_stroke_width</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stroke_width</span> <span class="o">*</span> <span class="mf">1.5</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">set_color</span><span class="p">(</span><span class="n">RED</span><span class="p">),</span>
             <span class="n">time_width</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
-            <span class="n">color</span><span class="o">=</span><span class="n">RED</span><span class="p">,</span>
-            <span class="n">z_index</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
         <span class="p">)</span>
 
         <span class="k">return</span> <span class="n">passing_flash</span></div>
