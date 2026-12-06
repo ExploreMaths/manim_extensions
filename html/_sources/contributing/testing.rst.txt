@@ -10,6 +10,8 @@ Running the tests
 
 * Tests live in ``tests/`` and use **pytest**.
 * CI requires **>= 90% coverage** (``--cov-fail-under=90``).
+* Coverage exclusions use ``# pragma: no cover - <reason>``: always state why
+  the branch is unreachable or defensive, never leave a bare pragma.
 * Tests run under ``xvfb-run`` because Manim needs a display.
 * The test matrix covers Python 3.11–3.15.
 
@@ -112,6 +114,8 @@ workflow/run_checks.py --group static`` scans ``manim_extensions/``,
      - ``flake8 manim_extensions --select E9,F63,F7,F82 --max-line-length=127``
    * - License headers
      - ``python workflow/validate_headers.py``
+   * - Reasons on coverage pragmas
+     - ``python workflow/validate_pragma_reasons.py``
    * - License declarations (REUSE)
      - ``reuse lint``
    * - Class names PascalCase / functions and methods snake_case, including vendored code

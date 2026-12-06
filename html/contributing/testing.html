@@ -1531,6 +1531,8 @@
 <ul class="simple">
 <li><p>Tests live in <code class="docutils literal notranslate"><span class="pre">tests/</span></code> and use <strong>pytest</strong>.</p></li>
 <li><p>CI requires <strong>&gt;= 90% coverage</strong> (<code class="docutils literal notranslate"><span class="pre">--cov-fail-under=90</span></code>).</p></li>
+<li><p>Coverage exclusions use <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">pragma:</span> <span class="pre">no</span> <span class="pre">cover</span> <span class="pre">-</span> <span class="pre">&lt;reason&gt;</span></code>: always state why
+the branch is unreachable or defensive, never leave a bare pragma.</p></li>
 <li><p>Tests run under <code class="docutils literal notranslate"><span class="pre">xvfb-run</span></code> because Manim needs a display.</p></li>
 <li><p>The test matrix covers Python 3.11–3.15.</p></li>
 </ul>
@@ -1647,25 +1649,28 @@ flags on every run, the target can declare its layout in <code class="docutils l
 <tr class="row-even"><td><p>License headers</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">workflow/validate_headers.py</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>License declarations (REUSE)</p></td>
+<tr class="row-odd"><td><p>Reasons on coverage pragmas</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">workflow/validate_pragma_reasons.py</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>License declarations (REUSE)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">reuse</span> <span class="pre">lint</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Class names PascalCase / functions and methods snake_case, including vendored code</p></td>
+<tr class="row-odd"><td><p>Class names PascalCase / functions and methods snake_case, including vendored code</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">workflow/validate_naming.py</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Type annotations on all params</p></td>
+<tr class="row-even"><td><p>Type annotations on all params</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">scripts/check_type_annotations.py</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Return annotations on documented public functions with return values</p></td>
+<tr class="row-odd"><td><p>Return annotations on documented public functions with return values</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">scripts/check_return_annotations.py</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>No deprecated APIs or PEP 585 <code class="docutils literal notranslate"><span class="pre">typing</span></code> aliases</p></td>
+<tr class="row-even"><td><p>No deprecated APIs or PEP 585 <code class="docutils literal notranslate"><span class="pre">typing</span></code> aliases</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">workflow/validate_deprecations.py</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Every public visual function has an Examples + <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">manim::</span></code> block</p></td>
+<tr class="row-odd"><td><p>Every public visual function has an Examples + <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">manim::</span></code> block</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">workflow/validate_example_coverage.py</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Dependencies audit</p></td>
+<tr class="row-even"><td><p>Dependencies audit</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">pip-audit</span> <span class="pre">--desc</span> <span class="pre">on</span></code></p></td>
 </tr>
 </tbody>
