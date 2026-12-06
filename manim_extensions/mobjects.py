@@ -474,7 +474,7 @@ class FileTree(Code):
         prefix = this_line[:content_start]
         begin_index = len(prefix.replace(" ", ""))
 
-        if not self.submobjects[0]:
+        if not self.submobjects[0]:  # pragma: no cover - Code emits one submobject per line
             return Wait(0)
 
         content = self.submobjects[0][line][begin_index:]
@@ -578,7 +578,7 @@ class CropImageMobject(ImageMobject):
             img = Image.fromarray(filename_or_array)
         elif isinstance(filename_or_array, Image.Image):
             img = filename_or_array
-        else:
+        else:  # pragma: no cover - ImageMobject rejects every unsupported source type
             super().__init__(filename_or_array, **kwargs)
             return
 

@@ -341,7 +341,7 @@ def ease_out_elastic(t: float) -> float:
     if t == 0 or t == 1:
         return t
     p = 0.3
-    if a < 1:
+    if a < 1:  # pragma: no cover - a is fixed at 1 above
         a, s = 1, p / 4
     else:
         s = p / (2 * np.pi) * np.arcsin(1 / a)

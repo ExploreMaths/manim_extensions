@@ -671,7 +671,7 @@ class Mesh:
         elif isinstance(new_faces, (np.ndarray, tuple)):
             for val in new_faces:
                 self._faces.append(val)
-        else:
+        else:  # pragma: no cover - is_twice_nested_iterable only accepts list/tuple/ndarray
             raise InvalidTypeException(f"unknown type for new_face {type(new_faces)}")
         for new_face in new_faces:
             self._register_face_edges(new_face)
@@ -772,7 +772,7 @@ class Mesh:
         elif isinstance(new_parts, (np.ndarray, tuple)):
             for val in new_parts:
                 self._parts.append(np.array(val))
-        else:
+        else:  # pragma: no cover - is_twice_nested_iterable only accepts list/tuple/ndarray
             raise InvalidTypeException(f"unknown type for new_part {type(new_parts)}")
 
     @dangling_face_decorator()
