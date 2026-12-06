@@ -790,7 +790,6 @@
  "manim_extensions.geometry._side_lengths",
  "manim_extensions.geometry._unit",
  "manim_extensions.geometry.tangent_point",
- "manim_extensions.geometry.vmobject_int",
  "manim_extensions.geometry.get_vmobject_intersections",
  "manim_extensions.machine_learning.ManimMLConfig",
  "manim_extensions.machine_learning.config",

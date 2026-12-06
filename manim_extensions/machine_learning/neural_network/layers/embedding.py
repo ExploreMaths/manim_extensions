@@ -104,6 +104,20 @@ class EmbeddingLayer(VGroupNeuralNetworkLayer):
         self.dist_theme = dist_theme
         self.paired_query_mode = paired_query_mode
 
+    def _build_axes(self) -> None:
+        """Create the small axes frame the point cloud and distribution use."""
+        self.axes = Axes(
+            tips=False,
+            x_length=0.8,
+            y_length=0.8,
+            x_range=(-1.4, 1.4),
+            y_range=(-1.8, 1.8),
+            x_axis_config={"include_ticks": False, "stroke_width": 0.0},
+            y_axis_config={"include_ticks": False, "stroke_width": 0.0},
+        )
+        self.add(self.axes)
+        self.axes.move_to(self.get_center())
+
     def construct_layer(
         self,
         input_layer: NeuralNetworkLayer,
@@ -121,17 +135,7 @@ class EmbeddingLayer(VGroupNeuralNetworkLayer):
         **kwargs
             Forwarded to the parent layer classes.
         """
-        self.axes = Axes(
-            tips=False,
-            x_length=0.8,
-            y_length=0.8,
-            x_range=(-1.4, 1.4),
-            y_range=(-1.8, 1.8),
-            x_axis_config={"include_ticks": False, "stroke_width": 0.0},
-            y_axis_config={"include_ticks": False, "stroke_width": 0.0},
-        )
-        self.add(self.axes)
-        self.axes.move_to(self.get_center())
+        self._build_axes()
         # Make point cloud
         self.point_cloud = self.construct_gaussian_point_cloud(
             self.mean, self.covariance
@@ -393,13 +397,14 @@ class NeuralNetworkEmbeddingTestScene(Scene):
     def construct(self) -> None:
         """Build the test scene with an embedding layer and Gaussian distribution."""
         nne = EmbeddingLayer()
+        nne._build_axes()
         mean = np.array([0, 0])
         cov = np.array([[5.0, 1.0], [0.0, 1.0]])
 
         point_cloud = nne.construct_gaussian_point_cloud(mean, cov)
         nne.add(point_cloud)
 
-        gaussian = nne.construct_gaussian_distribution(mean, cov)
+        gaussian = GaussianDistribution(nne.axes, mean=mean, cov=cov)
         nne.add(gaussian)
 
         self.add(nne)

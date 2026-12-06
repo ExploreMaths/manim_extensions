@@ -48,8 +48,6 @@ from manim.typing import (
     Vector3DLike,
 )
 
-from .utils.deprecation import deprecated
-
 
 def get_vmobject_intersections(
     vmob1: VMobject,
@@ -410,43 +408,6 @@ def get_vmobject_intersections(
         if all(np.linalg.norm(p - q) > tolerance for q in points):
             points.append(p)
     return points
-
-
-@deprecated(
-    "``vmobject_int`` is deprecated; use "
-    ":func:`~manim_extensions.geometry.get_vmobject_intersections` instead.",
-)
-def vmobject_int(
-    vmob1: VMobject,
-    vmob2: VMobject,
-    tolerance: float = 1e-6,
-    flatness: float = 1e-6,
-    max_depth: int = 32,
-) -> list[Point3D]:
-    """Compute the intersection points of two mobjects under the old name.
-
-    .. deprecated::
-       Use :func:`~manim_extensions.geometry.get_vmobject_intersections`, which
-       spells the name out; this wrapper only forwards.
-
-    Parameters
-    ----------
-    vmob1
-        First mobject to intersect.
-    vmob2
-        Second mobject to intersect.
-    tolerance
-        Distance below which two curve points count as intersecting.
-    flatness
-        Chord deviation at which a curve is treated as a line segment.
-    max_depth
-        Maximum subdivision depth per curve pair.
-
-    Returns
-    -------
-        The intersection points between ``vmob1`` and ``vmob2``.
-    """
-    return get_vmobject_intersections(vmob1, vmob2, tolerance, flatness, max_depth)
 
 
 def tangent_point(

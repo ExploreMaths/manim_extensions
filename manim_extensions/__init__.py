@@ -79,7 +79,6 @@ __all__ = [
     "TypeWriter",
     "UnHighLightWithLines",
     "get_vmobject_intersections",
-    "vmobject_int",
     "VideoMobject",
     "WriteRandom",
     "arabic",

@@ -143,8 +143,8 @@ Added (24)
 Changed (38)
 ~~~~~~~~~~~~
 * :func:`~manim_extensions.geometry.get_vmobject_intersections` spells out the
-  former ``vmobject_int``; the short name stays importable as a
-  ``@deprecated`` alias that forwards to it.
+  former ``vmobject_int``; the abbreviated name is gone rather than kept as
+  an alias.
 * :class:`~manim_extensions.geometry.PerpendicularLine` and
   :class:`~manim_extensions.geometry.PerpendicularSign` moved from
   ``mobjects`` to the ``geometry`` module; the sign's two legs are chained

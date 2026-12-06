@@ -19,7 +19,6 @@ import pytest
 
 from manim_extensions.geometry import (
     tangent_point,
-    vmobject_int,
     get_vmobject_intersections,
 )
 
@@ -68,12 +67,6 @@ class TestGetVmobjectIntersections:
         for p in pts:
             assert abs(p[0]) < 1e-5
             assert abs(abs(p[1]) - np.sqrt(3)) < 2e-3
-
-    def test_short_name_is_a_deprecated_alias(self):
-        with pytest.warns(DeprecationWarning, match="vmobject_int"):
-            pts = vmobject_int(Line(LEFT, RIGHT), Line(DOWN, UP))
-        assert len(pts) == 1
-        assert np.linalg.norm(pts[0]) < 1e-5
 
     def test_line_line(self):
         pts = get_vmobject_intersections(Line(LEFT, RIGHT), Line(DOWN, UP))
