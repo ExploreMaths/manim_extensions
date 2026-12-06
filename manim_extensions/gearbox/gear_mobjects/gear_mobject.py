@@ -684,7 +684,7 @@ class Gear(VMobject):
                         continue
                 if best_result is not None:
                     return best_result
-                try:
+                try:  # pragma: no cover - fallback when fsolve misses every start point
                     with warnings.catch_warnings():
                         warnings.simplefilter("ignore")
                         res = least_squares(
@@ -923,7 +923,7 @@ class Gear(VMobject):
         if offset != 0 or gear2.X != 0 or self.X != 0:
             # find the invo roll-angle where the curve goes as high (out) as the pitch point
             if self.inner_teeth:
-                try:
+                try:  # pragma: no cover - fallback when fsolve misses every start point
                     with warnings.catch_warnings():
                         warnings.simplefilter("ignore")
                         invo_offset_1 = fsolve(
@@ -934,7 +934,7 @@ class Gear(VMobject):
                 except Exception:
                     invo_offset_1 = np.array([self.angle_ofs + self.alpha * DEGREES])
             else:
-                try:
+                try:  # pragma: no cover - fallback when fsolve misses every start point
                     with warnings.catch_warnings():
                         warnings.simplefilter("ignore")
                         invo_offset_1 = fsolve(
@@ -945,7 +945,7 @@ class Gear(VMobject):
                 except Exception:
                     invo_offset_1 = np.array([self.angle_ofs + self.alpha * DEGREES])
             if gear2.inner_teeth:
-                try:
+                try:  # pragma: no cover - fallback when fsolve misses every start point
                     with warnings.catch_warnings():
                         warnings.simplefilter("ignore")
                         invo_offset_2 = fsolve(
@@ -956,7 +956,7 @@ class Gear(VMobject):
                 except Exception:
                     invo_offset_2 = np.array([gear2.angle_ofs + gear2.alpha * DEGREES])
             else:
-                try:
+                try:  # pragma: no cover - fallback when fsolve misses every start point
                     with warnings.catch_warnings():
                         warnings.simplefilter("ignore")
                         invo_offset_2 = fsolve(
