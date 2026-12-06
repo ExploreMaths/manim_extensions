@@ -1638,10 +1638,7 @@
         <span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">twidth</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">twidth</span> <span class="o">+</span> <span class="n">text_buff</span> <span class="o">*</span> <span class="mi">2</span>
 
-        <span class="k">if</span> <span class="s2">"stroke_width"</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-            <span class="n">stroke_width_loc</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">"stroke_width"</span><span class="p">]</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">stroke_width_loc</span> <span class="o">=</span> <span class="n">DEFAULT_STROKE_WIDTH</span>
+        <span class="n">stroke_width_loc</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">"stroke_width"</span><span class="p">]</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">pointer_offset</span> <span class="o">=</span> <span class="n">pointer_offset</span> <span class="o">+</span> <span class="n">stroke_width_loc</span> <span class="o">/</span> <span class="mi">100</span>
 
@@ -1870,10 +1867,7 @@
 
         <span class="bp">self</span><span class="o">.</span><span class="n">arrow_offset</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">outside_arrow</span><span class="p">:</span>
-            <span class="k">if</span> <span class="s2">"stroke_width"</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">arrow_offset</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">"stroke_width"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">100</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">arrow_offset</span> <span class="o">=</span> <span class="n">DEFAULT_STROKE_WIDTH</span> <span class="o">*</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">100</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">arrow_offset</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">"stroke_width"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">100</span>
             <span class="n">ext_dir</span> <span class="o">=</span> <span class="n">normalize</span><span class="p">(</span><span class="n">endpoint</span> <span class="o">-</span> <span class="n">startpoint</span><span class="p">)</span>
             <span class="n">main_line</span> <span class="o">=</span> <span class="n">Line</span><span class="p">(</span>
                 <span class="n">start</span><span class="o">=</span><span class="n">startpoint</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">arrow_offset</span> <span class="o">*</span> <span class="n">ext_dir</span><span class="p">,</span>
@@ -2048,10 +2042,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">({</span><span class="s2">"ext_line_2"</span><span class="p">:</span> <span class="n">line2</span><span class="p">})</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">outside_arrow</span><span class="p">:</span>
 
-            <span class="k">if</span> <span class="s2">"stroke_width"</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">arrow_offset</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">"stroke_width"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">100</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">arrow_offset</span> <span class="o">=</span> <span class="n">DEFAULT_STROKE_WIDTH</span> <span class="o">*</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">100</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">arrow_offset</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">"stroke_width"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">100</span>
 
             <span class="n">arrow1</span> <span class="o">=</span> <span class="n">CADArrowHead</span><span class="p">(</span>
                 <span class="n">base_arc</span><span class="p">,</span> <span class="n">anchor_point</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">arrow_size</span><span class="o">=</span><span class="n">tip_len</span><span class="p">,</span> <span class="n">reversed_arrow</span><span class="o">=</span><span class="kc">False</span>

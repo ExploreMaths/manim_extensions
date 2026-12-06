@@ -2239,7 +2239,7 @@
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">new_faces</span><span class="p">,</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)):</span>
             <span class="k">for</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">new_faces</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_faces</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
+        <span class="k">else</span><span class="p">:</span>  <span class="c1"># pragma: no cover - is_twice_nested_iterable only accepts list/tuple/ndarray</span>
             <span class="k">raise</span> <span class="n">InvalidTypeException</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown type for new_face </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">new_faces</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">new_face</span> <span class="ow">in</span> <span class="n">new_faces</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_register_face_edges</span><span class="p">(</span><span class="n">new_face</span><span class="p">)</span>
@@ -2349,7 +2349,7 @@
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">new_parts</span><span class="p">,</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)):</span>
             <span class="k">for</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">new_parts</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">val</span><span class="p">))</span>
-        <span class="k">else</span><span class="p">:</span>
+        <span class="k">else</span><span class="p">:</span>  <span class="c1"># pragma: no cover - is_twice_nested_iterable only accepts list/tuple/ndarray</span>
             <span class="k">raise</span> <span class="n">InvalidTypeException</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown type for new_part </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">new_parts</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
 
 
