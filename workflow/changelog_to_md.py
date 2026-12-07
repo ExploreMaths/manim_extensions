@@ -20,6 +20,8 @@ from pathlib import Path
 
 VERSION_RE = re.compile(r"^v(?P<version>\d+(?:\.\d+)*)\b")
 SECTION_RE = re.compile(r"^\*\*(?P<title>[^*]+)\*\*$")
+UNDERLINE_SECTION_RE = re.compile(r"^(?:Added|Changed|Removed|Fixed) \(\d+\)$")
+UNDERLINE_RE = re.compile(r"^[~=\-^]{3,}$")
 ITEM_RE = re.compile(r"^\*(?: +(?P<text>.*))?$")
 CONT_RE = re.compile(r"^  +(?P<text>.*)$")
 
@@ -72,6 +74,7 @@ def render(section: list[str]) -> str:
     body = section[2:]  # drop the "vX.Y.Z :badge:" line and its underline
     out: list[str] = []
     pending: list[str] | None = None
+    skip_underline = False
 
     def flush() -> None:
         nonlocal pending
@@ -85,10 +88,20 @@ def render(section: list[str]) -> str:
         if not stripped:
             flush()
             continue
+        if skip_underline:
+            # The underline of a reST subsection heading carries no text.
+            skip_underline = False
+            if UNDERLINE_RE.match(stripped):
+                continue
         heading = SECTION_RE.match(stripped)
         if heading:
             flush()
             out.extend(["", "### " + heading.group("title").strip(), ""])
+            continue
+        if UNDERLINE_SECTION_RE.match(stripped):
+            flush()
+            out.extend(["", "### " + stripped, ""])
+            skip_underline = True
             continue
         item = ITEM_RE.match(stripped)
         if item:
